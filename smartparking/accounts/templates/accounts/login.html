@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Smart Parking</title>
+
+    <style>
+        /* Basic page styling */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #F7F1E3;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            height: 100vh;
+        }
+
+        /* Login box */
+        .login-box {
+            width: 350px;
+            background-color: #FFFDF7;
+
+            padding: 30px;
+            border-radius: 10px;
+
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Heading */
+        h1 {
+            text-align: center;
+            color: #5F7D68;
+            margin-bottom: 10px;
+        }
+
+        /* Small text */
+        .welcome-text {
+            text-align: center;
+            color: #666666;
+            margin-bottom: 25px;
+        }
+
+        /* Labels */
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #26382D;
+            font-weight: bold;
+        }
+
+        /* Input fields */
+        input {
+            width: 100%;
+            padding: 12px;
+
+            margin-bottom: 18px;
+
+            border: 1px solid #C8D5C8;
+            border-radius: 5px;
+
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        /* Input focus */
+        input:focus {
+            outline: none;
+            border: 2px solid #8FAF9A;
+        }
+
+        /* Login button */
+        .login-button {
+            width: 100%;
+            padding: 12px;
+
+            background-color: #5F7D68;
+            color: white;
+
+            border: none;
+            border-radius: 5px;
+
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* Button hover */
+        .login-button:hover {
+            background-color: #4E6957;
+        }
+
+        /* Register text */
+        .register-text {
+            text-align: center;
+            margin-top: 20px;
+            color: #666666;
+        }
+
+        /* Register link */
+        .register-text a {
+            color: #5F7D68;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* Forgot password */
+        .forgot-password {
+            text-align: right;
+            margin-top: -10px;
+            margin-bottom: 18px;
+        }
+
+        .forgot-password a {
+            color: #5F7D68;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h1>Smart Parking</h1>
+
+        <p class="welcome-text">
+            Login to your account
+        </p>
+
+        <form>
+
+            <!-- Email -->
+            <label for="email">Email</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <!-- Password -->
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <!-- Forgot Password -->
+            <div class="forgot-password">
+                <a href="#">Forgot Password?</a>
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit" class="login-button">
+                Login
+            </button>
+
+        </form>
+
+        <!-- Register -->
+        <p class="register-text">
+            Don't have an account?
+            <a href="#">Register</a>
+        </p>
+
+    </div>
+
+</body>
+</html>
