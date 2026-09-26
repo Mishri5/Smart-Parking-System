@@ -38,8 +38,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-    'smartparking.accounts',
-    'smartparking.core',
+    'core',
+    'accounts',
 ]
 
 MIDDLEWARE = [
