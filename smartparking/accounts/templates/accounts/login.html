@@ -1,241 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> SlotSmart </title>
+
+    <title>Login - Smart Parking</title>
 
     <style>
-        * {
+        /* Basic page styling */
+        body {
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
             font-family: Arial, sans-serif;
-        }
+            background-color: #F7F1E3;
 
-        body {
-            min-height: 100vh;
-            background: #f7f1e3;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 30px;
-            color: #26382d;
+
+            height: 100vh;
         }
 
-        .container {
-            width: 100%;
-            max-width: 1000px;
-            min-height: 600px;
-            display: flex;
-            background: #fffdf7;
-            border-radius: 25px;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(70, 90, 75, 0.18);
-            border: 1px solid #dce5dc;
-        }
-
-        .left-section {
-            width: 50%;
-            background: linear-gradient(145deg, #5f7d68, #789782, #8faf9a);
-            color: white;
-            padding: 55px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .circle-one {
-            position: absolute;
-            width: 250px;
-            height: 250px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.08);
-            top: -80px;
-            right: -80px;
-        }
-
-        .circle-two {
-            position: absolute;
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.07);
-            bottom: -60px;
-            left: -60px;
-        }
-
-        .logo {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .logo-icon {
-            width: 45px;
-            height: 45px;
-            border-radius: 13px;
-            background: rgba(255, 255, 255, 0.18);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 22px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-        }
-
-        .logo-text {
-            font-size: 20px;
-            font-weight: bold;
-        }
-
-        .left-content {
-            position: relative;
-            z-index: 2;
-        }
-
-        .left-content h1 {
-            font-size: 42px;
-            line-height: 1.15;
-            margin-bottom: 20px;
-        }
-
-        .left-content p {
-            font-size: 16px;
-            line-height: 1.7;
-            color: #edf5ee;
-            max-width: 400px;
-        }
-
-        .right-section {
-            width: 50%;
-            padding: 55px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
+        /* Login box */
         .login-box {
-            width: 100%;
-            max-width: 390px;
+            width: 350px;
+            background-color: #FFFDF7;
+
+            padding: 30px;
+            border-radius: 10px;
+
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
         }
 
-        .login-box h2 {
-            font-size: 32px;
+        /* Heading */
+        h1 {
+            text-align: center;
+            color: #5F7D68;
             margin-bottom: 10px;
-            color: #26382d;
         }
 
-        .login-subtitle {
-            color: #7b887e;
-            font-size: 14px;
-            margin-bottom: 35px;
-        }
-
-        .input-group {
-            margin-bottom: 22px;
-        }
-
-        .input-group label {
-            display: block;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 8px;
-            color: #405047;
-        }
-
-        .input-box {
-            position: relative;
-        }
-
-        .input-box input {
-            width: 100%;
-            padding: 15px 45px 15px 16px;
-            border: 1px solid #d6dfd7;
-            border-radius: 12px;
-            outline: none;
-            background: #fffdf7;
-            color: #26382d;
-            font-size: 14px;
-            transition: 0.3s;
-        }
-
-        .input-box input:focus {
-            border-color: #789782;
-            box-shadow: 0 0 0 4px rgba(143, 175, 154, 0.15);
-        }
-
-        .show-password {
-            position: absolute;
-            right: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            cursor: pointer;
-            color: #718078;
-            font-size: 14px;
-        }
-
-        .options {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        /* Small text */
+        .welcome-text {
+            text-align: center;
+            color: #666666;
             margin-bottom: 25px;
-            font-size: 13px;
         }
 
-        .remember {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            color: #66736a;
-        }
-
-        .remember input {
-            accent-color: #5f7d68;
-        }
-
-        .forgot {
-            text-decoration: none;
-            color: #5f7d68;
+        /* Labels */
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #26382D;
             font-weight: bold;
         }
 
-        .forgot:hover {
-            color: #3f5e49;
-        }
-
-        .login-btn {
+        /* Input fields */
+        input {
             width: 100%;
-            padding: 15px;
-            border: none;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #5f7d68, #789782);
+            padding: 12px;
+
+            margin-bottom: 18px;
+
+            border: 1px solid #C8D5C8;
+            border-radius: 5px;
+
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        /* Input focus */
+        input:focus {
+            outline: none;
+            border: 2px solid #8FAF9A;
+        }
+
+        /* Login button */
+        .login-button {
+            width: 100%;
+            padding: 12px;
+
+            background-color: #5F7D68;
             color: white;
-            font-size: 15px;
-            font-weight: bold;
+
+            border: none;
+            border-radius: 5px;
+
+            font-size: 16px;
             cursor: pointer;
-            transition: 0.3s;
-            box-shadow: 0 8px 18px rgba(95, 125, 104, 0.25);
         }
 
-        .login-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(95, 125, 104, 0.35);
+        /* Button hover */
+        .login-button:hover {
+            background-color: #4E6957;
         }
 
+        /* Register text */
         .register-text {
             text-align: center;
-            margin-top: 28px;
-            font-size: 14px;
-            color: #7b887e;
+            margin-top: 20px;
+            color: #666666;
         }
 
+        /* Register link */
         .register-text a {
-            color: #5f7d68;
+            color: #5F7D68;
             text-decoration: none;
             font-weight: bold;
         }
@@ -244,145 +112,78 @@
             text-decoration: underline;
         }
 
-        .divider {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 25px 0;
-            color: #a0aaa3;
-            font-size: 12px;
+        /* Forgot password */
+        .forgot-password {
+            text-align: right;
+            margin-top: -10px;
+            margin-bottom: 18px;
         }
 
-        .divider::before,
-        .divider::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: #e1e6e1;
+        .forgot-password a {
+            color: #5F7D68;
+            text-decoration: none;
+            font-size: 14px;
         }
 
-        @media (max-width: 800px) {
-            .container {
-                max-width: 500px;
-            }
-
-            .left-section {
-                display: none;
-            }
-
-            .right-section {
-                width: 100%;
-                padding: 45px 30px;
-            }
-        }
-
-        @media (max-width: 450px) {
-            body {
-                padding: 15px;
-            }
-
-            .container {
-                border-radius: 18px;
-            }
-
-            .right-section {
-                padding: 35px 22px;
-            }
-
-            .login-box h2 {
-                font-size: 28px;
-            }
+        .forgot-password a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
 
 <body>
 
-    <div class="container">
+    <div class="login-box">
 
-        <div class="left-section">
-            <div class="circle-one"></div>
-            <div class="circle-two"></div>
+        <h1>Smart Parking</h1>
 
-            <div class="logo">
-                <div class="logo-icon">🚗</div>
-                <div class="logo-text"> SlotSmart </div>
+        <p class="welcome-text">
+            Login to your account
+        </p>
+
+        <form>
+
+            <!-- Email -->
+            <label for="email">Email</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <!-- Password -->
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <!-- Forgot Password -->
+            <div class="forgot-password">
+                <a href="#">Forgot Password?</a>
             </div>
 
-            <div class="left-content">
-                <h1>Park smarter. <br> Move easier. </h1>
-                <p>
-                    Find available parking spaces, reserve your
-                    slot and manage your bookings easily with
-                    SlotSmart.
-                </p>
-            </div>
+            <!-- Login Button -->
+            <button type="submit" class="login-button">
+                Login
+            </button>
 
-        </div>
+        </form>
 
-        <div class="right-section">
-
-            <div class="login-box">
-
-                <h2>Welcome back</h2>
-
-                <p class="login-subtitle"> Login to your SlotSmart account </p>
-
-                <form>
-
-                    <div class="input-group">
-                        <label> Email </label>
-                        <div class="input-box">
-                            <input type="email" placeholder="Enter your email" required>
-                        </div>
-                    </div>
-
-                    <div class="input-group">
-                        <label> Password </label>
-                        <div class="input-box">
-                            <input type="password" id="password" placeholder="Enter your password" required>
-
-                            <span class="show-password" onclick="showPassword()">👁</span>
-                        </div>
-                    </div>
-
-                    <div class="options">
-
-                        <a href="#" class="forgot">
-                            Forgot Password?
-                        </a>
-
-                    </div>
-
-                    <button type="submit" class="login-btn"> Login </button>
-
-                </form>
-
-                <div class="divider"> OR </div>
-
-                <div class="register-text">
-                    Don't have an account?
-                    <a href="{% url 'register' %}"> Create Account </a>
-                </div>
-
-            </div>
-
-        </div>
+        <!-- Register -->
+        <p class="register-text">
+            Don't have an account?
+            <a href="#">Register</a>
+        </p>
 
     </div>
 
-    <script>
-        function showPassword() {
-            var password = document.getElementById("password");
-
-            if (password.type === "password") {
-                password.type = "text";
-            } else {
-                password.type = "password";
-            }
-        }
-    </script>
-
 </body>
-
 </html>
