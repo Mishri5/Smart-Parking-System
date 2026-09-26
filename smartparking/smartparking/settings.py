@@ -77,8 +77,12 @@ WSGI_APPLICATION = 'smartparking.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE':'django.db.backends.mysql',
+        'NAME':'smart_parking_db',
+        'USER':'root',
+        'PASSWORD':'purvi',
+        'HOST':'localhost',
+        'PORT':'3306',
     }
 }
 
@@ -128,3 +132,4 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+AUTH_USER_MODEL = 'accounts.User'
