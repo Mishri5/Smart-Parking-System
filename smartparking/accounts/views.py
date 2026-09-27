@@ -89,7 +89,8 @@ def user_login(request):
             return redirect('home')
 
         else:
-            print("Invalid username or password")
+            error = "Invalid email or password."
+            return render(request, 'accounts/login.html', {'error': error})
 
     return render(request, 'accounts/login.html')
 

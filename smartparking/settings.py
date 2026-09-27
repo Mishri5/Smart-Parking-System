@@ -80,7 +80,7 @@ DATABASES = {
         'ENGINE':'django.db.backends.mysql',
         'NAME':'smart_parking_db',
         'USER':'root',
-        'PASSWORD':'purvi',
+        'PASSWORD':'System123',
         'HOST':'localhost',
         'PORT':'3306',
     }
