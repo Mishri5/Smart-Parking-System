@@ -2,10 +2,11 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login
 from django.core.validators import validate_email
 from .models import User
+from django.db import connection
 
 
 def home(request):
-    return render(request, 'smartparking/core/home.html')
+    return render(request, 'smartparking/core/user_dashboard.html')
 
 
 def register(request):
@@ -84,13 +85,78 @@ def user_login(request):
         )
 
         if user is not None:
+
             login(request, user)
 
-            return redirect('home')
+            if username.endswith('@admin.com'):
+
+                return redirect('admin_dashboard')
+
+            else:
+
+                return redirect('user_dashboard')
+
 
         else:
             error = "Invalid email or password."
             return render(request, 'accounts/login.html', {'error': error})
 
     return render(request, 'accounts/login.html')
+
+
+def profile(request):
+
+    # Check if user is logged in
+    email = request.session.get('email')
+
+    if not email:
+        return redirect('login')
+
+    # If user submits the profile form
+    if request.method == 'POST':
+
+        fullname = request.POST.get('fullname')
+        phone = request.POST.get('phone')
+
+        with connection.cursor() as cursor:
+
+            cursor.execute("""
+                UPDATE register
+                SET fullname = %s,
+                    phone = %s,
+                WHERE email = %s
+            """, [
+                fullname,
+                phone,
+                email
+            ])
+
+        return redirect('profile')
+
+    # Get current user's data
+    with connection.cursor() as cursor:
+
+        cursor.execute("""
+            SELECT fullname, email, phone
+            FROM register
+            WHERE email = %s
+        """, [email])
+
+        user_data = cursor.fetchone()
+
+    # If user record does not exist
+    if not user_data:
+        return redirect('login')
+
+    fullname = user_data[0]
+    user_email = user_data[1]
+    phone = user_data[2]
+
+    context = {
+        'fullname': fullname,
+        'email': user_email,
+        'phone': phone      
+    }
+
+    return render(request, 'core/profile.html', context)
 
