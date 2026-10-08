@@ -1,0 +1,160 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Management</title>
+
+    <link rel="stylesheet" href="{% static 'booking/css/admin_booking_list.css' %}">
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <!-- Header -->
+        <div class="page-header">
+
+            <div>
+                <h1>Booking Management</h1>
+                <p>View and manage all parking bookings.</p>
+            </div>
+
+            <button type="button"
+                    class="back-dashboard"
+                    onclick="window.location.href='{% url 'admin_dashboard' %}'">
+                ← Back to Dashboard
+            </button>
+
+        </div>
+
+
+        <!-- Booking Table -->
+        <div class="booking-card">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>User Email</th>
+                        <th>Parking Area</th>
+                        <th>Slot</th>
+                        <th>Vehicle Number</th>
+                        <th>Date</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                        <th>Parking</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for booking in bookings %}
+
+                    <tr>
+
+                        <td>#{{ booking.id }}</td>
+
+                        <td>{{ booking.user_email }}</td>
+
+                        <td>{{ booking.slot.area.name }}</td>
+
+                        <td>{{ booking.slot.slot_number }}</td>
+
+                        <td>{{ booking.vehicle_number }}</td>
+
+                        <td>{{ booking.booking_date }}</td>
+
+                        <td>{{ booking.start_time }}</td>
+
+                        <td>{{ booking.end_time }}</td>
+
+                        <td>₹{{ booking.total_amount }}</td>
+
+                        <td>
+                            <span class="status {{ booking.status }}">
+                                {{ booking.get_status_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                           <form method="POST" class="status-form"
+                                action="{% url 'update_booking_status' booking.id %}">
+
+                                {% csrf_token %}
+
+                               <select name="status">
+                                  <option value="confirmed"
+                                      {% if booking.status == 'confirmed' %}selected{% endif %}>
+                                      Confirmed
+                                  </option>
+
+                                  <option value="completed"
+                                      {% if booking.status == 'completed' %}selected{% endif %}>
+                                      Completed
+                                  </option>
+
+                                  <option value="cancelled"
+                                     {% if booking.status == 'cancelled' %}selected{% endif %}>
+                                      Cancelled
+                                 </option>
+                             </select>
+
+                              <button type="submit">
+                                  Update
+                             </button>
+                          </form>
+                       </td>
+
+                       <td>
+                            <form method="POST"
+                              action="{% url 'update_booking_status' booking.id %}"
+                              class="parking-action-form">
+                              {% csrf_token %}
+
+                                <button type="submit"
+                                        name="action"
+                                        value="check_in"
+                                        class="parking-action check-in">
+                                              Check-in
+                                </button>
+
+                                <button type="submit"
+                                      name="action"
+                                     value="check_out"
+                                     class="parking-action check-out">
+                                         Check-out
+                                </button>
+                            </form>
+                        </td>
+                  </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="11" class="no-bookings">
+                            No bookings found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

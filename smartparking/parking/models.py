@@ -10,6 +10,7 @@ class ParkingArea(models.Model):
       db_table = 'core_parkingarea'
     
 class ParkingSlot(models.Model):
+    id = models.AutoField(primary_key=True)
     area = models.ForeignKey(ParkingArea, on_delete=models.CASCADE)
     slot_number = models.CharField(max_length=20)
     slot_type = models.CharField(max_length=10)

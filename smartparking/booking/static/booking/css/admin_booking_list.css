@@ -1,0 +1,190 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #F7F5EF;
+    color: #26352B;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.page-container {
+    width: 95%;
+    margin: 30px auto;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 28px;
+    color: #26352B;
+}
+
+.page-header p {
+    margin: 6px 0 0;
+    color: #6B756E;
+    font-size: 14px;
+}
+
+.back-dashboard {
+    padding: 10px 18px;
+    background-color: #5F7F69;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.back-dashboard:hover {
+    background-color: #8FAF9A;
+}
+
+.booking-card {
+    background-color: #FFFFFF;
+    border: 1px solid #D8E0D9;
+    border-radius: 10px;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1100px;
+}
+
+thead {
+    background-color: #DDE9DF;
+}
+
+th {
+    padding: 14px 12px;
+    text-align: left;
+    font-size: 13px;
+    color: #26352B;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #D8E0D9;
+    font-size: 13px;
+    color: #6B756E;
+    white-space: nowrap;
+}
+
+tbody tr:hover {
+    background-color: #F7F5EF;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.confirmed {
+    background-color: #DDE9DF;
+    color: #5F7F69;
+}
+
+.status.completed {
+    background-color: #D8E0D9;
+    color: #26352B;
+}
+
+.status.cancelled {
+    background-color: #F8DEDE;
+    color: #D97777;
+}
+
+.no-bookings {
+    text-align: center;
+    padding: 40px 20px;
+    color: #6B756E;
+    font-size: 14px;
+}
+
+.status-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-form select {
+    padding: 7px 10px;
+    border: 1px solid #D8E0D9;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    color: #26352B;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.status-form select:focus {
+    outline: none;
+    border-color: #8FAF9A;
+}
+
+.status-form button {
+    padding: 7px 12px;
+    background-color: #5F7F69;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.status-form button:hover {
+    background-color: #8FAF9A;
+}
+
+.parking-action-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.parking-action {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.parking-action.check-in {
+    background-color: #DDE9DF;
+    color: #5F7F69;
+}
+
+.parking-action.check-in:hover {
+    background-color: #8FAF9A;
+    color: #FFFFFF;
+}
+
+.parking-action.check-out {
+    background-color: #F8DEDE;
+    color: #D97777;
+}
+
+.parking-action.check-out:hover {
+    background-color: #D97777;
+    color: #FFFFFF;
+}
