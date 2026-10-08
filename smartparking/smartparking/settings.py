@@ -40,6 +40,7 @@ INSTALLED_APPS = [
 
     'core',
     'accounts',
+    'parking',
 ]
 
 MIDDLEWARE = [

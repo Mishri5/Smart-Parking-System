@@ -1,0 +1,78 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ parking_area.name }} - Parking Slots</title>
+
+    <link rel="stylesheet" href="{% static 'parking/parking_slot_list.css' %}">
+</head>
+
+<body>
+
+    <div class="slot-container">
+
+        <h1>{{ parking_area.name }}</h1>
+
+        <p class="location">📍 {{ parking_area.location }}</p>
+
+        <div class="heading-line"></div>
+
+        <h2>Parking Slots</h2>
+        <button type="button" class="add-slot-button"
+        onclick="window.location.href='{%url 'add_parking_slot' parking_area.id%}'">
+            + Add Parking Slot
+        </button>
+
+        {% for slot in parking_slots %}
+
+            <div class="slot-card">
+
+                <strong>{{ slot.slot_number }}</strong>
+
+                <span class="slot-type">
+                    {{ slot.slot_type }}
+                </span>
+
+                {% if slot.is_occupied %}
+                    <span class="status occupied">
+                        Occupied
+                    </span>
+                {% else %}
+                    <span class="status available">
+                        Available
+                    </span>
+                {% endif %}
+                
+                <button type="button" class="edit-button"
+                   onclick="window.location.href='{% url 'edit_parking_slot' parking_area.id slot.id %}'">
+                     Edit
+                </button>
+            </div>
+
+        {% empty %}
+
+            <p class="no-slots">
+                No parking slots found.
+            </p>
+
+        {% endfor %}
+
+        <button type="button" class="back-button"
+                onclick="window.location.href='{% url 'parking_area_list' %}'">
+            ← Back to Parking Areas
+        </button>
+
+        <button type="button"
+           class="back-dashboard"
+           onclick="window.location.href='{% url 'admin_dashboard' %}'">
+           ← Back to Dashboard
+      </button>
+
+    </div>
+
+</body>
+</html>

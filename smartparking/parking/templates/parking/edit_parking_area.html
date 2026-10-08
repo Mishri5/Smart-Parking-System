@@ -1,0 +1,65 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Parking Area</title>
+
+    <link rel="stylesheet" href="{% static 'parking/edit_parking_area.css' %}">
+</head>
+
+<body>
+
+    <div class="edit-area-container">
+
+        <h1>Edit Parking Area</h1>
+
+        <div class="heading-line"></div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if error %}
+                <p class="error-message">{{ error }}</p>
+            {% endif %}
+
+            <label for="name">Parking Area Name</label>
+            <input type="text"
+                   id="name"
+                   name="name"
+                   value="{{ parking_area.name }}"
+                   required>
+
+            <label for="location">Location</label>
+            <input type="text"
+                   id="location"
+                   name="location"
+                   value="{{ parking_area.location }}"
+                   required>
+
+            <label for="total_slots">Total Slots</label>
+            <input type="number"
+                   id="total_slots"
+                   name="total_slots"
+                   value="{{ parking_area.total_slots }}"
+                   min="1"
+                   required>
+
+            <button type="submit" class="save-button">
+                Save Changes
+            </button>
+
+        </form>
+
+        <button type="button" class="back-button"
+                onclick="window.location.href='{% url 'parking_area_list' %}'">
+            ← Back to Parking Areas
+        </button>
+
+    </div>
+
+</body>
+</html>

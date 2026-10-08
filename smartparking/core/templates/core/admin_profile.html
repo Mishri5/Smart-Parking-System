@@ -1,0 +1,53 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Profile</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/admin_dashboard.css' %}">
+</head>
+
+<body>
+<div class="profile-page">
+
+        <div class="profile-card">
+
+            <div class="profile-avatar-large">
+                {{ request.user.full_name|first|upper }}
+            </div>
+
+            <h1>Admin Profile</h1>
+            <p class="profile-subtitle">Administrator Account</p>
+
+            <div class="profile-details">
+
+                <div class="profile-detail">
+                    <span>Name</span>
+                    <strong>{{ request.user.full_name }}</strong>
+                </div>
+
+                <div class="profile-detail">
+                    <span>Email</span>
+                    <strong>{{ request.user.email }}</strong>
+                </div>
+
+                <div class="profile-detail">
+                    <span>Phone Number</span>
+                    <strong>{{ request.user.phone_number }}</strong>
+                </div>
+
+            </div>
+
+            <a href="{% url 'admin_dashboard' %}" class="back-dashboard">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+</body>
+</html>

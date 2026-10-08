@@ -1,0 +1,55 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Parking Slot</title>
+
+    <link rel="stylesheet" href="{% static 'parking/add_parking_slot.css' %}">
+</head>
+
+<body>
+
+    <div class="add-slot-container">
+
+        <h1>Add Parking Slot</h1>
+
+        <div class="heading-line"></div>
+
+        <form method="POST">
+            {% csrf_token %}
+            {%if error%}
+              <p class="error-message">{{error}}</p>
+            {%endif%}
+            
+            <label for="slot_number">Slot Number</label>
+            <input type="text"
+                   id="slot_number"
+                   name="slot_number"
+                   placeholder="Enter slot number" required>
+
+            <label for="slot_type">Slot Type</label>
+            <select id="slot_type" name="slot_type" required>
+                <option value="">Select slot type</option>
+                <option value="Free">Free</option>
+                <option value="Paid">Paid</option>
+            </select>
+
+            <button type="submit" class="save-button">
+                Add Parking Slot
+            </button>
+
+        </form>
+
+        <button type="button" class="back-button"
+                onclick="window.history.back()">
+            ← Back
+        </button>
+
+    </div>
+
+</body>
+</html>

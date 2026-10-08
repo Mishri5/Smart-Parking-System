@@ -144,3 +144,38 @@ h1 {
 .add-area-button:hover {
     background-color: #8FAF9A;
 }
+
+.edit-area-button {
+    margin-top: 10px;
+    margin-left: 8px;
+    padding: 9px 16px;
+    background-color: #DDE9DF;
+    color: #5F7F69;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.edit-area-button:hover {
+    background-color: #8FAF9A;
+    color: #FFFFFF;
+}
+
+.back-dashboard {
+    margin-top: 25px;
+    padding: 10px 18px;
+    background-color: #5F7F69;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.back-dashboard:hover {
+    background-color: #8FAF9A;
+}

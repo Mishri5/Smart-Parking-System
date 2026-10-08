@@ -1,0 +1,114 @@
+body {
+    margin: 0;
+    padding: 30px;
+    background-color: #F7F5EF;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #26352B;
+}
+
+.reports-container {
+    max-width: 900px;
+    margin: 60px auto;
+    background-color: #FFFFFF;
+    padding: 40px;
+    border: 1px solid #D8E0D9;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.reports-container h1 {
+    margin: 0;
+    color: #5F7F69;
+    font-size: 30px;
+}
+
+.heading-line {
+    width: 60px;
+    height: 3px;
+    margin: 18px 0 25px;
+    background-color: #8FAF9A;
+    border-radius: 3px;
+}
+
+.reports-container p {
+    color: #6B756E;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.reports-container button {
+    margin-top: 20px;
+    padding: 11px 18px;
+    background-color: #5F7F69;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.reports-container button:hover {
+    background-color: #8FAF9A;
+}
+
+.report-card {
+    margin-top: 30px;
+    padding: 25px;
+    background-color: #F7F5EF;
+    border: 1px solid #D8E0D9;
+    border-radius: 10px;
+}
+
+.report-card h2 {
+    margin: 0 0 10px;
+    color: #5F7F69;
+    font-size: 20px;
+}
+
+.report-card .revenue {
+    margin: 0;
+    color: #26352B;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.revenue-list {
+    margin-top: 15px;
+}
+
+.revenue-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #D8E0D9;
+    color: #6B756E;
+}
+
+.revenue-row:last-child {
+    border-bottom: none;
+}
+
+.revenue-row strong {
+    color: #26352B;
+    font-size: 15px;
+}
+
+.occupancy-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #D8E0D9;
+    color: #6B756E;
+}
+
+.occupancy-row:last-child {
+    border-bottom: none;
+}
+
+.occupancy-row strong {
+    color: #26352B;
+    font-size: 16px;
+}

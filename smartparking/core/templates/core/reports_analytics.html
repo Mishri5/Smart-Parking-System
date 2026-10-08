@@ -1,0 +1,77 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reports & Analytics</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/reports_analytics.css' %}">
+</head>
+
+<body>
+
+    <div class="reports-container">
+
+        <h1>Reports & Analytics</h1>
+
+        <div class="heading-line"></div>
+
+        <div class="report-card">
+            <h2>Today's Revenue</h2>
+            <p class="revenue">
+                &#8377;{{ today_revenue }}
+           </p>
+       </div>
+
+       <div class="report-card">
+           <h2>Total Revenue</h2>
+           <p class="revenue">
+               &#8377;{{ total_revenue }}
+           </p>
+      </div>
+
+      <div class="report-card">
+    <h2>Revenue Trend</h2>
+
+    <div class="revenue-list">
+        {% for item in revenue_data %}
+            <div class="revenue-row">
+                <span>{{ item.date }}</span>
+                <strong>&#8377;{{ item.amount }}</strong>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="report-card">
+    <h2>Parking Occupancy</h2>
+
+    <div class="occupancy-row">
+        <span>Available Slots</span>
+        <strong>{{ available_slots }}</strong>
+    </div>
+
+    <div class="occupancy-row">
+        <span>Occupied Slots</span>
+        <strong>{{ occupied_slots }}</strong>
+    </div>
+
+    <div class="occupancy-row">
+        <span>Occupancy Percentage</span>
+        <strong>{{ occupancy_percentage|floatformat:1 }}%</strong>
+    </div>
+</div>
+
+
+        <button type="button"
+                onclick="window.location.href='{% url 'admin_dashboard' %}'">
+            ← Back to Dashboard
+        </button>
+
+    </div>
+
+</body>
+</html>

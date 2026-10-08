@@ -1,0 +1,59 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Parking Slot</title>
+
+    <link rel="stylesheet" href="{% static 'parking/edit_parking_slot.css' %}">
+</head>
+
+<body>
+
+    <div class="edit-slot-container">
+
+        <h1>Edit Parking Slot</h1>
+
+        <div class="heading-line"></div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="slot_number">Slot Number</label>
+            <input type="text"
+                   id="slot_number"
+                   name="slot_number"
+                   value="{{ parking_slot.slot_number }}"
+                   required>
+
+            <label for="slot_type">Slot Type</label>
+            <select id="slot_type" name="slot_type" required>
+                <option value="Free"
+                    {% if parking_slot.slot_type == 'Free' %}selected{% endif %}>
+                    Free
+                </option>
+
+                <option value="Paid"
+                    {% if parking_slot.slot_type == 'Paid' %}selected{% endif %}>
+                    Paid
+                </option>
+            </select>
+
+            <button type="submit" class="save-button">
+                Save Changes
+            </button>
+
+        </form>
+
+        <button type="button" class="back-button"
+                onclick="window.history.back()">
+            ← Back
+        </button>
+
+    </div>
+
+</body>
+</html>

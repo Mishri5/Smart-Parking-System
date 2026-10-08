@@ -1,0 +1,101 @@
+body {
+    margin: 0;
+    padding: 30px;
+    background-color: #F7F5EF;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #26352B;
+}
+
+.add-slot-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background-color: #FFFFFF;
+    padding: 30px;
+    border: 1px solid #D8E0D9;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.add-slot-container h1 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    text-align: center;
+    color: #5F7F69;
+    font-size: 26px;
+}
+
+.heading-line {
+    width: 60px;
+    height: 3px;
+    margin: 0 auto 25px;
+    background-color: #8FAF9A;
+    border-radius: 3px;
+}
+
+.add-slot-container label {
+    display: block;
+    margin-bottom: 7px;
+    color: #26352B;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.add-slot-container input,
+.add-slot-container select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    margin-bottom: 18px;
+    border: 1px solid #D8E0D9;
+    border-radius: 7px;
+    background-color: #FFFFFF;
+    color: #26352B;
+    font-size: 14px;
+    outline: none;
+}
+
+.add-slot-container input:focus,
+.add-slot-container select:focus {
+    border-color: #8FAF9A;
+}
+
+.save-button,
+.back-button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.save-button {
+    background-color: #5F7F69;
+    color: #FFFFFF;
+}
+
+.save-button:hover {
+    background-color: #8FAF9A;
+}
+
+.back-button {
+    margin-top: 15px;
+    background-color: #DDE9DF;
+    color: #5F7F69;
+}
+
+.back-button:hover {
+    background-color: #8FAF9A;
+    color: #FFFFFF;
+}
+
+.error-message {
+    margin-bottom: 18px;
+    padding: 10px 12px;
+    background-color: #F8DADA;
+    border: 1px solid #D97777;
+    border-radius: 7px;
+    color: #B84C4C;
+    font-size: 13px;
+    font-weight: 600;
+}

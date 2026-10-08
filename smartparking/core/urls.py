@@ -1,0 +1,11 @@
+from django.urls import path
+from .views import home, admin_dashboard, logout_view, admin_profile, reports_analytics
+from django.contrib.auth import logout
+
+urlpatterns = [
+    path('',home, name='home'),
+    path('admin-dashboard/', admin_dashboard, name='admin_dashboard'),
+    path('logout/', logout_view, name='logout'),
+    path('profile/',admin_profile, name='admin_profile'),
+    path('reports-analytics/', reports_analytics, name='reports_analytics'),
+]

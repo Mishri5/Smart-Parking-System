@@ -17,7 +17,9 @@
           <div class="parking-area">
                <h2>{{area.name}}</h2>
                <p> 📍 Location : {{area.location}}</p>
+
                <p class="slot-info"> 🅿 Total Slots: {{ area.total_slots }}</p>
+
                <p class="available-info">Available Slots: {{ area.available_slots }}</p>
                 <p class="occupied-info">Occupied Slots: {{ area.occupied_slots }}</p>
                {% if area.is_active %}
@@ -25,11 +27,23 @@
                    {% else %}
                        <span class="status inactive">Inactive</span>
               {% endif %}
-              <a href="{% url 'parking_area_detail' area.id %}" class="manage-button">
-                  Manage
-              </a>
-          </div>
-       {% endfor %}
+
+              <button type="button" class="manage-button"
+                    onclick="window.location.href='{% url 'parking_slot_list' area.id %}'">
+                    Manage Slots
+             </button>
+
+             <button type="button" class="edit-area-button"
+                   onclick="window.location.href='{% url 'edit_parking_area' area.id %}'">
+                   Edit Area
+             </button>
+
+            </div>
+            {% endfor %}
+            <button type="button" class="back-dashboard"
+                 onclick="window.location.href='{% url 'admin_dashboard' %}'">
+                ← Back to Dashboard
+            </button>
     </div>
 </body>
 </html>
