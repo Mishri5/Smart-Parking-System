@@ -42,6 +42,13 @@ def parking_area_user(request):
             is_occupied=True
         ).count()
 
+        # Total slots
+        # Count the actual slots available in ParkingSlot table
+        area.total_slots = ParkingSlot.objects.filter(
+            area=area,
+            is_active=True
+        ).count()
+
         # Find parking type
         slot_types = ParkingSlot.objects.filter(
             area=area,

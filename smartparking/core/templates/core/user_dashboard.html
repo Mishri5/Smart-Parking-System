@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SlotSmart</title>
+    <title> SlotSmart </title>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
@@ -399,181 +399,388 @@
 
     <div class="dashboard">
 
+        <!-- SIDEBAR -->
+
         <aside class="sidebar">
 
             <div class="logo">
+
                 <div class="logo-icon">
                     <i class="bi bi-car-front-fill"></i>
                 </div>
+
                 <h2>SlotSmart</h2>
+
             </div>
 
-            <div class="menu-title">Menu</div>
+
+            <div class="menu-title">
+                Menu
+            </div>
+
 
             <div class="menu">
 
                 <a href="{% url 'user_dashboard' %}" class="active">
                     <i class="bi bi-grid-1x2-fill"></i>
-                    <span>Dashboard</span>
+                    <span> Dashboard </span>
+
                 </a>
+
 
                 <a href="{% url 'parking_area_user' %}">
                     <i class="bi bi-p-square-fill"></i>
-                    <span>Find Parking</span>
+                    <span> Find Parking </span>
                 </a>
 
-                <a href="#">
+
+                <a href="{% url 'booking_history' %}">
                     <i class="bi bi-calendar-check"></i>
-                    <span>My Bookings</span>
+                    <span> My Bookings </span>
                 </a>
 
-                <a href="#">
+
+                <a href="{% url 'payment_history' %}">
                     <i class="bi bi-credit-card"></i>
-                    <span>Payments</span>
+                    <span> Payments </span>
                 </a>
+
 
                 <a href="{% url 'profile' %}">
                     <i class="bi bi-person"></i>
-                    <span>Profile</span>
+                    <span> Profile </span>
+
                 </a>
 
             </div>
 
+
             <div class="logout">
+
                 <a href="{% url 'login' %}">
                     <i class="bi bi-box-arrow-left"></i>
                     <span>Logout</span>
                 </a>
+
             </div>
 
         </aside>
 
 
+        <!-- MAIN -->
+
         <main class="main">
+
+
+            <!-- TOPBAR -->
 
             <div class="topbar">
 
                 <div class="welcome">
-                    <h1>Welcome, {{ user.full_name }}</h1>
-                    <p>Manage your parking easily with SlotSmart.</p>
+
+                    <h1>
+                        Welcome, {{ user.full_name }}
+                    </h1>
+
+                    <p>
+                        Manage your parking easily with SlotSmart.
+                    </p>
+
                 </div>
 
+
                 <div class="profile">
-                    <a href="#">
+
+                    <a href="{% url 'profile' %}">
+
                         <div class="profile-icon">
+
                             <i class="bi bi-person-fill"></i>
+
                         </div>
-                        <span>{{ user.full_name }}</span>
+
+                        <span>
+                            {{ user.full_name }}
+                        </span>
+
                     </a>
+
                 </div>
 
             </div>
 
+
+            <!-- DASHBOARD CARDS -->
 
             <div class="cards">
 
+
+                <!-- AVAILABLE SLOTS -->
+
                 <div class="card">
+
                     <div class="card-top">
+
                         <div>
-                            <h2>12</h2>
-                            <p>Available Slots</p>
+
+                            <h2>
+                                {{ available_slots }}
+                            </h2>
+
+                            <p>
+                                Available Slots
+                            </p>
+
                         </div>
 
+
                         <div class="card-icon">
+
                             <i class="bi bi-p-circle-fill"></i>
+
                         </div>
+
                     </div>
+
                 </div>
 
+
+
+                <!-- ACTIVE BOOKINGS -->
+
                 <div class="card">
+
                     <div class="card-top">
+
                         <div>
-                            <h2>2</h2>
-                            <p>Active Bookings</p>
+
+                            <h2>
+                                {{ active_bookings }}
+                            </h2>
+
+                            <p>
+                                Active Bookings
+                            </p>
+
                         </div>
 
+
                         <div class="card-icon">
+
                             <i class="bi bi-calendar-check-fill"></i>
+
                         </div>
+
                     </div>
+
                 </div>
+
+
+
+                <!-- TOTAL SPENT -->
 
                 <div class="card">
+
                     <div class="card-top">
+
                         <div>
-                            <h2>₹450</h2>
-                            <p>Total Spent</p>
+
+                            <h2>
+                                ₹{{ total_spent|floatformat:0 }}
+                            </h2>
+
+                            <p>
+                                Total Spent
+                            </p>
+
                         </div>
 
+
                         <div class="card-icon">
+
                             <i class="bi bi-wallet2"></i>
+
                         </div>
+
                     </div>
+
                 </div>
+
 
             </div>
 
+
+
+            <!-- CURRENT BOOKING -->
+
             <div class="section-title">
-                <h2>Current Booking</h2>
-                <a href="#">View All</a>
+
+                <h2>
+                    Current Booking
+                </h2>
+
+                <a href="{% url 'booking_history' %}">
+                    View All
+                </a>
+
             </div>
 
 
             <div class="booking">
+
+                {% if current_booking %}
 
                 <div class="booking-row">
 
                     <div class="booking-info">
 
                         <div class="parking-icon">
+
                             <i class="bi bi-car-front-fill"></i>
+
                         </div>
 
+
                         <div>
-                            <h3>City Center Parking</h3>
+
+                            <h3>
+                                {{ current_booking.slot.area.name }}
+                            </h3>
+
                             <p>
-                                Slot A12 &nbsp; • &nbsp;
-                                Today, 7:00 PM - 9:00 PM
+                                Slot {{ current_booking.slot.slot_number }}
+                                &nbsp; • &nbsp;
+                                {{ current_booking.booking_date|date:"d M Y" }}
+                                &nbsp; • &nbsp;
+                                {{ current_booking.start_time|time:"h:i A" }}
+                                -
+                                {{ current_booking.end_time|time:"h:i A" }}
                             </p>
+
                         </div>
 
                     </div>
 
+
                     <div class="status">
-                        CONFIRMED
+
+                        {{ current_booking.status|upper }}
+
                     </div>
 
                 </div>
 
+                {% else %}
+
+                <div class="booking-row">
+
+                    <div class="booking-info">
+
+                        <div class="parking-icon">
+
+                            <i class="bi bi-car-front-fill"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                No Active Booking
+                            </h3>
+
+                            <p>
+                                You currently have no active parking booking.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="status">
+
+                        NO BOOKING
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
             </div>
 
 
+
+            <!-- QUICK ACTIONS -->
+
             <div class="section-title">
-                <h2>Quick Actions</h2>
+
+                <h2>
+                    Quick Actions
+                </h2>
+
             </div>
 
 
             <div class="quick-actions">
 
-                <a href="#" class="action">
+
+                <!-- FIND PARKING -->
+
+                <a href="{% url 'parking_area_user' %}" class="action">
+
                     <i class="bi bi-search"></i>
-                    <h3>Find a Parking Slot</h3>
-                    <p>Search and reserve an available slot.</p>
+
+                    <h3>
+                        Find a Parking Slot
+                    </h3>
+
+                    <p>
+                        Search and reserve an available slot.
+                    </p>
+
                 </a>
 
-                <a href="#" class="action">
+
+
+                <!-- BOOKING HISTORY -->
+
+                <a href="{% url 'booking_history' %}" class="action">
+
                     <i class="bi bi-clock-history"></i>
-                    <h3>Booking History</h3>
-                    <p>View your previous parking bookings.</p>
+
+                    <h3>
+                        Booking History
+                    </h3>
+
+                    <p>
+                        View your previous parking bookings.
+                    </p>
+
                 </a>
+
+
+
+                <!-- PROFILE -->
 
                 <a href="{% url 'profile' %}" class="action">
+
                     <i class="bi bi-person-circle"></i>
-                    <h3>Manage Profile</h3>
-                    <p>Update your account information.</p>
+
+                    <h3>
+                        Manage Profile
+                    </h3>
+
+                    <p>
+                        Update your account information.
+                    </p>
+
                 </a>
 
+
             </div>
+
 
         </main>
 

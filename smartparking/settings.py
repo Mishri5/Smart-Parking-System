@@ -41,7 +41,8 @@ INSTALLED_APPS = [
     'smartparking.accounts',
     'smartparking.core',
     'smartparking.parking',
-    'booking',
+    'smartparking.booking',
+    'smartparking.payment',
 ]
 
 MIDDLEWARE = [

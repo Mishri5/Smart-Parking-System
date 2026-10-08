@@ -2,82 +2,94 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{{ parking_area.name }} - SlotSmart</title>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
+
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: Arial, sans-serif;
         }
 
         body {
             background: #f7f1e3;
             color: #26382d;
-            min-height: 100vh;
         }
+
 
         /* ================= SIDEBAR ================= */
 
         .sidebar {
+            width: 250px;
+            background: #5f7d68;
+            color: white;
+            padding: 25px 18px;
             position: fixed;
+            height: 100vh;
             left: 0;
             top: 0;
-            width: 250px;
-            height: 100vh;
-            background: #5f7d68;
-            padding: 28px 18px;
-            color: white;
         }
 
         .logo {
-            text-align: center;
-            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 10px 35px;
         }
 
-        .logo h1 {
-            font-size: 28px;
-            font-weight: 700;
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 21px;
+        }
+
+        .logo h2 {
+            font-size: 20px;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #dce8de;
+            margin: 10px 12px 12px;
+            text-transform: uppercase;
             letter-spacing: 1px;
         }
 
-        .logo p {
-            font-size: 12px;
-            margin-top: 5px;
-            opacity: 0.85;
-        }
-
-        .menu {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
         .menu a {
-            text-decoration: none;
-            color: white;
-            padding: 14px 16px;
-            border-radius: 12px;
             display: flex;
             align-items: center;
-            gap: 14px;
-            font-size: 15px;
+            gap: 13px;
+            padding: 13px 14px;
+            margin: 5px 0;
+            color: #edf5ee;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 14px;
             transition: 0.3s;
-        }
-
-        .menu a i {
-            font-size: 19px;
         }
 
         .menu a:hover,
         .menu a.active {
-            background: rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.16);
+            color: white;
+        }
+
+        .menu i {
+            font-size: 18px;
         }
 
         .logout {
@@ -88,609 +100,677 @@
         }
 
         .logout a {
-            text-decoration: none;
-            color: white;
-            padding: 13px 16px;
             display: flex;
-            align-items: center;
             gap: 12px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.12);
-            transition: 0.3s;
+            align-items: center;
+            color: #f2e9dc;
+            text-decoration: none;
+            padding: 13px 14px;
+            border-radius: 10px;
         }
 
         .logout a:hover {
-            background: rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.12);
         }
+
 
         /* ================= MAIN ================= */
 
         .main {
             margin-left: 250px;
-            padding: 35px 45px;
+            padding: 32px 30px;
+            min-height: 100vh;
         }
 
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-        }
-
-        .top-bar h2 {
-            font-size: 30px;
-            color: #26382d;
-        }
-
-        .top-bar p {
-            color: #718078;
-            margin-top: 6px;
-        }
-
-        .profile-icon {
-            width: 48px;
-            height: 48px;
-            background: #5f7d68;
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 22px;
-        }
 
         /* ================= BACK BUTTON ================= */
 
-        .back-btn {
+        .back-link {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            text-decoration: none;
             color: #5f7d68;
-            font-weight: 600;
-            margin-bottom: 25px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 20px;
         }
 
-        .back-btn:hover {
-            color: #26382d;
+        .back-link:hover {
+            color: #405b48;
         }
 
-        /* ================= AREA HEADER ================= */
 
-        .area-header {
-            background: white;
-            border-radius: 20px;
-            padding: 28px;
-            box-shadow: 0 5px 20px rgba(38, 56, 45, 0.08);
-            margin-bottom: 25px;
-        }
+        /* ================= TOP ================= */
 
-        .area-header-top {
+        .top-section {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 20px;
-        }
-
-        .area-title {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
-
-        .area-icon {
-            width: 65px;
-            height: 65px;
-            background: #e5eee7;
-            color: #5f7d68;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 30px;
-        }
-
-        .area-title h1 {
-            font-size: 27px;
-            margin-bottom: 7px;
-        }
-
-        .area-title p {
-            color: #718078;
-            font-size: 14px;
-        }
-
-        .status {
-            padding: 8px 15px;
-            border-radius: 20px;
-            background: #e5eee7;
-            color: #4d6d58;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        /* ================= AREA INFO ================= */
-
-        .area-info {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
-            margin-top: 25px;
-        }
-
-        .info-box {
-            background: #f7f1e3;
-            border-radius: 15px;
-            padding: 18px;
-        }
-
-        .info-box i {
-            font-size: 21px;
-            color: #5f7d68;
-            margin-bottom: 10px;
-        }
-
-        .info-box h3 {
-            font-size: 23px;
-            margin-bottom: 4px;
-        }
-
-        .info-box p {
-            color: #718078;
-            font-size: 13px;
-        }
-
-        /* ================= SLOT SECTION ================= */
-
-        .slot-section {
-            background: white;
-            border-radius: 20px;
-            padding: 28px;
-            box-shadow: 0 5px 20px rgba(38, 56, 45, 0.08);
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
             margin-bottom: 25px;
         }
 
-        .section-header h2 {
-            font-size: 23px;
+        .heading h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
         }
 
-        .section-header p {
-            color: #718078;
-            font-size: 14px;
-            margin-top: 5px;
-        }
-
-        .legend {
-            display: flex;
-            gap: 18px;
+        .heading p {
+            color: #7b887e;
             font-size: 13px;
         }
 
-        .legend-item {
+        .profile {
+            background: #fffdf7;
+            padding: 6px 14px 6px 6px;
+            border-radius: 30px;
+            border: 1px solid #e0e5df;
+        }
+
+        .profile a {
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 10px;
+            text-decoration: none;
+            color: #26382d;
         }
 
-        .dot {
-            width: 11px;
-            height: 11px;
+        .profile-icon {
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
+            background: #dce7dd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #5f7d68;
+            font-size: 18px;
         }
 
-        .available-dot {
-            background: #5f7d68;
+        .profile span {
+            font-size: 13px;
+            font-weight: bold;
         }
 
-        .occupied-dot {
-            background: #b66b6b;
+
+        /* ================= AREA INFORMATION ================= */
+
+        .area-card {
+            background: #fffdf7;
+            border: 1px solid #e0e5df;
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 25px;
+            box-shadow: 0 7px 25px rgba(70, 90, 75, 0.06);
         }
 
-        /* ================= SLOT GRID ================= */
+        .area-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
 
-        .slots-grid {
+        .area-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 15px;
+            background: #dce8de;
+            color: #5f7d68;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .area-title h2 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .area-title p {
+            color: #7b887e;
+            font-size: 12px;
+        }
+
+
+        /* ================= STATS ================= */
+
+        .stats {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
         }
 
-        .slot-card {
-            border: 1px solid #e4e8e3;
-            border-radius: 16px;
-            padding: 20px;
-            transition: 0.3s;
-            background: #fff;
+        .stat-box {
+            border: 1px solid #e2e7e1;
+            border-radius: 12px;
+            padding: 15px;
+            background: #faf8f0;
         }
 
-        .slot-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(38, 56, 45, 0.08);
+        .stat-box span {
+            display: block;
+            color: #89948c;
+            font-size: 11px;
+            margin-bottom: 7px;
         }
 
-        .slot-card.available {
-            border-color: #b8cdbd;
+        .stat-box strong {
+            font-size: 18px;
         }
 
-        .slot-card.occupied {
-            background: #faf7f5;
-            opacity: 0.8;
+        .available {
+            color: #4d7458;
         }
 
-        .slot-top {
+        .occupied {
+            color: #9b665d;
+        }
+
+
+        /* ================= SLOT SECTION ================= */
+
+        .section-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 18px;
         }
 
-        .slot-number {
+        .section-header h2 {
             font-size: 20px;
-            font-weight: 700;
-            color: #26382d;
         }
 
-        .slot-status {
-            font-size: 11px;
-            font-weight: 600;
-            padding: 6px 9px;
+        .section-header p {
+            color: #7b887e;
+            font-size: 12px;
+        }
+
+
+        /* ================= SLOT GRID ================= */
+
+        .slot-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .slot-card {
+            background: #fffdf7;
+            border: 1px solid #e0e5df;
             border-radius: 15px;
-        }
-
-        .slot-status.available {
-            background: #e5eee7;
-            color: #4d6d58;
-        }
-
-        .slot-status.occupied {
-            background: #f1dddd;
-            color: #9b5555;
-        }
-
-        .slot-icon {
-            font-size: 30px;
-            color: #5f7d68;
-            margin-bottom: 12px;
-        }
-
-        .occupied .slot-icon {
-            color: #b66b6b;
-        }
-
-        .slot-type {
-            color: #718078;
-            font-size: 13px;
-            margin-bottom: 15px;
-        }
-
-        /* ================= BOOK BUTTON ================= */
-
-        .book-btn {
-            width: 100%;
-            border: none;
-            background: #5f7d68;
-            color: white;
-            padding: 11px;
-            border-radius: 10px;
-            cursor: pointer;
-            text-decoration: none;
-            display: block;
-            text-align: center;
-            font-size: 14px;
-            font-weight: 600;
+            padding: 17px;
             transition: 0.3s;
         }
 
+        .slot-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(70, 90, 75, 0.10);
+        }
+
+        .slot-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .slot-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: #dce8de;
+            color: #5f7d68;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+        }
+
+        .slot-status {
+            padding: 5px 8px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: bold;
+        }
+
+        .slot-available {
+            background: #e5eee6;
+            color: #4d7458;
+        }
+
+        .slot-occupied {
+            background: #f1e2df;
+            color: #9b665d;
+        }
+
+        .slot-card h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .slot-type {
+            color: #7b887e;
+            font-size: 11px;
+            margin-bottom: 15px;
+        }
+
+        .book-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background: #5f7d68;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
         .book-btn:hover {
-            background: #4d6d58;
+            background: #4f6d59;
         }
 
         .disabled-btn {
+            display: block;
             width: 100%;
-            background: #e7e7e7;
-            color: #999;
-            padding: 11px;
-            border-radius: 10px;
+            padding: 10px;
+            background: #e2e5e2;
+            color: #8a918b;
             text-align: center;
-            font-size: 14px;
-            font-weight: 600;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: not-allowed;
         }
+
 
         /* ================= EMPTY ================= */
 
-        .empty {
+        .empty-message {
+            grid-column: 1 / -1;
             text-align: center;
+            background: #fffdf7;
+            border: 1px solid #e0e5df;
+            border-radius: 18px;
             padding: 50px 20px;
-            color: #718078;
         }
 
-        .empty i {
+        .empty-message i {
             font-size: 45px;
-            margin-bottom: 15px;
+            color: #9ab3a0;
             display: block;
+            margin-bottom: 15px;
         }
+
+        .empty-message h3 {
+            margin-bottom: 8px;
+        }
+
+        .empty-message p {
+            color: #7b887e;
+            font-size: 13px;
+        }
+
 
         /* ================= RESPONSIVE ================= */
 
-        @media (max-width: 1100px) {
+        @media (max-width: 1000px) {
 
-            .slots-grid {
+            .slot-grid {
                 grid-template-columns: repeat(3, 1fr);
             }
 
-            .area-info {
-                grid-template-columns: repeat(2, 1fr);
-            }
         }
 
-        @media (max-width: 850px) {
+        @media (max-width: 800px) {
 
             .sidebar {
-                width: 210px;
+                width: 70px;
+                padding: 20px 10px;
+            }
+
+            .logo {
+                justify-content: center;
+            }
+
+            .logo-text,
+            .menu-title,
+            .menu span,
+            .logout span {
+                display: none;
+            }
+
+            .menu a,
+            .logout a {
+                justify-content: center;
             }
 
             .main {
-                margin-left: 210px;
-                padding: 25px;
+                margin-left: 70px;
             }
 
-            .slots-grid {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .slot-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+
         }
 
-        @media (max-width: 650px) {
-
-            .sidebar {
-                position: relative;
-                width: 100%;
-                height: auto;
-            }
-
-            .logout {
-                position: relative;
-                left: auto;
-                right: auto;
-                bottom: auto;
-                margin-top: 20px;
-            }
+        @media (max-width: 550px) {
 
             .main {
-                margin-left: 0;
                 padding: 20px;
             }
 
-            .area-header-top {
+            .top-section {
                 flex-direction: column;
-            }
-
-            .slots-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .area-info {
-                grid-template-columns: 1fr;
-            }
-
-            .section-header {
-                flex-direction: column;
-                align-items: flex-start;
                 gap: 15px;
             }
+
+            .profile {
+                align-self: flex-end;
+            }
+
+            .slot-grid {
+                grid-template-columns: 1fr;
+            }
+
         }
     </style>
+
 </head>
+
 
 <body>
 
-    <!-- ================= SIDEBAR ================= -->
 
-    <aside class="sidebar">
-
-        <div class="logo">
-            <h1>SlotSmart</h1>
-            <p>Smart Parking Management</p>
-        </div>
-
-        <nav class="menu">
-
-            <!-- Dashboard -->
-            <a href="{% url 'user_dashboard' %}">
-                <i class="bi bi-grid-fill"></i>
-                <span>Dashboard</span>
-            </a>
-
-            <!-- Find Parking -->
-            <a href="{% url 'parking_area_user' %}" class="active">
-                <i class="bi bi-p-square-fill"></i>
-                <span>Find Parking</span>
-            </a>
-
-            <!-- My Bookings -->
-            <a href="#">
-                <i class="bi bi-calendar-check"></i>
-                <span>My Bookings</span>
-            </a>
-
-            <!-- Payments -->
-            <a href="#">
-                <i class="bi bi-credit-card"></i>
-                <span>Payments</span>
-            </a>
-
-            <!-- Profile -->
-            <a href="{% url 'profile' %}">
-                <i class="bi bi-person"></i>
-                <span>Profile</span>
-            </a>
-
-        </nav>
-
-        <!-- Logout -->
-        <div class="logout">
-            <a href="{% url 'login' %}">
-                <i class="bi bi-box-arrow-right"></i>
-                <span>Logout</span>
-            </a>
-        </div>
-
-    </aside>
+    <div class="dashboard">
 
 
-    <!-- ================= MAIN CONTENT ================= -->
+        <!-- ================= SIDEBAR ================= -->
 
-    <main class="main">
+        <aside class="sidebar">
 
-        <!-- TOP BAR -->
 
-        <div class="top-bar">
+            <div class="logo">
 
-            <div>
-                <h2>Parking Details</h2>
-                <p>Choose an available parking slot</p>
+                <div class="logo-icon">
+
+                    <i class="bi bi-car-front-fill"></i>
+
+                </div>
+
+                <div class="logo-text">
+                    SlotSmart
+                </div>
+
             </div>
 
-            <div class="profile-icon">
-                <i class="bi bi-person"></i>
+
+            <div class="menu-title">
+                Menu
             </div>
 
-        </div>
+
+            <div class="menu">
 
 
-        <!-- BACK BUTTON -->
+                <!-- Dashboard -->
 
-        <a href="{% url 'parking_area_user' %}" class="back-btn">
-            <i class="bi bi-arrow-left"></i>
-            Back to Parking Areas
-        </a>
+                <a href="{% url 'user_dashboard' %}">
+
+                    <i class="bi bi-grid-1x2-fill"></i>
+
+                    <span>
+                        Dashboard
+                    </span>
+
+                </a>
 
 
-        <!-- ================= PARKING AREA INFORMATION ================= -->
+                <!-- Find Parking -->
 
-        <section class="area-header">
+                <a href="{% url 'parking_area_user' %}" class="active">
 
-            <div class="area-header-top">
+                    <i class="bi bi-p-square-fill"></i>
 
-                <div class="area-title">
+                    <span>
+                        Find Parking
+                    </span>
+
+                </a>
+
+
+                <!-- My Bookings -->
+
+                <a href="{% url 'booking_history' %}">
+
+                    <i class="bi bi-calendar-check"></i>
+
+                    <span>
+                        My Bookings
+                    </span>
+
+                </a>
+
+
+                <!-- Payments -->
+
+                <a href="{% url 'payment_history' %}">
+
+                    <i class="bi bi-credit-card"></i>
+
+                    <span>
+                        Payments
+                    </span>
+
+                </a>
+
+
+                <!-- Profile -->
+
+                <a href="{% url 'profile' %}">
+
+                    <i class="bi bi-person"></i>
+
+                    <span>
+                        Profile
+                    </span>
+
+                </a>
+
+
+            </div>
+
+
+            <!-- Logout -->
+
+            <div class="logout">
+
+                <a href="{% url 'login' %}">
+
+                    <i class="bi bi-box-arrow-left"></i>
+
+                    <span>
+                        Logout
+                    </span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- ================= MAIN ================= -->
+
+        <main class="main">
+
+
+            <!-- Back -->
+
+            <a href="{% url 'parking_area_user' %}" class="back-link">
+
+                <i class="bi bi-arrow-left"></i>
+
+                Back to Parking Areas
+
+            </a>
+
+
+
+            <!-- ================= TOP SECTION ================= -->
+
+            <div class="top-section">
+
+
+                <div class="heading">
+
+                    <h1>
+                        {{ parking_area.name }}
+                    </h1>
+
+                    <p>
+                        Check parking slots and choose an available slot.
+                    </p>
+
+                </div>
+
+
+                <!-- Profile -->
+
+                <div class="profile">
+
+                    <a href="{% url 'profile' %}">
+
+                        <div class="profile-icon">
+
+                            <i class="bi bi-person-fill"></i>
+
+                        </div>
+
+                        <span>
+                            My Profile
+                        </span>
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================= AREA DETAILS ================= -->
+
+            <div class="area-card">
+
+
+                <div class="area-header">
+
 
                     <div class="area-icon">
-                        <i class="bi bi-p-square-fill"></i>
+
+                        <i class="bi bi-building"></i>
+
                     </div>
 
-                    <div>
 
-                        <h1>
+                    <div class="area-title">
+
+                        <h2>
                             {{ parking_area.name }}
-                        </h1>
+                        </h2>
 
                         <p>
-                            <i class="bi bi-geo-alt"></i>
+
+                            <i class="bi bi-geo-alt-fill"></i>
+
                             {{ parking_area.location }}
+
                         </p>
 
                     </div>
 
+
                 </div>
 
 
-                {% if parking_area.is_active %}
 
-                <div class="status">
-                    <i class="bi bi-check-circle"></i>
-                    Active
+                <!-- Dynamic Statistics -->
+
+                <div class="stats">
+
+
+                    <!-- Available -->
+
+                    <div class="stat-box">
+
+                        <span>
+                            Available Slots
+                        </span>
+
+                        <strong class="available">
+
+                            {{ available_slots }}
+
+                        </strong>
+
+                    </div>
+
+
+
+                    <!-- Occupied -->
+
+                    <div class="stat-box">
+
+                        <span>
+                            Occupied Slots
+                        </span>
+
+                        <strong class="occupied">
+
+                            {{ occupied_slots }}
+
+                        </strong>
+
+                    </div>
+
+
+
+                    <!-- Total -->
+
+                    <div class="stat-box">
+
+                        <span>
+                            Total Slots
+                        </span>
+
+                        <strong>
+
+                            {{ parking_area.total_slots }}
+
+                        </strong>
+
+                    </div>
+
+
                 </div>
 
-                {% else %}
-
-                <div class="status">
-                    Inactive
-                </div>
-
-                {% endif %}
 
             </div>
 
 
-            <!-- AREA STATISTICS -->
 
-            <div class="area-info">
-
-                <!-- Available -->
-                <div class="info-box">
-
-                    <i class="bi bi-p-circle-fill"></i>
-
-                    <h3>
-                        {{ available_slots }}
-                    </h3>
-
-                    <p>
-                        Available Slots
-                    </p>
-
-                </div>
-
-
-                <!-- Occupied -->
-                <div class="info-box">
-
-                    <i class="bi bi-car-front-fill"></i>
-
-                    <h3>
-                        {{ occupied_slots }}
-                    </h3>
-
-                    <p>
-                        Occupied Slots
-                    </p>
-
-                </div>
-
-
-                <!-- Total -->
-                <div class="info-box">
-
-                    <i class="bi bi-grid-3x3-gap-fill"></i>
-
-                    <h3>
-                        {{ parking_slots|length }}
-                    </h3>
-
-                    <p>
-                        Total Slots
-                    </p>
-
-                </div>
-
-
-                <!-- Location -->
-                <div class="info-box">
-
-                    <i class="bi bi-geo-alt-fill"></i>
-
-                    <h3>
-                        Parking
-                    </h3>
-
-                    <p>
-                        {{ parking_area.location }}
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ================= PARKING SLOTS ================= -->
-
-        <section class="slot-section">
+            <!-- ================= SLOT SECTION ================= -->
 
             <div class="section-header">
 
@@ -701,149 +781,146 @@
                     </h2>
 
                     <p>
-                        Select an available slot to continue booking
+                        Select an available slot to continue booking.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= SLOT GRID ================= -->
+
+            <div class="slot-grid">
+
+
+                {% for slot in parking_slots %}
+
+
+                <!-- ONE SLOT -->
+
+                <div class="slot-card">
+
+
+                    <div class="slot-top">
+
+
+                        <div class="slot-icon">
+
+                            <i class="bi bi-p-square-fill"></i>
+
+                        </div>
+
+
+                        <!-- Dynamic Status -->
+
+                        {% if slot.is_occupied %}
+
+                        <div class="slot-status slot-occupied">
+
+                            OCCUPIED
+
+                        </div>
+
+                        {% else %}
+
+                        <div class="slot-status slot-available">
+
+                            AVAILABLE
+
+                        </div>
+
+                        {% endif %}
+
+
+                    </div>
+
+
+
+                    <!-- Slot Number -->
+
+                    <h3>
+
+                        Slot {{ slot.slot_number }}
+
+                    </h3>
+
+
+
+                    <!-- Slot Type -->
+
+                    <div class="slot-type">
+
+                        Type:
+
+                        <strong>
+
+                            {{ slot.slot_type|title }}
+
+                        </strong>
+
+                    </div>
+
+
+
+                    <!-- Booking Button -->
+
+                    {% if slot.is_occupied %}
+
+                    <div class="disabled-btn">
+
+                        Currently Occupied
+
+                    </div>
+
+                    {% else %}
+
+                    <a href="{% url 'booking' slot.id %}" class="book-btn">
+
+                        Book This Slot
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                    {% endif %}
+
+
+                </div>
+
+
+                {% empty %}
+
+
+                <!-- No Slots -->
+
+                <div class="empty-message">
+
+                    <i class="bi bi-p-square"></i>
+
+                    <h3>
+                        No Parking Slots Found
+                    </h3>
+
+                    <p>
+                        There are currently no active slots in this parking area.
                     </p>
 
                 </div>
 
 
-                <!-- LEGEND -->
-
-                <div class="legend">
-
-                    <div class="legend-item">
-
-                        <span class="dot available-dot"></span>
-
-                        Available
-
-                    </div>
-
-
-                    <div class="legend-item">
-
-                        <span class="dot occupied-dot"></span>
-
-                        Occupied
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- SLOT LIST -->
-
-            {% if parking_slots %}
-
-            <div class="slots-grid">
-
-                {% for slot in parking_slots %}
-
-                {% if slot.is_occupied %}
-
-                <!-- ================= OCCUPIED SLOT ================= -->
-
-                <div class="slot-card occupied">
-
-                    <div class="slot-top">
-
-                        <div class="slot-number">
-                            {{ slot.slot_number }}
-                        </div>
-
-                        <div class="slot-status occupied">
-                            Occupied
-                        </div>
-
-                    </div>
-
-
-                    <div class="slot-icon">
-                        <i class="bi bi-car-front-fill"></i>
-                    </div>
-
-
-                    <div class="slot-type">
-                        {{ slot.slot_type }}
-                    </div>
-
-
-                    <div class="disabled-btn">
-                        Not Available
-                    </div>
-
-                </div>
-
-
-                {% else %}
-
-                <!-- ================= AVAILABLE SLOT ================= -->
-
-                <div class="slot-card available">
-
-                    <div class="slot-top">
-
-                        <div class="slot-number">
-                            {{ slot.slot_number }}
-                        </div>
-
-                        <div class="slot-status available">
-                            Available
-                        </div>
-
-                    </div>
-
-
-                    <div class="slot-icon">
-                        <i class="bi bi-car-front-fill"></i>
-                    </div>
-
-
-                    <div class="slot-type">
-                        {{ slot.slot_type }}
-                    </div>
-
-
-                    <a href="{% url 'booking' slot.id %}" class="book-btn">
-                        Select Slot
-                        <i class="bi bi-arrow-right"></i>
-                    </a>
-
-                </div>
-
-                {% endif %}
-
                 {% endfor %}
 
-            </div>
-
-
-            {% else %}
-
-            <!-- ================= NO SLOTS ================= -->
-
-            <div class="empty">
-
-                <i class="bi bi-p-square"></i>
-
-                <h3>
-                    No Parking Slots Found
-                </h3>
-
-                <p>
-                    There are currently no parking slots available
-                    in this parking area.
-                </p>
 
             </div>
 
-            {% endif %}
 
-        </section>
+        </main>
 
-    </main>
+
+    </div>
+
 
 </body>
 

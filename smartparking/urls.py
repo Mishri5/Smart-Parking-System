@@ -22,8 +22,11 @@ from smartparking.core.views import *
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("", home, name="home"),
-    path("accounts/", include("smartparking.accounts.urls")),
     path('', include('smartparking.core.urls')),
-    path('', include('smartparking.parking.urls')),
+    path("accounts/", include("smartparking.accounts.urls")),
+    path("parking/", include('smartparking.parking.urls')),
+    path("booking/", include('smartparking.booking.urls')),
+    path('payment/', include('smartparking.payment.urls')),
 ]
+
+

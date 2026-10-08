@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>SlotSmart - Profile</title>
+    <title> SlotSmart </title>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
@@ -373,38 +373,47 @@
 
             </div>
 
+
             <div class="menu-title">
                 Menu
             </div>
 
+
             <div class="menu">
 
-                <a href="{% url 'home' %}">
+                <a href="{% url 'user_dashboard' %}">
                     <i class="bi bi-grid-1x2-fill"></i>
-                    <span>Dashboard</span>
+                    <span> Dashboard </span>
+
                 </a>
 
-                <a href="#">
+
+                <a href="{% url 'parking_area_user' %}">
                     <i class="bi bi-p-square-fill"></i>
-                    <span>Find Parking</span>
+                    <span> Find Parking </span>
                 </a>
 
-                <a href="#">
+
+                <a href="{% url 'booking_history' %}">
                     <i class="bi bi-calendar-check"></i>
-                    <span>My Bookings</span>
+                    <span> My Bookings </span>
                 </a>
 
-                <a href="#">
+
+                <a href="{% url 'payment_history' %}">
                     <i class="bi bi-credit-card"></i>
-                    <span>Payments</span>
+                    <span> Payments </span>
                 </a>
+
 
                 <a href="{% url 'profile' %}" class="active">
                     <i class="bi bi-person"></i>
-                    <span>Profile</span>
+                    <span> Profile </span>
+
                 </a>
 
             </div>
+
 
             <div class="logout">
 
