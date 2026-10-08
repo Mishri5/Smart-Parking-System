@@ -1,6 +1,10 @@
 from django.urls import path
-from .views import parking_area_list, parking_area_detail, add_parking_area, parking_slot_list, add_parking_slot, edit_parking_slot,edit_parking_area
+from .views import parking_area_list, parking_area_detail, add_parking_area, parking_slot_list, add_parking_slot, edit_parking_slot,edit_parking_area, parking_area_user, parking_area_detail_user
+
+
 urlpatterns = [
+    path('user/', parking_area_user, name='parking_area_user'),
+    path('user/<int:area_id>/', parking_area_detail_user, name='parking_area_detail_user'),
     path('', parking_area_list, name='parking_area_list'),
     path('add/',add_parking_area, name='add_parking_area'),
     path('<int:area_id>/slots/add/', add_parking_slot, name="add_parking_slot"),
