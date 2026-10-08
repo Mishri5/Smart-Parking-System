@@ -1,15 +1,80 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import logout
+from django.contrib.auth.decorators import login_required
 from django.utils import timezone
 from django.db.models import Sum
 from datetime import timedelta
 from accounts.models import User
 from parking.models import ParkingArea, ParkingSlot
+from booking.models import Booking
+from payment.models import Payment as UserPayment
 from .models import Payment
 
 
 def home(request):
     return render(request, 'core/home.html')
+
+@login_required
+def user_dashboard(request):
+
+    user = request.user
+    user_email = user.email
+
+    total_slots = ParkingSlot.objects.filter(
+        is_active=True
+    ).count()
+
+    available_slots = ParkingSlot.objects.filter(
+        is_active=True,
+        is_occupied=False
+    ).count()
+
+    occupied_slots = ParkingSlot.objects.filter(
+        is_active=True,
+        is_occupied=True
+    ).count()
+
+    total_parking_areas = ParkingArea.objects.filter(
+        is_active=True
+    ).count()
+
+    active_bookings = Booking.objects.filter(
+        user_email=user_email,
+        status='confirmed'
+    ).count()
+
+    total_spent = UserPayment.objects.filter(
+        user_email=user_email,
+        status='successful'
+    ).aggregate(
+        total=Sum('amount')
+    )['total'] or 0
+
+    current_booking = Booking.objects.filter(
+        user_email=user_email,
+        status='confirmed'
+    ).select_related(
+        'slot',
+        'slot__area'
+    ).order_by(
+        'booking_date',
+        'start_time'
+    ).first()
+
+    return render(
+        request,
+        'core/user_dashboard.html',
+        {
+            'user': user,
+            'total_slots': total_slots,
+            'available_slots': available_slots,
+            'occupied_slots': occupied_slots,
+            'total_parking_areas': total_parking_areas,
+            'active_bookings': active_bookings,
+            'total_spent': total_spent,
+            'current_booking': current_booking,
+        }
+    )
 def admin_dashboard(request):
     total_users = User.objects.count()
     total_parking_areas = ParkingArea.objects.count()
