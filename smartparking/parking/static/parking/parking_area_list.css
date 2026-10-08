@@ -1,0 +1,146 @@
+body {
+    margin: 0;
+    padding: 30px;
+    background-color: #F7F5EF;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #26352B;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.parking-area {
+    background-color: #FFFFFF;
+    border: 1px solid #D8E0D9;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    transition: 0.2s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.parking-area h2 {
+    margin: 0 0 10px;
+    color: #5F7F69;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.parking-area p {
+    margin: 6px 0;
+    color: #6B756E;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.parking-area:hover {
+    transform: translateY(-4px);
+    border-color: #8FAF9A;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px;
+    }
+
+    .parking-area {
+        padding: 16px;
+    }
+}
+
+.parking-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    margin: 0 0 30px;
+    color: #26352B;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.heading-line {
+    width: 60px;
+    height: 3px;
+    margin: -18px auto 30px;
+    background-color: #8FAF9A;
+    border-radius: 3px;
+}
+
+.slot-info {
+    color: #5F7F69 !important;
+    font-weight: 600;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.active {
+    background-color: #DDE9DF;
+    color: #5F7F69;
+}
+
+.status.inactive {
+    background-color: #F8DADA;
+    color: #B84C4C;
+}
+
+.manage-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 16px;
+    background-color: #5F7F69;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.manage-button:hover {
+    background-color: #8FAF9A;
+}
+
+.parking-area .available-info {
+    margin: 6px 0;
+    color: #5F7F69;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.parking-area .occupied-info {
+    margin: 6px 0;
+    color: #B84C4C;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.add-area-button {
+    display: block;
+    margin: 0 auto 25px;
+    padding: 10px 18px;
+    background-color: #5F7F69;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.add-area-button:hover {
+    background-color: #8FAF9A;
+}

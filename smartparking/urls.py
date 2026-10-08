@@ -25,4 +25,5 @@ urlpatterns = [
     path("", home, name="home"),
     path("accounts/", include("smartparking.accounts.urls")),
     path('', include('smartparking.core.urls')),
+    path('', include('smartparking.parking.urls')),
 ]

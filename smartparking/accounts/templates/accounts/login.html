@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> SlotSmart </title>
+    <title>SlotSmart</title>
 
     <style>
         * {
@@ -187,17 +187,6 @@
             font-size: 13px;
         }
 
-        .remember {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            color: #66736a;
-        }
-
-        .remember input {
-            accent-color: #5f7d68;
-        }
-
         .forgot {
             text-decoration: none;
             color: #5f7d68;
@@ -272,6 +261,7 @@
         }
 
         @media (max-width: 800px) {
+
             .container {
                 max-width: 500px;
             }
@@ -287,6 +277,7 @@
         }
 
         @media (max-width: 450px) {
+
             body {
                 padding: 15px;
             }
@@ -310,55 +301,99 @@
 
     <div class="container">
 
+        <!-- LEFT SIDE -->
         <div class="left-section">
+
             <div class="circle-one"></div>
             <div class="circle-two"></div>
 
             <div class="logo">
                 <div class="logo-icon">🚗</div>
-                <div class="logo-text"> SlotSmart </div>
+                <div class="logo-text">SlotSmart</div>
             </div>
 
             <div class="left-content">
-                <h1>Park smarter. <br> Move easier. </h1>
+
+                <h1>
+                    Park smarter.<br>
+                    Move easier.
+                </h1>
+
                 <p>
                     Find available parking spaces, reserve your
                     slot and manage your bookings easily with
                     SlotSmart.
                 </p>
+
             </div>
 
         </div>
 
+
+        <!-- RIGHT SIDE -->
         <div class="right-section">
 
             <div class="login-box">
 
                 <h2>Welcome back</h2>
 
-                <p class="login-subtitle"> Login to your SlotSmart account </p>
+                <p class="login-subtitle">
+                    Login to your SlotSmart account
+                </p>
 
 
-                <form method="POST" action="{% url 'login' %}">
+                <!-- ONLY ONE FORM -->
+                <form method="POST">
+
                     {% csrf_token %}
 
+
+                    <!-- EMAIL -->
                     <div class="input-group">
-                        <label> Email </label>
+
+                        <label>Email</label>
+
                         <div class="input-box">
-                            <input type="email" name="username" placeholder="Enter your email" required>
+
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                required
+                            >
+
                         </div>
+
                     </div>
 
-                    <div class="input-group">
-                        <label> Password </label>
-                        <div class="input-box">
-                            <input type="password" name="password" id="password" placeholder="Enter your password"
-                                required>
 
-                            <span class="show-password" onclick="showPassword()">👁</span>
+                    <!-- PASSWORD -->
+                    <div class="input-group">
+
+                        <label>Password</label>
+
+                        <div class="input-box">
+
+                            <input
+                                type="password"
+                                name="password"
+                                id="password"
+                                placeholder="Enter your password"
+                                required
+                            >
+
+                            <span
+                                class="show-password"
+                                onclick="showPassword()">
+                                👁
+                            </span>
+
                         </div>
+
                     </div>
 
+
+                    <!-- FORGOT PASSWORD -->
                     <div class="options">
 
                         <a href="#" class="forgot">
@@ -367,21 +402,38 @@
 
                     </div>
 
+
+                    <!-- ERROR MESSAGE -->
                     {% if error %}
+
                     <div class="error-message">
                         {{ error }}
                     </div>
+
                     {% endif %}
 
-                    <a href="{% url 'user_dashboard' %}"><button type="submit" class="login-btn"> Login </button> </a>
+
+                    <!-- LOGIN BUTTON -->
+                    <button type="submit" class="login-btn">
+                        Login
+                    </button>
 
                 </form>
 
-                <div class="divider"> OR </div>
+
+                <div class="divider">
+                    OR
+                </div>
+
 
                 <div class="register-text">
+
                     Don't have an account?
-                    <a href="{% url 'register' %}"> Create Account </a>
+
+                    <a href="{% url 'register' %}">
+                        Create Account
+                    </a>
+
                 </div>
 
             </div>
@@ -390,16 +442,25 @@
 
     </div>
 
+
     <script>
+
         function showPassword() {
+
             var password = document.getElementById("password");
 
             if (password.type === "password") {
+
                 password.type = "text";
+
             } else {
+
                 password.type = "password";
+
             }
+
         }
+
     </script>
 
 </body>

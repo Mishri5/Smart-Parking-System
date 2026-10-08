@@ -1,0 +1,131 @@
+body {
+    margin: 0;
+    padding: 30px;
+    background-color: #F7F5EF;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #26352B;
+}
+
+.parking-detail-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.parking-detail-container h1 {
+    margin-bottom: 30px;
+    margin-bottom: 15px;
+    color: #26352B;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.parking-detail-container p {
+    margin: 6px 0;
+    color: #6B756E;
+    font-size: 14px;
+}
+
+.parking-detail-container h2 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    color: #26352B;
+}
+
+.slot-card {
+    background-color: #FFFFFF;
+    border: 1px solid #D8E0D9;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.slot-card:hover {
+    border-color: #8FAF9A;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.slot-card strong {
+    color: #5F7F69;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.slot-card span {
+    color: #6B756E;
+    font-size: 14px;
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.available {
+    background-color: #DDE9DF;
+    color: #5F7F69;
+}
+
+.status.occupied {
+    background-color: #F8DADA;
+    color: #B84C4C;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px;
+    }
+
+    .slot-card {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
+.back-button {
+    margin-top: 25px;
+    padding: 10px 20px;
+    background-color: #5F7F69;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.back-button:hover {
+    background-color: #8FAF9A;
+}
+
+.available-summary {
+    color: #5F7F69 !important;
+    font-weight: 600;
+}
+
+.occupied-summary {
+    color: #B84C4C !important;
+    font-weight: 600;
+}
+
+.slot-type {
+    padding: 5px 10px;
+    background-color: #F7F5EF;
+    border: 1px solid #D8E0D9;
+    border-radius: 6px;
+    color: #5F7F69 !important;
+    font-size: 12px !important;
+    font-weight: 600;
+}
+
+.section-divider {
+    width: 100%;
+    height: 1px;
+    background-color: #D8E0D9;
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
