@@ -4,8 +4,6 @@ from .views import (
     booking_page,
     booking_success,
     booking_history,
-    payment_page,
-    payment_success,
 )
 
 
@@ -32,18 +30,5 @@ urlpatterns = [
         name='booking_history'
     ),
 
-    # Demo payment
-    path(
-        'payment/<int:booking_id>/',
-        payment_page,
-        name='payment_page'
-    ),
-
-    # Demo payment success
-    path(
-        'payment-success/<int:booking_id>/',
-        payment_success,
-        name='payment_success'
-    ),
 
 ]

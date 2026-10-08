@@ -5,17 +5,15 @@ from .models import Payment
 from smartparking.booking.models import Booking
 
 
-# =========================================================
-# PAYMENT PAGE
-# =========================================================
-
 def payment_page(request, booking_id):
 
     if not request.user.is_authenticated:
+
         messages.error(
             request,
             'Please login before making payment.'
         )
+
         return redirect('login')
 
     booking = get_object_or_404(
@@ -31,14 +29,10 @@ def payment_page(request, booking_id):
         'payment/payment.html',
         {
             'booking': booking,
-            'parking_area': parking_area,
+            'parking_area': parking_area
         }
     )
 
-
-# =========================================================
-# PAYMENT SUCCESS
-# =========================================================
 
 def payment_success(request, booking_id):
 
@@ -52,6 +46,7 @@ def payment_success(request, booking_id):
     )
 
     if request.method != 'POST':
+
         return redirect(
             'payment_page',
             booking_id=booking.id
@@ -101,6 +96,11 @@ def payment_success(request, booking_id):
 
         payment.save()
 
+    messages.success(
+        request,
+        f'Payment of ₹{booking.total_amount} completed successfully.'
+    )
+
     parking_area = booking.slot.area
 
     return render(
@@ -109,14 +109,10 @@ def payment_success(request, booking_id):
         {
             'payment': payment,
             'booking': booking,
-            'parking_area': parking_area,
+            'parking_area': parking_area
         }
     )
 
-
-# =========================================================
-# PAYMENT HISTORY
-# =========================================================
 
 def payment_history(request):
 
