@@ -1,0 +1,102 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Management</title>
+
+    <link rel="stylesheet"
+          href="{% static 'payment/css/admin_payment_list.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div>
+            <h1>Payment Management</h1>
+            <p>View and manage parking payments.</p>
+        </div>
+
+        <button type="button"
+                class="back-dashboard"
+                onclick="window.location.href='{% url 'admin_dashboard' %}'">
+            ← Back to Dashboard
+        </button>
+
+    </div>
+
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Payment ID</th>
+                    <th>User Email</th>
+                    <th>Vehicle Number</th>
+                    <th>Parking Area</th>
+                    <th>Slot</th>
+                    <th>Payment Method</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Payment Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for payment in payments %}
+
+                <tr>
+
+                    <td>{{ payment.payment_id }}</td>
+
+                    <td>{{ payment.user_email }}</td>
+
+                    <td>{{ payment.booking.vehicle_number }}</td>
+
+                    <td>{{ payment.booking.slot.area.name }}</td>
+
+                    <td>{{ payment.booking.slot.slot_number }}</td>
+
+                    <td>{{ payment.get_payment_method_display }}</td>
+
+                    <td>₹{{ payment.amount }}</td>
+
+                    <td>
+                        <span class="status {{ payment.status }}">
+                            {{ payment.get_status_display }}
+                        </span>
+                    </td>
+
+                    <td>{{ payment.payment_date|date:"d M Y, h:i A" }}</td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="9" class="no-data">
+                        No payment records found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
