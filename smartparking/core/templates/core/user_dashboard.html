@@ -392,10 +392,97 @@
                 grid-template-columns: 1fr;
             }
         }
+
+    .message-container {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 9999;
+            width: 350px;
+        }
+
+        .popup-message {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fffdf7;
+            border: 1px solid #e1e7e1;
+            border-left: 4px solid #5f7d68;
+            border-radius: 12px;
+            padding: 14px 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 10px 30px rgba(70, 90, 75, 0.15);
+            animation: popupShow 0.3s ease;
+        }
+
+        .popup-message.error {
+            border-left-color: #b85c5c;
+        }
+
+        .popup-message.warning {
+            border-left-color: #c59b4a;
+        }
+
+        .popup-icon {
+            color: #5f7d68;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .popup-message.error .popup-icon {
+            color: #b85c5c;
+        }
+
+        .popup-message.warning .popup-icon {
+            color: #c59b4a;
+        }
+
+        .popup-text {
+            flex: 1;
+            color: #26382d;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .popup-message button {
+            border: none;
+            background: none;
+            color: #8a968d;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .popup-message button:hover {
+            color: #26382d;
+        }   
     </style>
 </head>
 
 <body>
+
+    {% if messages %}
+       <div class="message-container">
+            {% for message in messages %}
+               <div class="popup-message {{ message.tags }}">
+                   <div class="popup-icon">
+                       {% if message.tags == 'success' %}
+                           <i class="bi bi-check-circle-fill"></i>
+                           {% elif message.tags == 'error' %}
+                         <i class="bi bi-x-circle-fill"></i>
+                           {% else %}
+                          <i class="bi bi-info-circle-fill"></i>
+                     {% endif %}
+                 </div>
+
+                   <div class="popup-text">{{ message }}</div>
+
+                        <button type="button" onclick="closeMessage(this)" aria-label="Close notification">
+                           <i class="bi bi-x"></i>
+                      </button>
+                    </div>
+              {% endfor %}
+         </div>
+     {% endif %}
 
     <div class="dashboard">
 
@@ -785,6 +872,39 @@
         </main>
 
     </div>
+
+    <script>
+    function closeMessage(button) {
+
+        const message = button.parentElement;
+
+        message.style.opacity = "0";
+        message.style.transform = "translateX(30px)";
+
+        setTimeout(function () {
+            message.remove();
+        }, 300);
+    }
+
+
+    setTimeout(function () {
+
+        const messages = document.querySelectorAll(".popup-message");
+
+        messages.forEach(function (message) {
+
+            message.style.opacity = "0";
+            message.style.transform = "translateX(30px)";
+
+            setTimeout(function () {
+                message.remove();
+            }, 300);
+
+        });
+
+    }, 4000);
+</script>
+
 
 </body>
 

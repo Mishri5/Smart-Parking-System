@@ -6,6 +6,7 @@ from django.db import transaction
 
 from .models import Booking
 from parking.models import ParkingSlot
+from payment.models import Payment
 
 def admin_booking_list(request):
     bookings = Booking.objects.select_related(
@@ -234,6 +235,11 @@ def booking_page(request, slot_id):
                 status='confirmed'
             )
 
+            messages.success(
+            request,
+            'Booking confirmed successfully!'
+        )
+
         return redirect(
             'booking_success',
             booking_id=booking.id
@@ -343,13 +349,14 @@ def payment_page(request, booking_id):
 
     return render(
         request,
-        'booking/payment.html',
+        'payment/payment.html',
         {
             'booking': booking,
             'parking_area': parking_area,
         }
     )
     
+
 def payment_success(request, booking_id):
 
     if not request.user.is_authenticated:
@@ -369,14 +376,34 @@ def payment_success(request, booking_id):
             booking_id=booking.id
         )
 
+    payment_method = request.POST.get('payment_method', 'upi')
+
+    if payment_method not in ['upi', 'card', 'cash']:
+        messages.error(request, 'Invalid payment method.')
+        return redirect(
+            'payment_page',
+            booking_id=booking.id
+        )
+
     payment_id = f"DEMO-SS{booking.id:04d}"
+
+    payment, created = Payment.objects.get_or_create(
+        booking=booking,
+        defaults={
+            'payment_id': payment_id,
+            'user_email': user_email,
+            'payment_method': payment_method,
+            'amount': booking.total_amount,
+            'status': 'successful',
+        }
+    )
 
     return render(
         request,
-        'booking/payment_success.html',
+        'payment/payment_success.html',
         {
             'booking': booking,
             'parking_area': booking.slot.area,
-            'payment_id': payment_id,
+            'payment_id': payment.payment_id,
         }
     )

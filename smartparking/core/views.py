@@ -75,7 +75,12 @@ def user_dashboard(request):
             'current_booking': current_booking,
         }
     )
+    
+@login_required
 def admin_dashboard(request):
+    if not request.user.is_superuser:
+        return redirect('user_dashboard')
+
     total_users = User.objects.count()
     total_parking_areas = ParkingArea.objects.count()
     available_slots = ParkingSlot.objects.filter(is_occupied=False).count()
@@ -187,6 +192,7 @@ def reports_analytics(request):
         (occupied_slots / total_slots) * 100
         if total_slots else 0
     )
+    
 
     return render(request, 'core/reports_analytics.html', {
         'today_revenue': today_revenue,
@@ -196,3 +202,7 @@ def reports_analytics(request):
         'available_slots': available_slots,
         'occupied_slots': occupied_slots,
     })
+    
+@login_required
+def profile(request):
+    return render(request, 'core/profile.html')

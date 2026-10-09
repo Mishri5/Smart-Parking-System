@@ -1,0 +1,622 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Parking - SlotSmart</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f1e3;
+            color: #26382d;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 250px;
+            background: #5f7d68;
+            color: white;
+            padding: 25px 18px;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 10px 35px;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 21px;
+        }
+
+        .logo h2 {
+            font-size: 20px;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #dce8de;
+            margin: 10px 12px 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            margin: 5px 0;
+            color: #edf5ee;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: rgba(255, 255, 255, 0.16);
+            color: white;
+        }
+
+        .menu i {
+            font-size: 18px;
+        }
+
+        .logout {
+            position: absolute;
+            bottom: 25px;
+            left: 18px;
+            right: 18px;
+        }
+
+        .logout a {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            color: #f2e9dc;
+            text-decoration: none;
+            padding: 13px 14px;
+            border-radius: 10px;
+        }
+
+        .logout a:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: 250px;
+            padding: 40px;
+        }
+
+        .page-title {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: #66756b;
+            margin-bottom: 30px;
+        }
+
+        /* BOOKING CARD */
+        .booking-container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(38, 56, 45, 0.08);
+        }
+
+        /* SLOT INFORMATION */
+        .slot-info {
+            background: #edf3ee;
+            padding: 22px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+        }
+
+        .slot-info h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .location {
+            color: #66756b;
+            margin-bottom: 18px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .info-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .info-label {
+            font-size: 13px;
+            color: #78857c;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        /* FORM */
+        .form-title {
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d5ddd7;
+            border-radius: 9px;
+            background: #fff;
+            font-size: 15px;
+            color: #26382d;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #5f7d68;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* TOTAL */
+        .total-box {
+            background: #f7f1e3;
+            padding: 18px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            margin-bottom: 25px;
+        }
+
+        .total-label {
+            font-weight: 600;
+        }
+
+        .total-amount {
+            font-size: 23px;
+            font-weight: bold;
+            color: #5f7d68;
+        }
+
+        /* BUTTON */
+        .confirm-btn {
+            width: 100%;
+            border: none;
+            background: #5f7d68;
+            color: white;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .confirm-btn:hover {
+            background: #4d6957;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #5f7d68;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* MESSAGES */
+        .message {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background: #f8dddd;
+            color: #8a3434;
+        }
+
+        @media(max-width: 800px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main {
+                margin-left: 200px;
+                padding: 25px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                <i class="bi bi-car-front-fill"></i>
+            </div>
+
+            <h2>SlotSmart</h2>
+
+        </div>
+
+
+        <div class="menu-title">
+            Menu
+        </div>
+
+
+        <div class="menu">
+
+            <a href="{% url 'user_dashboard' %}">
+                <i class="bi bi-grid-1x2-fill"></i>
+                <span> Dashboard </span>
+
+            </a>
+
+
+            <a href="{% url 'parking_area_user' %}">
+                <i class="bi bi-p-square-fill"></i>
+                <span> Find Parking </span>
+            </a>
+
+
+            <a href="{% url 'booking_history' %}"  class="active">
+                <i class="bi bi-calendar-check"></i>
+                <span> My Bookings </span>
+            </a>
+
+
+            <a href="{% url 'payment_history' %}">
+                <i class="bi bi-credit-card"></i>
+                <span> Payments </span>
+            </a>
+
+
+            <a href="{% url 'profile' %}">
+                <i class="bi bi-person"></i>
+                <span> Profile </span>
+
+            </a>
+
+        </div>
+
+
+        <div class="logout">
+
+            <a href="{% url 'login' %}">
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <a href="{% url 'parking_area_detail_user' parking_slot.area.id %}" class="back-link">
+
+            <i class="bi bi-arrow-left"></i>
+            Back to Parking Area
+
+        </a>
+
+        <h1 class="page-title">
+            Book Parking Slot
+        </h1>
+
+        <p class="page-subtitle">
+            Enter your vehicle and parking details to reserve this slot.
+        </p>
+
+
+        <div class="booking-container">
+
+            <!-- DJANGO MESSAGES -->
+            {% if messages %}
+            {% for message in messages %}
+
+            <div class="message">
+                {{ message }}
+            </div>
+
+            {% endfor %}
+            {% endif %}
+
+
+            <!-- SELECTED SLOT INFORMATION -->
+            <div class="slot-info">
+
+                <h2>
+                    {{ parking_area.name }}
+                </h2>
+
+                <div class="location">
+                    <i class="bi bi-geo-alt"></i>
+                    {{ parking_area.location }}
+                </div>
+
+                <div class="info-grid">
+
+                    <!-- PARKING SLOT -->
+                    <div class="info-box">
+
+                        <div class="info-label">
+                            Parking Slot
+                        </div>
+
+                        <div class="info-value">
+                            {{ parking_slot.slot_number }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- SLOT TYPE -->
+                    <div class="info-box">
+
+                        <div class="info-label">
+                            Slot Type
+                        </div>
+
+                        <div class="info-value">
+                            {{ parking_slot.slot_type|title }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- PARKING RATE -->
+                    <div class="info-box">
+
+                        <div class="info-label">
+                            Parking Rate
+                        </div>
+
+                        <div class="info-value" id="parkingRate">
+
+                            ₹{{ rate }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOKING FORM -->
+
+            <h2 class="form-title">
+                <i class="bi bi-calendar-plus"></i>
+                Booking Details
+            </h2>
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <!-- VEHICLE NUMBER -->
+                <div class="form-group">
+
+                    <label for="vehicle_number">
+                        Vehicle Number
+                    </label>
+
+                    <input type="text" id="vehicle_number" name="vehicle_number" placeholder="Example: GJ12AB1234"
+                        value="{{ vehicle_number|default:'' }}" required>
+
+                </div>
+
+
+                <!-- DATE + TIME -->
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="booking_date">
+                            Parking Date
+                        </label>
+
+                        <input type="date" id="booking_date" name="booking_date" value="{{ booking_date|default:'' }}"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="start_time">
+                            Start Time
+                        </label>
+
+                        <input type="time" id="start_time" name="start_time" value="{{ start_time|default:'' }}"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DURATION -->
+                <div class="form-group">
+
+                    <label for="parking_duration">
+                        Parking Duration
+                    </label>
+
+                    <select id="parking_duration" name="parking_duration" required onchange="calculateTotal()">
+
+                        <option value="">
+                            Select Duration
+                        </option>
+
+                        <option value="1" {% if duration == 1 or duration == '1' %}selected{% endif %}>
+                            1 Hour
+                        </option>
+
+                        <option value="2" {% if duration == 2 or duration == '2' %}selected{% endif %}>
+                            2 Hours
+                        </option>
+
+                        <option value="3" {% if duration == 3 or duration == '3' %}selected{% endif %}>
+                            3 Hours
+                        </option>
+
+                        <option value="4" {% if duration == 4 or duration == '4' %}selected{% endif %}>
+                            4 Hours
+                        </option>
+
+                        <option value="5" {% if duration == 5 or duration == '5' %}selected{% endif %}>
+                            5 Hours
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- TOTAL -->
+                <div class="total-box">
+
+                    <div class="total-label">
+                        Total Amount
+                    </div>
+
+                    <div class="total-amount">
+                        ₹<span id="totalAmount">{{ booking.total_amount|default:"0" }}</span>
+                    </div>
+
+                </div>
+
+
+                <!-- SUBMIT -->
+                <button type="submit" class="confirm-btn">
+
+                    Continue to Payment
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function calculateTotal() {
+
+            const duration = document.getElementById("parking_duration").value;
+
+            const rateText = document.getElementById("parkingRate").innerText;
+
+            const rate = parseInt(
+                rateText.replace("₹", "").trim()
+            ) || 0;
+
+            if (duration) {
+
+                const total = rate * parseInt(duration);
+
+                document.getElementById("totalAmount").innerText = total;
+
+            } else {
+
+                document.getElementById("totalAmount").innerText = "0";
+
+            }
+        }
+
+        calculateTotal();
+
+    </script>
+
+</body>
+
+</html>
