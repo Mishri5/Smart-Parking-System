@@ -22,14 +22,14 @@
         <div class="report-card">
             <h2>Today's Revenue</h2>
             <p class="revenue">
-                &#8377;{{ today_revenue }}
+                <span class="rupee-symbol">&#8377;</span>{{ today_revenue }}
            </p>
        </div>
 
        <div class="report-card">
            <h2>Total Revenue</h2>
            <p class="revenue">
-               &#8377;{{ total_revenue }}
+               <span class="rupee-symbol">&#8377;</span>{{ total_revenue }}
            </p>
       </div>
 
@@ -40,7 +40,7 @@
         {% for item in revenue_data %}
             <div class="revenue-row">
                 <span>{{ item.date }}</span>
-                <strong>&#8377;{{ item.amount }}</strong>
+                <strong><span class="rupee-symbol">&#8377;</span>{{ item.amount }}</strong>
             </div>
         {% endfor %}
     </div>

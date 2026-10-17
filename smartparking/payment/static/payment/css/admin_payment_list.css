@@ -106,3 +106,12 @@ tr:last-child td {
     padding: 30px;
     color: #6B756E;
 }
+
+/* Rupee symbol formatting */
+.rupee-symbol {
+    font-family: 'Segoe UI Symbol', 'Nirmala UI', Arial, sans-serif !important;
+    font-weight: inherit;
+    font-size: inherit;
+    display: inline;
+    vertical-align: baseline;
+}

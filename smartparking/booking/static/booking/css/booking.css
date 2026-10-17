@@ -1,0 +1,394 @@
+
+/* ===================================
+   SlotSmart - Booking Page
+   Soft Sage + Cream Theme
+=================================== */
+
+.booking-page-body {
+    background: #f7f1e3;
+    color: #26382d;
+    font-family: Arial, sans-serif;
+}
+
+/* Sidebar */
+
+.booking-page-body .sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 25px 18px;
+    background: #5f7d68;
+    color: #fff;
+    z-index: 100;
+}
+
+.booking-page-body .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px 35px;
+}
+
+.booking-page-body .logo-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 21px;
+}
+
+.booking-page-body .logo h2 {
+    font-size: 20px;
+    color: #fff;
+}
+
+.booking-page-body .menu-title {
+    font-size: 11px;
+    color: #dce8de;
+    margin: 10px 12px 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.booking-page-body .menu a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin: 5px 0;
+    color: #edf5ee;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.booking-page-body .menu a:hover,
+.booking-page-body .menu a.active {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+.booking-page-body .menu i {
+    font-size: 18px;
+}
+
+.booking-page-body .logout {
+    position: absolute;
+    bottom: 25px;
+    left: 18px;
+    right: 18px;
+}
+
+.booking-page-body .logout a {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 13px 14px;
+    border-radius: 10px;
+    color: #f2e9dc;
+}
+
+.booking-page-body .logout a:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+/* Main content */
+
+.booking-page-main {
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    flex: 1;
+    margin: 0 0 0 250px;
+    padding: 40px;
+}
+
+.booking-page-main .page-title {
+    margin-bottom: 8px;
+    color: #26382d;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.booking-page-main .page-subtitle {
+    margin-bottom: 30px;
+    color: #66756b;
+    font-size: 15px;
+}
+
+.booking-page-main .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 20px;
+    color: #5f7d68;
+    font-weight: 600;
+}
+
+.booking-page-main .back-link:hover {
+    text-decoration: underline;
+}
+
+/* Booking card */
+
+.booking-page-main .booking-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 35px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(38, 56, 45, 0.08);
+}
+
+/* Selected parking slot */
+
+.booking-page-main .slot-info {
+    margin-bottom: 30px;
+    padding: 22px;
+    background: #edf3ee;
+    border-radius: 14px;
+}
+
+.booking-page-main .slot-info h2 {
+    margin-bottom: 8px;
+    font-size: 22px;
+    color: #26382d;
+}
+
+.booking-page-main .location {
+    margin-bottom: 18px;
+    color: #66756b;
+}
+
+.booking-page-main .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.booking-page-main .info-box {
+    min-width: 0;
+    padding: 15px;
+    background: #fff;
+    border-radius: 10px;
+}
+
+.booking-page-main .info-label {
+    margin-bottom: 5px;
+    color: #78857c;
+    font-size: 13px;
+}
+
+.booking-page-main .info-value {
+    overflow-wrap: anywhere;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* Booking form */
+
+.booking-page-main .form-title {
+    margin-bottom: 20px;
+    color: #26382d;
+    font-size: 21px;
+}
+
+.booking-page-main .form-group {
+    margin-bottom: 20px;
+}
+
+.booking-page-main label {
+    display: block;
+    margin-bottom: 8px;
+    color: #26382d;
+    font-weight: 600;
+}
+
+.booking-page-main input,
+.booking-page-main select {
+    width: 100%;
+    min-height: 46px;
+    padding: 13px 14px;
+    border: 1px solid #d5ddd7;
+    border-radius: 9px;
+    background: #fff;
+    color: #26382d;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.booking-page-main input:focus,
+.booking-page-main select:focus {
+    border-color: #5f7d68;
+    box-shadow: 0 0 0 3px rgba(95, 125, 104, 0.12);
+}
+
+.booking-page-main .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Total amount */
+
+.booking-page-main .total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+    margin-bottom: 25px;
+    padding: 18px;
+    background: #f7f1e3;
+    border-radius: 12px;
+}
+
+.booking-page-main .total-label {
+    font-weight: 600;
+}
+
+.booking-page-main .total-amount {
+    color: #5f7d68;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+/* Submit button */
+
+.booking-page-main .confirm-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #5f7d68;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.booking-page-main .confirm-btn:hover {
+    background: #4d6957;
+}
+
+.booking-page-main .confirm-btn:active {
+    transform: scale(0.99);
+}
+
+/* Django messages */
+
+.booking-page-main .message {
+    margin-bottom: 20px;
+    padding: 12px 15px;
+    border: 1px solid #edcaca;
+    border-radius: 8px;
+    background: #f8dddd;
+    color: #8a3434;
+}
+
+/* Rupee symbol */
+
+.booking-page-body .rupee-symbol {
+    font-family: "Segoe UI Symbol", "Nirmala UI", Arial, sans-serif !important;
+    font-weight: inherit;
+    font-size: inherit;
+    vertical-align: baseline;
+}
+
+/* Responsive layout */
+
+@media (max-width: 800px) {
+    .booking-page-body .sidebar {
+        width: 200px;
+        padding: 25px 12px;
+    }
+
+    .booking-page-main {
+        margin-left: 200px;
+        padding: 25px;
+    }
+
+    .booking-page-main .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-page-main .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .booking-page-main .booking-container {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 520px) {
+    .booking-page-body .sidebar {
+        width: 65px;
+        padding: 20px 8px;
+    }
+
+    .booking-page-body .logo {
+        justify-content: center;
+        padding: 5px 0 30px;
+    }
+
+    .booking-page-body .logo h2,
+    .booking-page-body .menu-title,
+    .booking-page-body .menu a span,
+    .booking-page-body .logout a span {
+        display: none;
+    }
+
+    .booking-page-body .menu a {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .booking-page-body .menu i {
+        font-size: 20px;
+    }
+
+    .booking-page-body .logout {
+        left: 8px;
+        right: 8px;
+    }
+
+    .booking-page-body .logout a {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .booking-page-main {
+        margin-left: 65px;
+        padding: 20px 12px;
+    }
+
+    .booking-page-main .page-title {
+        font-size: 25px;
+    }
+
+    .booking-page-main .booking-container {
+        padding: 18px;
+    }
+
+    .booking-page-main .slot-info {
+        padding: 16px;
+    }
+
+    .booking-page-main .total-box {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

@@ -112,3 +112,12 @@ body {
     color: #26352B;
     font-size: 16px;
 }
+
+/* Rupee symbol formatting */
+.rupee-symbol {
+    font-family: 'Segoe UI Symbol', 'Nirmala UI', Arial, sans-serif !important;
+    font-weight: inherit;
+    font-size: inherit;
+    display: inline;
+    vertical-align: baseline;
+}

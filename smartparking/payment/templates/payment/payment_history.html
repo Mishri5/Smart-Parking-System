@@ -18,9 +18,17 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
+            font-family: "Nirmala UI", "Segoe UI Symbol", "Noto Sans", Arial, sans-serif;
             background: #f7f1e3;
             color: #26382d;
+        }
+
+       .rupee-symbol {
+          font-family: "Nirmala UI", "Segoe UI Symbol", Arial, sans-serif !important;
+          font-weight: 600;
+          display: inline;
+          font-size: 1em;
+          vertical-align: baseline;
         }
 
         .layout {
@@ -612,7 +620,7 @@
                             </span>
 
                             <span class="amount">
-                                ₹{{ payment.amount }}
+                                <span class="rupee-symbol">&#8377;</span>{{ payment.amount }}
                             </span>
 
                         </div>

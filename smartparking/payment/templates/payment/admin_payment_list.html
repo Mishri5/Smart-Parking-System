@@ -1,18 +1,16 @@
+{% extends "base.html" %}
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block title %}{{ parking_area.name }} - Parking Slots | SlotSmart{% endblock %}
 
-    <title>Payment Management</title>
+{% block body_class %}parking-slots-body{% endblock %}
+{% block main_class %}parking-slots-main{% endblock %}
 
-    <link rel="stylesheet"
-          href="{% static 'payment/css/admin_payment_list.css' %}">
-</head>
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'parking/css/parking_slot_list.css' %}">
+{% endblock %}
 
-<body>
+{% block content %}
 
 <div class="container">
 
@@ -68,7 +66,7 @@
 
                     <td>{{ payment.get_payment_method_display }}</td>
 
-                    <td>₹{{ payment.amount }}</td>
+                    <td><span class="rupee-symbol">&#8377;</span>{{ payment.amount }}</td>
 
                     <td>
                         <span class="status {{ payment.status }}">
@@ -97,6 +95,4 @@
     </div>
 
 </div>
-
-</body>
-</html>
+{% endblock %}

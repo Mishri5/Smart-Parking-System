@@ -188,3 +188,12 @@ tbody tr:hover {
     background-color: #D97777;
     color: #FFFFFF;
 }
+
+/* Rupee symbol formatting */
+.rupee-symbol {
+    font-family: 'Segoe UI Symbol', 'Nirmala UI', Arial, sans-serif !important;
+    font-weight: inherit;
+    font-size: inherit;
+    display: inline;
+    vertical-align: baseline;
+}

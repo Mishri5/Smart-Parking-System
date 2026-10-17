@@ -1,15 +1,46 @@
+
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang = "en">
-<head>
-    <meta charset = "UTF-8">
-    <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
-    <title>Registration Page</title>
-    <link rel = "stylesheet" href = "{% static 'accounts/css/register.css' %}">
-</head>
 
-<body>
+{% comment %}
+    CHANGE 1:
+    Extend the shared base.html template.
+    This provides the common structure and base.css.
+{% endcomment %}
 
+{% block title %}Registration | SlotSmart{% endblock %}
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+
+{% comment %}
+    CHANGE 2:
+    Add classes for registration-specific layout styling.
+    Their CSS will be kept in register.css.
+{% endcomment %}
+
+{% block body_class %}registration-body{% endblock %}
+
+{% block main_class %}registration-main{% endblock %}
+
+
+{% comment %}
+    CHANGE 3:
+    Load the existing registration CSS separately.
+    Do not delete or combine register.css with base.css.
+{% endcomment %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'accounts/css/register.css' %}">
+{% endblock %}
+
+
+{% comment %}
+    CHANGE 4:
+    The registration page content starts here.
+    base.html provides the outer HTML structure.
+{% endcomment %}
+
+{% block content %}
     <div class="register-page">
 
         <!-- LEFT SIDE -->
@@ -153,6 +184,4 @@
 
     </div>
 
-</body>
-
-</html>
+{% endblock %}

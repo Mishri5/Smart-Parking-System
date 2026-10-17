@@ -6,7 +6,7 @@ body {
     color: #26352B;
 }
 
-.add-slot-container {
+.add-area-container {
     max-width: 600px;
     margin: 40px auto;
     background-color: #FFFFFF;
@@ -16,23 +16,15 @@ body {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
 }
 
-.add-slot-container h1 {
+.add-area-container h1 {
     margin-top: 0;
-    margin-bottom: 15px;
+    margin-bottom: 25px;
     text-align: center;
     color: #5F7F69;
     font-size: 26px;
 }
 
-.heading-line {
-    width: 60px;
-    height: 3px;
-    margin: 0 auto 25px;
-    background-color: #8FAF9A;
-    border-radius: 3px;
-}
-
-.add-slot-container label {
+.add-area-container label {
     display: block;
     margin-bottom: 7px;
     color: #26352B;
@@ -40,8 +32,7 @@ body {
     font-weight: 600;
 }
 
-.add-slot-container input,
-.add-slot-container select {
+.add-area-container input {
     width: 100%;
     box-sizing: border-box;
     padding: 11px 12px;
@@ -54,8 +45,7 @@ body {
     outline: none;
 }
 
-.add-slot-container input:focus,
-.add-slot-container select:focus {
+.add-area-container input:focus {
     border-color: #8FAF9A;
 }
 
@@ -89,13 +79,29 @@ body {
     color: #FFFFFF;
 }
 
+.heading-line {
+    width: 60px;
+    height: 3px;
+    margin: -15px auto 25px;
+    background-color: #8FAF9A;
+    border-radius: 3px;
+}
+
 .error-message {
     margin-bottom: 18px;
     padding: 10px 12px;
     background-color: #F8DADA;
-    border: 1px solid #D97777;
-    border-radius: 7px;
     color: #B84C4C;
+    border-radius: 7px;
     font-size: 13px;
     font-weight: 600;
+}
+
+/* Rupee symbol formatting */
+.rupee-symbol {
+    font-family: 'Segoe UI Symbol', 'Nirmala UI', Arial, sans-serif !important;
+    font-weight: inherit;
+    font-size: inherit;
+    display: inline;
+    vertical-align: baseline;
 }

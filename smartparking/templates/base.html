@@ -1,0 +1,68 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}SlotSmart{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+    {% comment %} <p style="font-family: Arial, sans-serif; padding: 10px;">
+      Rupee test: ₹ | <span class="rupee-symbol">&#8377;</span> | INR 100
+   </p> {% endcomment %}
+        {% block site_header %}
+        <header class="site-header">
+            <a class="brand" href="/">
+                <span class="brand-icon">P</span>
+                <span>SlotSmart</span>
+          </a>
+
+        <nav class="navbar">
+            {% if request.user.is_authenticated %}
+                {% if request.user.is_superuser %}
+                    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+                {% else %}
+                    <a href="{% url 'user_dashboard' %}">Dashboard</a>
+                {% endif %}
+
+                {% block nav_links %}{% endblock %}
+
+                <span class="user-label">
+                    {{ request.user.full_name|default:request.user.email }}
+                </span>
+
+                {% block logout_link %}{% endblock %}
+            {% endif %}
+        </nav>
+    </header>
+     {% endblock %}
+
+    {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main class="{% block main_class %}page-container{% endblock %}">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block site_footer %}
+       <footer class="site-footer">
+            <p>SlotSmart — Smart Parking Management System</p>
+       </footer>
+  {% endblock %}
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
