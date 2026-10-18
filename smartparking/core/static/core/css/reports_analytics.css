@@ -1,14 +1,23 @@
-body {
+﻿/* Reports & Analytics page */
+.reports-analytics-body {
     margin: 0;
-    padding: 30px;
+    padding: 0;
     background-color: #F7F5EF;
-    font-family: "Segoe UI", Arial, sans-serif;
     color: #26352B;
+    font-family: "Nirmala UI", "Segoe UI Symbol", "Segoe UI", Arial, sans-serif;
+}
+
+.reports-analytics-main {
+    width: 100%;
+    flex: 1;
+    box-sizing: border-box;
+    padding: 30px;
 }
 
 .reports-container {
+    width: 100%;
     max-width: 900px;
-    margin: 60px auto;
+    margin: 30px auto;
     background-color: #FFFFFF;
     padding: 40px;
     border: 1px solid #D8E0D9;
@@ -46,6 +55,7 @@ body {
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
 .reports-container button:hover {
@@ -58,6 +68,7 @@ body {
     background-color: #F7F5EF;
     border: 1px solid #D8E0D9;
     border-radius: 10px;
+    box-sizing: border-box;
 }
 
 .report-card h2 {
@@ -77,47 +88,58 @@ body {
     margin-top: 15px;
 }
 
-.revenue-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid #D8E0D9;
-    color: #6B756E;
-}
-
-.revenue-row:last-child {
-    border-bottom: none;
-}
-
-.revenue-row strong {
-    color: #26352B;
-    font-size: 15px;
-}
-
+.revenue-row,
 .occupancy-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
     padding: 12px 0;
     border-bottom: 1px solid #D8E0D9;
     color: #6B756E;
 }
 
+.revenue-row:last-child,
 .occupancy-row:last-child {
     border-bottom: none;
 }
 
+.revenue-row strong,
 .occupancy-row strong {
     color: #26352B;
-    font-size: 16px;
+    font-size: 15px;
 }
 
 /* Rupee symbol formatting */
 .rupee-symbol {
-    font-family: 'Segoe UI Symbol', 'Nirmala UI', Arial, sans-serif !important;
+    font-family: "Segoe UI Symbol", "Nirmala UI", Arial, sans-serif !important;
     font-weight: inherit;
     font-size: inherit;
     display: inline;
     vertical-align: baseline;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+    .reports-analytics-main {
+        padding: 16px;
+    }
+
+    .reports-container {
+        margin: 16px auto;
+        padding: 22px;
+    }
+
+    .reports-container h1 {
+        font-size: 25px;
+    }
+
+    .report-card {
+        margin-top: 20px;
+        padding: 18px;
+    }
+
+    .report-card .revenue {
+        font-size: 24px;
+    }
 }

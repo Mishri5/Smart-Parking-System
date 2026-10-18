@@ -1,286 +1,813 @@
-{% extends "base.html" %}
-{% load static %}
+/* ========================================
+   SLOTSMART ADMIN DASHBOARD
+   Matching User Dashboard Style
+   ======================================== */
 
-{% block title %}Admin Dashboard | SlotSmart{% endblock %}
+.admin-dashboard-body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #f7f1e3;
+    color: #26382d;
+    font-family: Arial, sans-serif;
+}
 
-{% block site_header %}{% endblock %}
-{% block site_footer %}{% endblock %}
+.admin-dashboard-main {
+    width: 100%;
+    max-width: none;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    display: block;
+}
 
-{% block body_class %}admin-dashboard-body{% endblock %}
-{% block main_class %}admin-dashboard-main{% endblock %}
+.admin-dashboard-main * {
+    box-sizing: border-box;
+}
 
-{% block extra_css %}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="{% static 'core/css/admin_dashboard.css' %}">
-{% endblock %}
+.admin-dashboard-main .dashboard {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
 
-{% block content %}
-     <div class="dashboard">
+/* ========================================
+   SIDEBAR
+   ======================================== */
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
+.admin-dashboard-main .sidebar {
+    width: 250px;
+    min-width: 250px;
+    min-height: 100vh;
+    padding: 28px 18px;
+    background: #5f7d68;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 100;
+}
 
-        <div class="brand">
-            <div class="brand-icon">
-              <i class="bi bi-car-front-fill" aria-hidden="true"></i>
-           </div>
-           <span>SlotSmart</span>
-      </div>
+.admin-dashboard-main .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px;
+    margin-bottom: 42px;
+    color: #FFFFFF;
+    font-family: Arial, sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
 
-        <div class="admin-menu">
-            <h3>ADMIN MENU</h3>
+.admin-dashboard-main .brand-logo {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+}
 
-            <a href="{% url 'admin_dashboard' %}" class="menu-item active">
-                <span>◉</span>
-                <span>Overview</span>
-            </a>
+.admin-dashboard-main .admin-menu h3 {
+    margin: 0 10px 12px;
+    color: #DDE9DF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
 
-            <a href="/parking/" class="menu-item">
-                <span>◈</span>
-                <span>Parking Slots</span>
-            </a>
+.admin-dashboard-main .menu-item,
+.admin-dashboard-main .sign-out {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
 
-            <a href="{% url 'parking_area_list' %}" class="menu-item">
-                <span>▣</span>
-                <span>Parking Areas</span>
-            </a>
+/* Consistent sidebar icons */
+.admin-dashboard-main .menu-item i,
+.admin-dashboard-main .menu-item .bi,
+.admin-dashboard-main .sign-out i,
+.admin-dashboard-main .sign-out .bi,
+.admin-dashboard-main .menu-item > span:first-child,
+.admin-dashboard-main .sign-out > span:first-child {
+    width: 22px;
+    min-width: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 18px;
+}
 
-            <a href="{% url 'admin_booking_list' %}" class="menu-item">
-               <span>▣</span>
-               <span>Bookings</span>
-           </a>
+.admin-dashboard-main .menu-item:hover,
+.admin-dashboard-main .sign-out:hover {
+    background: rgba(255, 255, 255, 0.16);
+    transform: translateX(3px);
+}
 
-           <a href="{% url 'admin_payment_list' %}" class="menu-item">
-              <span>▣</span>
-              <span>Payment</span>
-          </a>
+.admin-dashboard-main .menu-item.active {
+    background: #DDE9DF;
+    color: #26382d;
+    font-weight: 700;
+}
 
-            <a href="{% url 'reports_analytics' %}" class="menu-item">
-                <span>◕</span>
-                <span>Reports &amp; Analytics</span>
-            </a>
-        </div>
+.admin-dashboard-main .sidebar-bottom {
+    margin-top: auto;
+    padding-top: 30px;
+}
 
-        <div class="sidebar-bottom">
-            <a href="{% url 'logout' %}" class="sign-out">
-                <span>↪</span>
-                <span>Sign Out</span>
-            </a>
-        </div>
+.admin-dashboard-main .sign-out {
+    background: rgba(255, 255, 255, 0.08);
+}
 
-    </aside>
-     <!-- ================= MAIN CONTENT ================= -->
-        <main class="main-content">
+/* ========================================
+   MAIN CONTENT
+   ======================================== */
 
-            <!-- TOP HEADER -->
-            <header class="top-header">
+.admin-dashboard-main .main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+    background: #f7f1e3;
+}
 
-                <h1>Admin Overview</h1>
+.admin-dashboard-main .top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
 
-                <div class="header-right">
+.admin-dashboard-main .top-header h1 {
+    margin: 0;
+    color: #26382d;
+    font-family: Arial, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+}
 
-                    <!-- ADMIN MODE -->
-                    <span class="admin-mode">
-                        Admin Mode
-                    </span>
+.admin-dashboard-main .header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+}
 
-                    <!-- NOTIFICATION -->
-                    <div class="notification" id="notificationButton">
-                        🔔
-                        <span class="notification-count">2</span>
-                        <div class="notification-menu" id="notificationMenu">
-                            <div class="notification-header">
-                                <span>Notification</span>
-                                <span class="notification-clear" id="markAllRead">Mark all as read</span>
-                            </div>
-                            <div class="notification-item">
-                                <div class="notification-icon">P</div>
-                                <div class="notification-content">
-                                    <strong>New Booking Recieved</strong>
-                                    <span>A new parking booking has been created.</span>
-                                    <small>Just now</small>
-                                </div>
-                            </div>
-                            <div class="notification-item">
-                                <div class="notification-icon"><span class="rupee-symbol">&#8377;</span></div>
-                                <div class="notification-content">
-                                    <strong>Payment received</strong>
-                                    <span>A parking payment has been received.</span>
-                                    <small>5 minutes ago</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+/* Admin mode */
 
-                    <!-- ADMIN PROFILE -->
-                    <div class="admin-profile" id = "adminProfile">
+.admin-dashboard-main .admin-mode {
+    padding: 9px 13px;
+    background: #DDE9DF;
+    border-radius: 20px;
+    color: #42644C;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
 
-                        <div class="profile-avatar">
-                            {{request.user.full_name|first|upper}}
-                        </div>
+/* ========================================
+   NOTIFICATIONS
+   ======================================== */
 
-                        <span>{{request.user.full_name}}</span>
+.admin-dashboard-main .notification {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 1px solid #e1e7e1;
+    border-radius: 12px;
+    background: #fffdf7;
+    color: #5f7d68;
+    cursor: pointer;
+    font-size: 19px;
+}
 
-                        <span class="dropdown">
-                            ▼
-                        </span>
-                        <div class="profile-menu" id="profileMenu">
-                            <a href="{% url 'admin_profile' %}" class="profile-menu-item">Profile</a>
+.admin-dashboard-main .notification i,
+.admin-dashboard-main .notification .bi {
+    font-size: 19px;
+}
 
-                            <a href="{% url 'logout' %}" class="profile-menu-item">LogOut</a>
-                        </div>
+.admin-dashboard-main .notification-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 4px;
+    border-radius: 50%;
+    background: #C75B55;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+}
 
-                    </div>
+.admin-dashboard-main .notification-menu {
+    display: none;
+    position: absolute;
+    top: 52px;
+    right: 0;
+    width: 320px;
+    max-width: calc(100vw - 90px);
+    padding: 12px;
+    background: #fffdf7;
+    border: 1px solid #e1e7e1;
+    border-radius: 14px;
+    box-shadow: 0 9px 28px rgba(38, 53, 43, 0.12);
+    z-index: 200;
+    cursor: default;
+}
 
-                </div>
+.admin-dashboard-main .notification-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 4px 13px;
+    border-bottom: 1px solid #E7ECE6;
+    color: #26382d;
+    font-size: 13px;
+    font-weight: 700;
+}
 
-            </header>
-            <!-- SUMMARY CARDS -->
-           <section class="summary-cards">
+.admin-dashboard-main .notification-clear {
+    color: #5f7d68;
+    font-size: 11px;
+    cursor: pointer;
+}
 
-                <div class="summary-card">
-                  <h3>Total Users</h3>
-                   <p>{{total_users}}</p>
-                 </div>
+.admin-dashboard-main .notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px 4px;
+    border-bottom: 1px solid #E7ECE6;
+    transition: opacity 0.2s ease;
+}
 
-                <div class="summary-card">
-                  <h3>Parking Areas</h3>
-                  <p>{{total_parking_areas}}</p>
-                </div>
+.admin-dashboard-main .notification-item:last-child {
+    border-bottom: none;
+}
 
-              <div class="summary-card">
-                  <h3>Available Slots</h3>
-                  <p>{{available_slots}}</p>
-              </div>
+.admin-dashboard-main .notification-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #DDE9DF;
+    color: #5f7d68;
+    font-size: 16px;
+    font-weight: 700;
+}
 
-              <div class="summary-card">
-                 <h3>Occupied Slots</h3>
-                 <p>{{occupied_slots}}</p>
-              </div>
+.admin-dashboard-main .notification-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
 
-              <div class="summary-card">
-                <h3>Total  Revenue</h3>
-                <p><span class="rupee-symbol">&#8377;</span>{{total_revenue}}</p>
-               </div>
-            </section>
+.admin-dashboard-main .notification-content strong {
+    color: #26382d;
+    font-size: 12px;
+}
 
-            </section>
+.admin-dashboard-main .notification-content span {
+    color: #718075;
+    font-size: 11px;
+    line-height: 1.5;
+}
 
-<!-- CHARTS SECTION -->
-           <section class="charts-section">
+.admin-dashboard-main .notification-content small {
+    color: #89948C;
+    font-size: 10px;
+}
 
-                <!-- REVENUE TREND -->
-                <div class="chart-card">
-                    <div class="chart-header">
-                         <h2>Revenue Trend</h2>
-                         <span>Last 7 Days</span>
-                    </div>
+/* ========================================
+   ADMIN PROFILE
+   ======================================== */
 
-                   <div class="chart-placeholder">
-                       <div class="revenue-chart">
-                           {% for item in revenue_data %}
-                              <div class="revenue-bar-container">
-                                  <strong class="revenue-amount">
-                                     &#8377;{{ item.amount|floatformat:0 }}
-                                 </strong>
+.admin-dashboard-main .admin-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 11px 7px 7px;
+    background: #fffdf7;
+    border: 1px solid #E1E8E1;
+    border-radius: 14px;
+    color: #26382d;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
 
-                                  <div
-                                      class="revenue-bar"
-                                      style="height: {% if item.height < 5 %}5{%  else %}{{ item.height }}{% endif %}%;"
-                                       title="{{ item.date }} — &#8377;{{ item.amount|floatformat:2 }}"
-                                 ></div>
+.admin-dashboard-main .profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #DDE9DF;
+    color: #5f7d68;
+    font-size: 16px;
+    font-weight: 700;
+}
 
-                                  <span class="revenue-date">{{ item.date }}</span>
-                             </div>
-                                                  {% endfor %}
-                      </div>
-                  </div>
-                </div>
+.admin-dashboard-main .dropdown {
+    color: #718075;
+    font-size: 10px;
+}
 
-                <!-- PARKING OCCUPANCY -->
+.admin-dashboard-main .profile-menu {
+    display: none;
+    position: absolute;
+    top: 52px;
+    right: 0;
+    min-width: 150px;
+    padding: 7px;
+    background: #fffdf7;
+    border: 1px solid #e1e7e1;
+    border-radius: 12px;
+    box-shadow: 0 9px 28px rgba(38, 53, 43, 0.12);
+    z-index: 200;
+}
 
-<!-- PARKING OCCUPANCY -->
-<div class="chart-card">
-    <div class="chart-header">
-        <h2>Overall Parking Occupancy</h2>
-        <span>Current</span>
-    </div>
+.admin-dashboard-main .profile-menu-item {
+    display: block;
+    padding: 11px 12px;
+    border-radius: 8px;
+    color: #26382d;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+}
 
-    <div class="chart-placeholder occupancy-placeholder">
-        <div class="occupancy-pie-layout">
-            <div
-                class="occupancy-pie"
-                role="img"
-                aria-label="Parking occupancy: {{ occupied_slots }} occupied slots and {{ available_slots }} available slots"
-                style="--occupied-percent: {{ occupancy_percentage }}%;"
-            >
-                <div class="occupancy-pie-center">
-                    <strong>{{ occupancy_percentage|floatformat:1 }}%</strong>
-                    <span>Occupied</span>
-                </div>
-            </div>
+.admin-dashboard-main .profile-menu-item:hover {
+    background: #DDE9DF;
+    color: #26382d;
+}
 
-            <div class="occupancy-legend">
-                <div class="occupancy-legend-item">
-                    <span class="legend-dot occupied-dot"></span>
-                    <div>
-                        <span class="occupancy-label">Occupied</span>
-                        <strong>{{ occupied_slots }}</strong>
-                    </div>
-                </div>
+/* ========================================
+   SUMMARY CARDS
+   All five cards in one desktop row
+   ======================================== */
 
-                <div class="occupancy-legend-item">
-                    <span class="legend-dot available-dot"></span>
-                    <div>
-                        <span class="occupancy-label">Available</span>
-                        <strong>{{ available_slots }}</strong>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-         </section>
-        </main>
-</div>
-</body>
-<script>
-    {% comment %} Profile dropdown {% endcomment %}
-    const adminProfile = document.getElementById("adminProfile");
-    const profileMenu = document.getElementById("profileMenu");
-    adminProfile.addEventListener("click", function(event) {
-    event.stopPropagation();
+.admin-dashboard-main .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 30px;
+}
 
-    profileMenu.style.display =
-        profileMenu.style.display === "block" ? "none" : "block";
-});
+.admin-dashboard-main .summary-card {
+    min-width: 0;
+    width: 100%;
+    padding: 22px 18px;
+    background: #fffdf7;
+    border: 1px solid #e1e7e1;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(70, 90, 75, 0.07);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
 
-    {% comment %} Notification Dropdown {% endcomment %}
-    const notificationButton = document.getElementById("notificationButton");
-    const notificationMenu = document.getElementById("notificationMenu");
-    notificationButton.addEventListener("click", function(){
-        event.stopPropagation();
-        notificationMenu.style.display =
-          notificationMenu.style.display === "block"?"none":"block";
-    });
+.admin-dashboard-main .summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(70, 90, 75, 0.12);
+}
 
-    {% comment %}  Close dropdowns when clicking outside {% endcomment %}
-     document.addEventListener("click", function() {
-        profileMenu.style.display = "none";
-        notificationMenu.style.display = "none";
-    });
+.admin-dashboard-main .summary-card h3 {
+    margin: 0 0 18px;
+    color: #718075;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+}
 
-    {% comment %} Mark as Read {% endcomment %}
-    const markAllRead = document.getElementById("markAllRead");
+.admin-dashboard-main .summary-card p {
+    margin: 0;
+    color: #26382d;
+    font-size: 30px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
 
-markAllRead.addEventListener("click", function(event) {
-    event.stopPropagation();
+.admin-dashboard-main .summary-card i,
+.admin-dashboard-main .summary-card .bi {
+    font-size: 24px;
+    color: #5f7d68;
+    vertical-align: middle;
+}
 
-    document.querySelector(".notification-count").style.display = "none";
-    document.querySelectorAll(".notification-item").forEach(function(item) {
-        item.style.opacity = "0.55";
-    });
-    markAllRead.textContent = "All notifications read";
-});
-</script>
-{% endblock %}
+.admin-dashboard-main .rupee-symbol {
+    font-family: 'Segoe UI Symbol', 'Nirmala UI', Arial, sans-serif !important;
+    font-weight: inherit;
+    font-size: inherit;
+    display: inline;
+    vertical-align: baseline;
+    margin-right: 2px;
+}
+
+/* ========================================
+   CHARTS
+   ======================================== */
+
+.admin-dashboard-main .charts-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.admin-dashboard-main .chart-card {
+    min-width: 0;
+    padding: 24px;
+    background: #fffdf7;
+    border: 1px solid #e1e7e1;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(70, 90, 75, 0.07);
+}
+
+.admin-dashboard-main .chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.admin-dashboard-main .chart-header h2 {
+    margin: 0;
+    color: #26382d;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.admin-dashboard-main .chart-header i,
+.admin-dashboard-main .chart-header .bi {
+    font-size: 18px;
+    color: #5f7d68;
+    vertical-align: middle;
+}
+
+.admin-dashboard-main .chart-header > span {
+    color: #718075;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.admin-dashboard-main .chart-header .chart-period-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px;
+    color: #ffffff;
+    background: #5f7d68;
+    border: 1px solid #5f7d68;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.admin-dashboard-main .chart-placeholder {
+    min-height: 240px;
+    padding: 15px;
+    background: #f7f1e3;
+    border-radius: 12px;
+}
+
+/* Revenue chart */
+
+.admin-dashboard-main .revenue-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 10px;
+    min-height: 210px;
+    padding: 12px 4px 0;
+    overflow-x: auto;
+}
+
+.admin-dashboard-main .revenue-bar-container {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 35px;
+    height: 200px;
+}
+
+.admin-dashboard-main .revenue-amount {
+    color: #526456;
+    font-family: "Segoe UI Symbol", "Nirmala UI", Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.admin-dashboard-main .revenue-bar {
+    width: min(34px, 100%);
+    min-height: 5px;
+    border-radius: 7px 7px 0 0;
+    background: #5f7d68;
+    transition: opacity 0.2s ease;
+}
+
+.admin-dashboard-main .revenue-bar:hover {
+    opacity: 0.75;
+}
+
+.admin-dashboard-main .revenue-date {
+    color: #718075;
+    font-size: 10px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Parking occupancy */
+
+.admin-dashboard-main .occupancy-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-dashboard-main .occupancy-pie-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+    padding: 15px 0;
+}
+
+.admin-dashboard-main .occupancy-pie {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 175px;
+    height: 175px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+        #5f7d68 0%,
+        #5f7d68 var(--occupied-percent),
+        #DDE9DF var(--occupied-percent),
+        #DDE9DF 100%
+    );
+}
+
+.admin-dashboard-main .occupancy-pie-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: #fffdf7;
+}
+
+.admin-dashboard-main .occupancy-pie-center strong {
+    color: #26382d;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.admin-dashboard-main .occupancy-pie-center span {
+    margin-top: 5px;
+    color: #718075;
+    font-size: 12px;
+}
+
+.admin-dashboard-main .occupancy-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.admin-dashboard-main .occupancy-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-dashboard-main .legend-dot {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.admin-dashboard-main .occupied-dot {
+    background: #5f7d68;
+}
+
+.admin-dashboard-main .available-dot {
+    background: #DDE9DF;
+    border: 1px solid #B7CDBB;
+}
+
+.admin-dashboard-main .occupancy-legend-item > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.admin-dashboard-main .occupancy-label {
+    color: #718075;
+    font-size: 12px;
+}
+
+.admin-dashboard-main .occupancy-legend-item strong {
+    color: #26382d;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 1100px) {
+    .admin-dashboard-main .summary-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .admin-dashboard-main .main-content {
+        padding: 24px;
+    }
+
+    .admin-dashboard-main .summary-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .admin-dashboard-main .summary-card {
+        padding: 20px;
+    }
+
+    .admin-dashboard-main .charts-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 800px) {
+    .admin-dashboard-main .sidebar {
+        width: 200px;
+        min-width: 200px;
+        padding: 24px 12px;
+    }
+
+    .admin-dashboard-main .main-content {
+        padding: 20px;
+    }
+
+    .admin-dashboard-main .top-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-dashboard-main .header-right {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    .admin-dashboard-main .top-header h1 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-dashboard-main .sidebar {
+        width: 70px;
+        min-width: 70px;
+        padding: 22px 8px;
+        align-items: center;
+    }
+
+    .admin-dashboard-main .brand {
+        justify-content: center;
+        padding: 0;
+        margin-bottom: 35px;
+    }
+
+    .admin-dashboard-main .brand > span,
+    .admin-dashboard-main .admin-menu h3,
+    .admin-dashboard-main .menu-item > span:last-child,
+    .admin-dashboard-main .sign-out > span:last-child {
+        display: none;
+    }
+
+    .admin-dashboard-main .admin-menu,
+    .admin-dashboard-main .sidebar-bottom {
+        width: 100%;
+    }
+
+    .admin-dashboard-main .menu-item,
+    .admin-dashboard-main .sign-out {
+        justify-content: center;
+        gap: 0;
+        padding: 13px 8px;
+    }
+
+    .admin-dashboard-main .main-content {
+        padding: 18px 12px;
+    }
+
+    .admin-dashboard-main .top-header h1 {
+        font-size: 21px;
+    }
+
+    .admin-dashboard-main .header-right {
+        gap: 10px;
+    }
+
+    .admin-dashboard-main .admin-profile {
+        max-width: 180px;
+    }
+
+    .admin-dashboard-main .admin-profile > span:not(.dropdown) {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .admin-dashboard-main .summary-cards {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .admin-dashboard-main .summary-card {
+        padding: 18px;
+    }
+
+    .admin-dashboard-main .summary-card p {
+        font-size: 26px;
+    }
+
+    .admin-dashboard-main .chart-card {
+        padding: 16px;
+    }
+
+    .admin-dashboard-main .chart-header h2 {
+        font-size: 18px;
+    }
+
+    .admin-dashboard-main .chart-placeholder {
+        padding: 10px;
+    }
+
+    .admin-dashboard-main .occupancy-pie {
+        width: 145px;
+        height: 145px;
+    }
+
+    .admin-dashboard-main .occupancy-pie-center {
+        width: 95px;
+        height: 95px;
+    }
+
+    .admin-dashboard-main .occupancy-pie-center strong {
+        font-size: 21px;
+    }
+
+    .admin-dashboard-main .notification-menu {
+        right: -55px;
+    }
+}

@@ -1,77 +1,77 @@
+﻿{% extends "base.html" %}
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block title %}Reports & Analytics | SlotSmart{% endblock %}
 
-    <title>Reports & Analytics</title>
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/reports_analytics.css' %}">
+{% endblock %}
 
-    <link rel="stylesheet" href="{% static 'core/css/reports_analytics.css' %}">
-</head>
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
 
-<body>
+{% block body_class %}reports-analytics-body{% endblock %}
+{% block main_class %}reports-analytics-main{% endblock %}
 
-    <div class="reports-container">
+{% block content %}
+<div class="reports-container">
 
-        <h1>Reports & Analytics</h1>
+    <h1>Reports &amp; Analytics</h1>
+    <div class="heading-line"></div>
 
-        <div class="heading-line"></div>
+    <div class="report-card">
+        <h2>Today's Revenue</h2>
+        <p class="revenue">
+            <span class="rupee-symbol">&#8377;</span>{{ today_revenue }}
+        </p>
+    </div>
 
-        <div class="report-card">
-            <h2>Today's Revenue</h2>
-            <p class="revenue">
-                <span class="rupee-symbol">&#8377;</span>{{ today_revenue }}
-           </p>
-       </div>
+    <div class="report-card">
+        <h2>Total Revenue</h2>
+        <p class="revenue">
+            <span class="rupee-symbol">&#8377;</span>{{ total_revenue }}
+        </p>
+    </div>
 
-       <div class="report-card">
-           <h2>Total Revenue</h2>
-           <p class="revenue">
-               <span class="rupee-symbol">&#8377;</span>{{ total_revenue }}
-           </p>
-      </div>
-
-      <div class="report-card">
-    <h2>Revenue Trend</h2>
-
-    <div class="revenue-list">
-        {% for item in revenue_data %}
+    <div class="report-card">
+        <h2>Revenue Trend</h2>
+        <div class="revenue-list">
+            {% for item in revenue_data %}
             <div class="revenue-row">
                 <span>{{ item.date }}</span>
-                <strong><span class="rupee-symbol">&#8377;</span>{{ item.amount }}</strong>
+                <strong>
+                    <span class="rupee-symbol">&#8377;</span>{{ item.amount }}
+                </strong>
             </div>
-        {% endfor %}
+            {% empty %}
+            <p>No revenue data available yet.</p>
+            {% endfor %}
+        </div>
     </div>
+
+    <div class="report-card">
+        <h2>Parking Occupancy</h2>
+
+        <div class="occupancy-row">
+            <span>Available Slots</span>
+            <strong>{{ available_slots }}</strong>
+        </div>
+
+        <div class="occupancy-row">
+            <span>Occupied Slots</span>
+            <strong>{{ occupied_slots }}</strong>
+        </div>
+
+        <div class="occupancy-row">
+            <span>Occupancy Percentage</span>
+            <strong>{{ occupancy_percentage|floatformat:1 }}%</strong>
+        </div>
+    </div>
+
+    <button type="button"
+            onclick="window.location.href='{% url 'admin_dashboard' %}'">
+        &larr; Back to Dashboard
+    </button>
+
 </div>
-
-<div class="report-card">
-    <h2>Parking Occupancy</h2>
-
-    <div class="occupancy-row">
-        <span>Available Slots</span>
-        <strong>{{ available_slots }}</strong>
-    </div>
-
-    <div class="occupancy-row">
-        <span>Occupied Slots</span>
-        <strong>{{ occupied_slots }}</strong>
-    </div>
-
-    <div class="occupancy-row">
-        <span>Occupancy Percentage</span>
-        <strong>{{ occupancy_percentage|floatformat:1 }}%</strong>
-    </div>
-</div>
-
-
-        <button type="button"
-                onclick="window.location.href='{% url 'admin_dashboard' %}'">
-            ← Back to Dashboard
-        </button>
-
-    </div>
-
-</body>
-</html>
+{% endblock %}

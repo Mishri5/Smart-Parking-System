@@ -15,17 +15,19 @@
 {% endblock %}
 
 {% block content %}
-     <div class="dashboard">
+<div class="dashboard">
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
 
         <div class="brand">
-            <div class="brand-icon">
-              <i class="bi bi-car-front-fill" aria-hidden="true"></i>
-           </div>
-           <span>SlotSmart</span>
-      </div>
+            <img
+                src="{% static 'core/images/slotsmart_logo_transparent.png' %}"
+                alt="SlotSmart Logo"
+                class="brand-logo"
+            >
+            <span>SlotSmart</span>
+        </div>
 
         <div class="admin-menu">
             <h3>ADMIN MENU</h3>
@@ -46,14 +48,14 @@
             </a>
 
             <a href="{% url 'admin_booking_list' %}" class="menu-item">
-               <span>▣</span>
-               <span>Bookings</span>
-           </a>
+                <span>▣</span>
+                <span>Bookings</span>
+            </a>
 
-           <a href="{% url 'admin_payment_list' %}" class="menu-item">
-              <span>▣</span>
-              <span>Payment</span>
-          </a>
+            <a href="{% url 'admin_payment_list' %}" class="menu-item">
+                <span>▣</span>
+                <span>Payment</span>
+            </a>
 
             <a href="{% url 'reports_analytics' %}" class="menu-item">
                 <span>◕</span>
@@ -69,218 +71,243 @@
         </div>
 
     </aside>
-     <!-- ================= MAIN CONTENT ================= -->
-        <main class="main-content">
 
-            <!-- TOP HEADER -->
-            <header class="top-header">
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
 
-                <h1>Admin Overview</h1>
+        <!-- TOP HEADER -->
+        <header class="top-header">
 
-                <div class="header-right">
+            <h1>Admin Overview</h1>
 
-                    <!-- ADMIN MODE -->
-                    <span class="admin-mode">
-                        Admin Mode
-                    </span>
+            <div class="header-right">
 
-                    <!-- NOTIFICATION -->
-                    <div class="notification" id="notificationButton">
-                        🔔
-                        <span class="notification-count">2</span>
-                        <div class="notification-menu" id="notificationMenu">
-                            <div class="notification-header">
-                                <span>Notification</span>
-                                <span class="notification-clear" id="markAllRead">Mark all as read</span>
+                <span class="admin-mode">Admin Mode</span>
+
+                <!-- NOTIFICATION -->
+                <div class="notification" id="notificationButton">
+                    🔔
+                    <span class="notification-count">2</span>
+
+                    <div class="notification-menu" id="notificationMenu">
+                        <div class="notification-header">
+                            <span>Notification</span>
+                            <span class="notification-clear" id="markAllRead">
+                                Mark all as read
+                            </span>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-icon">P</div>
+                            <div class="notification-content">
+                                <strong>New Booking Recieved</strong>
+                                <span>A new parking booking has been created.</span>
+                                <small>Just now</small>
                             </div>
-                            <div class="notification-item">
-                                <div class="notification-icon">P</div>
-                                <div class="notification-content">
-                                    <strong>New Booking Recieved</strong>
-                                    <span>A new parking booking has been created.</span>
-                                    <small>Just now</small>
-                                </div>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-icon">
+                                <span class="rupee-symbol">&#8377;</span>
                             </div>
-                            <div class="notification-item">
-                                <div class="notification-icon"><span class="rupee-symbol">&#8377;</span></div>
-                                <div class="notification-content">
-                                    <strong>Payment received</strong>
-                                    <span>A parking payment has been received.</span>
-                                    <small>5 minutes ago</small>
-                                </div>
+                            <div class="notification-content">
+                                <strong>Payment received</strong>
+                                <span>A parking payment has been received.</span>
+                                <small>5 minutes ago</small>
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- ADMIN PROFILE -->
-                    <div class="admin-profile" id = "adminProfile">
+                <!-- ADMIN PROFILE -->
+                <div class="admin-profile" id="adminProfile">
 
-                        <div class="profile-avatar">
-                            {{request.user.full_name|first|upper}}
-                        </div>
+                    <div class="profile-avatar">
+                        {{ request.user.full_name|first|upper }}
+                    </div>
 
-                        <span>{{request.user.full_name}}</span>
+                    <span>{{ request.user.full_name }}</span>
 
-                        <span class="dropdown">
-                            ▼
-                        </span>
-                        <div class="profile-menu" id="profileMenu">
-                            <a href="{% url 'admin_profile' %}" class="profile-menu-item">Profile</a>
+                    <span class="dropdown">▼</span>
 
-                            <a href="{% url 'logout' %}" class="profile-menu-item">LogOut</a>
-                        </div>
+                    <div class="profile-menu" id="profileMenu">
+                        <a href="{% url 'admin_profile' %}" class="profile-menu-item">
+                            Profile
+                        </a>
 
+                        <a href="{% url 'logout' %}" class="profile-menu-item">
+                            LogOut
+                        </a>
                     </div>
 
                 </div>
 
-            </header>
-            <!-- SUMMARY CARDS -->
-           <section class="summary-cards">
-
-                <div class="summary-card">
-                  <h3>Total Users</h3>
-                   <p>{{total_users}}</p>
-                 </div>
-
-                <div class="summary-card">
-                  <h3>Parking Areas</h3>
-                  <p>{{total_parking_areas}}</p>
-                </div>
-
-              <div class="summary-card">
-                  <h3>Available Slots</h3>
-                  <p>{{available_slots}}</p>
-              </div>
-
-              <div class="summary-card">
-                 <h3>Occupied Slots</h3>
-                 <p>{{occupied_slots}}</p>
-              </div>
-
-              <div class="summary-card">
-                <h3>Total  Revenue</h3>
-                <p><span class="rupee-symbol">&#8377;</span>{{total_revenue}}</p>
-               </div>  
-            </section>
-
-            </section>
-
-<!-- CHARTS SECTION -->
-           <section class="charts-section">
-
-                <!-- REVENUE TREND -->
-                <div class="chart-card">
-                    <div class="chart-header">
-                         <h2>Revenue Trend</h2>
-                         <span>Last 7 Days</span>
-                    </div>
-
-                   <div class="chart-placeholder">
-                       <div class="revenue-chart">
-                           {% for item in revenue_data %}
-                              <div class="revenue-bar-container">
-                                  <strong class="revenue-amount">
-                                     &#8377;{{ item.amount|floatformat:0 }}
-                                 </strong>
-
-                                  <div
-                                      class="revenue-bar"
-                                      style="height: {% if item.height < 5 %}5{%  else %}{{ item.height }}{% endif %}%;"
-                                       title="{{ item.date }} — &#8377;{{ item.amount|floatformat:2 }}"
-                                 ></div>
-
-                                  <span class="revenue-date">{{ item.date }}</span>
-                             </div>
-                                                  {% endfor %}
-                      </div>
-                  </div>
-                </div>
-
-                <!-- PARKING OCCUPANCY -->
-
-<!-- PARKING OCCUPANCY -->
-<div class="chart-card">
-    <div class="chart-header">
-        <h2>Overall Parking Occupancy</h2>
-        <span>Current</span>
-    </div>
-
-    <div class="chart-placeholder occupancy-placeholder">
-        <div class="occupancy-pie-layout">
-            <div
-                class="occupancy-pie"
-                role="img"
-                aria-label="Parking occupancy: {{ occupied_slots }} occupied slots and {{ available_slots }} available slots"
-                style="--occupied-percent: {{ occupancy_percentage }}%;"
-            >
-                <div class="occupancy-pie-center">
-                    <strong>{{ occupancy_percentage|floatformat:1 }}%</strong>
-                    <span>Occupied</span>
-                </div>
             </div>
 
-            <div class="occupancy-legend">
-                <div class="occupancy-legend-item">
-                    <span class="legend-dot occupied-dot"></span>
-                    <div>
-                        <span class="occupancy-label">Occupied</span>
-                        <strong>{{ occupied_slots }}</strong>
+        </header>
+
+        <!-- SUMMARY CARDS -->
+        <section class="summary-cards">
+
+            <div class="summary-card">
+                <h3>Total Users</h3>
+                <p>{{ total_users }}</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Parking Areas</h3>
+                <p>{{ total_parking_areas }}</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Available Slots</h3>
+                <p>{{ available_slots }}</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Occupied Slots</h3>
+                <p>{{ occupied_slots }}</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Total Revenue</h3>
+                <p><span class="rupee-symbol">&#8377;</span>{{ total_revenue }}</p>
+            </div>
+
+        </section>
+
+        <!-- CHARTS SECTION -->
+        <section class="charts-section">
+
+            <!-- REVENUE TREND -->
+            <div class="chart-card">
+
+                <div class="chart-header">
+                    <h2>Revenue Trend</h2>
+                    <span class="chart-period-badge">Last 7 Days</span>
+                </div>
+
+                <div class="chart-placeholder">
+                    <div class="revenue-chart">
+
+                        {% for item in revenue_data %}
+                        <div class="revenue-bar-container">
+
+                            <strong class="revenue-amount">
+                                &#8377;{{ item.amount|floatformat:0 }}
+                            </strong>
+
+                            <div
+                                class="revenue-bar"
+                                style="height: {% if item.height < 5 %}5{% else %}{{ item.height }}{% endif %}%;"
+                                title="{{ item.date }} — &#8377;{{ item.amount|floatformat:2 }}"
+                            ></div>
+
+                            <span class="revenue-date">{{ item.date }}</span>
+
+                        </div>
+                        {% endfor %}
+
                     </div>
                 </div>
 
-                <div class="occupancy-legend-item">
-                    <span class="legend-dot available-dot"></span>
-                    <div>
-                        <span class="occupancy-label">Available</span>
-                        <strong>{{ available_slots }}</strong>
+            </div>
+
+            <!-- PARKING OCCUPANCY -->
+            <div class="chart-card">
+
+                <div class="chart-header">
+                    <h2>Overall Parking Occupancy</h2>
+                    <span class="chart-period-badge">Current</span>
+                </div>
+
+                <div class="chart-placeholder occupancy-placeholder">
+
+                    <div class="occupancy-pie-layout">
+
+                        <div
+                            class="occupancy-pie"
+                            role="img"
+                            aria-label="Parking occupancy: {{ occupied_slots }} occupied slots and {{ available_slots }} available slots"
+                            style="--occupied-percent: {{ occupancy_percentage }}%;"
+                        >
+                            <div class="occupancy-pie-center">
+                                <strong>{{ occupancy_percentage|floatformat:1 }}%</strong>
+                                <span>Occupied</span>
+                            </div>
+                        </div>
+
+                        <div class="occupancy-legend">
+
+                            <div class="occupancy-legend-item">
+                                <span class="legend-dot occupied-dot"></span>
+                                <div>
+                                    <span class="occupancy-label">Occupied</span>
+                                    <strong>{{ occupied_slots }}</strong>
+                                </div>
+                            </div>
+
+                            <div class="occupancy-legend-item">
+                                <span class="legend-dot available-dot"></span>
+                                <div>
+                                    <span class="occupancy-label">Available</span>
+                                    <strong>{{ available_slots }}</strong>
+                                </div>
+                            </div>
+
+                        </div>
                     </div>
                 </div>
+
             </div>
-        </div>
-    </div>
+
+        </section>
+
+    </main>
 </div>
-         </section>
-        </main>
-</div>
-</body>
+
 <script>
-    {% comment %} Profile dropdown {% endcomment %}
+    // Profile dropdown
     const adminProfile = document.getElementById("adminProfile");
     const profileMenu = document.getElementById("profileMenu");
+
     adminProfile.addEventListener("click", function(event) {
-    event.stopPropagation();
-
-    profileMenu.style.display =
-        profileMenu.style.display === "block" ? "none" : "block";
-});
-
-    {% comment %} Notification Dropdown {% endcomment %}
-    const notificationButton = document.getElementById("notificationButton");
-    const notificationMenu = document.getElementById("notificationMenu");
-    notificationButton.addEventListener("click", function(){
         event.stopPropagation();
-        notificationMenu.style.display =
-          notificationMenu.style.display === "block"?"none":"block";
+
+        profileMenu.style.display =
+            profileMenu.style.display === "block" ? "none" : "block";
     });
 
-    {% comment %}  Close dropdowns when clicking outside {% endcomment %}
-     document.addEventListener("click", function() {
+    // Notification dropdown
+    const notificationButton = document.getElementById("notificationButton");
+    const notificationMenu = document.getElementById("notificationMenu");
+
+    notificationButton.addEventListener("click", function(event) {
+        event.stopPropagation();
+
+        notificationMenu.style.display =
+            notificationMenu.style.display === "block" ? "none" : "block";
+    });
+
+    // Close dropdowns when clicking outside
+    document.addEventListener("click", function() {
         profileMenu.style.display = "none";
         notificationMenu.style.display = "none";
     });
 
-    {% comment %} Mark as Read {% endcomment %}
+    // Mark notifications as read
     const markAllRead = document.getElementById("markAllRead");
 
-markAllRead.addEventListener("click", function(event) {
-    event.stopPropagation();
+    markAllRead.addEventListener("click", function(event) {
+        event.stopPropagation();
 
-    document.querySelector(".notification-count").style.display = "none";
-    document.querySelectorAll(".notification-item").forEach(function(item) {
-        item.style.opacity = "0.55";
+        document.querySelector(".notification-count").style.display = "none";
+
+        document.querySelectorAll(".notification-item").forEach(function(item) {
+            item.style.opacity = "0.55";
+        });
+
+        markAllRead.textContent = "All notifications read";
     });
-    markAllRead.textContent = "All notifications read";
-});
 </script>
 {% endblock %}

@@ -40,11 +40,22 @@
             width: 43px;
             height: 43px;
             border-radius: 12px;
-            background: rgba(255, 255, 255, 0.15);
+            background: transparent;
             display: flex;
             justify-content: center;
             align-items: center;
             font-size: 21px;
+        }
+
+        .logo-icon .brand-logo {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            min-height: 30px;
+            max-width: 30px;
+            max-height: 30px;
+            object-fit: contain;
+            display: block;
         }
 
         .logo h2 {
