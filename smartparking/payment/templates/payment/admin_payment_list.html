@@ -1,14 +1,17 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}{{ parking_area.name }} - Parking Slots | SlotSmart{% endblock %}
+{% block title %}Payment Management | SlotSmart{% endblock %}
 
-{% block body_class %}parking-slots-body{% endblock %}
-{% block main_class %}parking-slots-main{% endblock %}
+{% block body_class %}admin-payment-list-body{% endblock %}
+{% block main_class %}admin-payment-list-main{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'parking/css/parking_slot_list.css' %}">
+<link rel="stylesheet" href="{% static 'payment/css/admin_payment_list.css' %}">
 {% endblock %}
+
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
 
 {% block content %}
 

@@ -1,55 +1,61 @@
+
+{% extends "base.html" %}
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block title %}Add Parking Slot | SlotSmart{% endblock %}
 
-    <title>Add Parking Slot</title>
+{% block body_class %}admin-add-parking-slot-body{% endblock %}
+{% block main_class %}admin-add-parking-slot-main{% endblock %}
 
-    <link rel="stylesheet" href="{% static 'parking/add_parking_slot.css' %}">
-</head>
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'parking/css/add_parking_slot.css' %}">
+{% endblock %}
 
-<body>
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
 
-    <div class="add-slot-container">
+{% block content %}
+<div class="add-slot-container">
 
-        <h1>Add Parking Slot</h1>
+    <h1>Add Parking Slot</h1>
 
-        <div class="heading-line"></div>
+    <div class="heading-line"></div>
 
-        <form method="POST">
-            {% csrf_token %}
-            {%if error%}
-              <p class="error-message">{{error}}</p>
-            {%endif%}
-            
-            <label for="slot_number">Slot Number</label>
-            <input type="text"
-                   id="slot_number"
-                   name="slot_number"
-                   placeholder="Enter slot number" required>
+    <form method="POST">
+        {% csrf_token %}
 
-            <label for="slot_type">Slot Type</label>
-            <select id="slot_type" name="slot_type" required>
-                <option value="">Select slot type</option>
-                <option value="Free">Free</option>
-                <option value="Paid">Paid</option>
-            </select>
+        {% if error %}
+            <p class="error-message">{{ error }}</p>
+        {% endif %}
 
-            <button type="submit" class="save-button">
-                Add Parking Slot
-            </button>
+        <label for="slot_number">Slot Number</label>
+        <input
+            type="text"
+            id="slot_number"
+            name="slot_number"
+            placeholder="Enter slot number"
+            required
+        >
 
-        </form>
+        <label for="slot_type">Slot Type</label>
+        <select id="slot_type" name="slot_type" required>
+            <option value="">Select slot type</option>
+            <option value="Free">Free</option>
+            <option value="Paid">Paid</option>
+        </select>
 
-        <button type="button" class="back-button"
-                onclick="window.history.back()">
-            ← Back
+        <button type="submit" class="save-button">
+            Add Parking Slot
         </button>
+    </form>
 
-    </div>
+    <button
+        type="button"
+        class="back-button"
+        onclick="window.history.back()"
+    >
+        &larr; Back
+    </button>
 
-</body>
-</html>
+</div>
+{% endblock %}

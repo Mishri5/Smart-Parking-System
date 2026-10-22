@@ -438,3 +438,78 @@
     display: inline;
     vertical-align: baseline;
 }
+
+/* User Dashboard popup notifications */
+.user-dashboard-body .message-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    width: min(380px, calc(100vw - 32px));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 9999;
+}
+
+.user-dashboard-body .popup-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #FFFDF7;
+    color: #26352B;
+    border: 1px solid #D8E0D9;
+    border-left: 5px solid #5F7F69;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(38, 53, 43, 0.16);
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    overflow-wrap: anywhere;
+}
+
+.user-dashboard-body .popup-message.success {
+    border-left-color: #5F7F69;
+}
+
+.user-dashboard-body .popup-message.error {
+    border-left-color: #C45151;
+}
+
+.user-dashboard-body .popup-icon {
+    flex-shrink: 0;
+    font-size: 22px;
+    color: #5F7F69;
+}
+
+.user-dashboard-body .popup-message.error .popup-icon {
+    color: #C45151;
+}
+
+.user-dashboard-body .popup-text {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.user-dashboard-body .popup-message button {
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    color: #68766C;
+    font-size: 21px;
+    cursor: pointer;
+    padding: 2px 4px;
+}
+
+.user-dashboard-body .popup-message button:hover {
+    color: #26352B;
+}
+
+@media (max-width: 550px) {
+    .user-dashboard-body .message-container {
+        top: 12px;
+        right: 12px;
+        width: calc(100vw - 24px);
+    }
+}

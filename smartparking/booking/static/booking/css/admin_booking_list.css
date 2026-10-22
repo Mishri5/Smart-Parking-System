@@ -1,199 +1,269 @@
-* {
+
+/* Admin Booking Management — SlotSmart */
+
+.admin-booking-list-body {
+    background-color: var(--page-bg);
+    color: var(--text);
+    font-family: "Nirmala UI", "Segoe UI Symbol", "Segoe UI", Arial, sans-serif;
+}
+
+.admin-booking-list-main {
+    width: 100%;
+    flex: 1;
+    box-sizing: border-box;
+    padding: 30px;
+}
+
+.admin-booking-list-main .page-container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 10px auto;
     box-sizing: border-box;
 }
 
-body {
-    margin: 0;
-    padding: 0;
-    background-color: #F7F5EF;
-    color: #26352B;
-    font-family: "Segoe UI", Arial, sans-serif;
-}
-
-.page-container {
-    width: 95%;
-    margin: 30px auto;
-}
-
-.page-header {
+.admin-booking-list-main .page-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
     margin-bottom: 25px;
 }
 
-.page-header h1 {
+.admin-booking-list-main .page-header h1 {
     margin: 0;
+    color: var(--text);
     font-size: 28px;
-    color: #26352B;
+    font-weight: 700;
 }
 
-.page-header p {
+.admin-booking-list-main .page-header p {
     margin: 6px 0 0;
-    color: #6B756E;
+    color: var(--muted);
     font-size: 14px;
 }
 
-.back-dashboard {
+.admin-booking-list-main .back-dashboard {
+    flex-shrink: 0;
     padding: 10px 18px;
-    background-color: #5F7F69;
+    background-color: var(--primary);
     color: #FFFFFF;
-    border: none;
+    border: 1px solid transparent;
     border-radius: 7px;
+    font-family: inherit;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
-.back-dashboard:hover {
-    background-color: #8FAF9A;
+.admin-booking-list-main .back-dashboard:hover {
+    background-color: #4E6B57;
 }
 
-.booking-card {
-    background-color: #FFFFFF;
-    border: 1px solid #D8E0D9;
-    border-radius: 10px;
+.admin-booking-list-main .booking-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
     padding: 20px;
-    overflow-x: auto;
+    overflow: hidden;
 }
 
-table {
+.admin-booking-list-main .booking-table-wrapper {
     width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.admin-booking-list-main table {
+    width: 100%;
+    min-width: 1250px;
     border-collapse: collapse;
-    min-width: 1100px;
+    border-spacing: 0;
 }
 
-thead {
-    background-color: #DDE9DF;
+.admin-booking-list-main thead {
+    background-color: var(--soft-green);
 }
 
-th {
+.admin-booking-list-main th {
     padding: 14px 12px;
     text-align: left;
     font-size: 13px;
-    color: #26352B;
-    font-weight: 600;
+    color: var(--text);
+    font-weight: 700;
     white-space: nowrap;
+    border-bottom: 1px solid var(--border);
 }
 
-td {
+.admin-booking-list-main td {
     padding: 13px 12px;
-    border-bottom: 1px solid #D8E0D9;
+    border-bottom: 1px solid var(--border);
     font-size: 13px;
-    color: #6B756E;
+    color: var(--muted);
     white-space: nowrap;
+    vertical-align: middle;
 }
 
-tbody tr:hover {
-    background-color: #F7F5EF;
+.admin-booking-list-main tbody tr:last-child td {
+    border-bottom: none;
 }
 
-.status {
+.admin-booking-list-main tbody tr:hover {
+    background-color: var(--page-bg);
+}
+
+.admin-booking-list-main .status {
     display: inline-block;
     padding: 5px 10px;
     border-radius: 15px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
-.status.confirmed {
-    background-color: #DDE9DF;
-    color: #5F7F69;
+.admin-booking-list-main .status.confirmed {
+    background-color: var(--soft-green);
+    color: var(--primary);
 }
 
-.status.completed {
-    background-color: #D8E0D9;
-    color: #26352B;
+.admin-booking-list-main .status.completed {
+    background-color: #E7EBE7;
+    color: var(--text);
 }
 
-.status.cancelled {
+.admin-booking-list-main .status.cancelled {
     background-color: #F8DEDE;
-    color: #D97777;
+    color: #B84C4C;
 }
 
-.no-bookings {
-    text-align: center;
-    padding: 40px 20px;
-    color: #6B756E;
-    font-size: 14px;
-}
-
-.status-form {
+.admin-booking-list-main .status-form {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
-.status-form select {
+.admin-booking-list-main .status-form select {
+    max-width: 130px;
     padding: 7px 10px;
-    border: 1px solid #D8E0D9;
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background-color: #FFFFFF;
-    color: #26352B;
+    background-color: var(--surface);
+    color: var(--text);
+    font-family: inherit;
     font-size: 12px;
     cursor: pointer;
 }
 
-.status-form select:focus {
-    outline: none;
-    border-color: #8FAF9A;
+.admin-booking-list-main .status-form select:focus {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 1px;
 }
 
-.status-form button {
+.admin-booking-list-main .status-form button {
     padding: 7px 12px;
-    background-color: #5F7F69;
+    background-color: var(--primary);
     color: #FFFFFF;
     border: none;
     border-radius: 6px;
+    font-family: inherit;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
 }
 
-.status-form button:hover {
-    background-color: #8FAF9A;
+.admin-booking-list-main .status-form button:hover {
+    background-color: #4E6B57;
 }
 
-.parking-action-form {
+.admin-booking-list-main .parking-actions {
     display: flex;
-    gap: 8px;
     align-items: center;
+    gap: 8px;
 }
 
-.parking-action {
+.admin-booking-list-main .parking-action-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-booking-list-main .parking-action {
     padding: 7px 12px;
     border: none;
     border-radius: 6px;
+    font-family: inherit;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.parking-action.check-in {
-    background-color: #DDE9DF;
-    color: #5F7F69;
+.admin-booking-list-main .parking-action.check-in {
+    background-color: var(--soft-green);
+    color: var(--primary);
 }
 
-.parking-action.check-in:hover {
-    background-color: #8FAF9A;
+.admin-booking-list-main .parking-action.check-in:hover {
+    background-color: var(--primary-light);
     color: #FFFFFF;
 }
 
-.parking-action.check-out {
+.admin-booking-list-main .parking-action.check-out {
     background-color: #F8DEDE;
-    color: #D97777;
+    color: #B84C4C;
 }
 
-.parking-action.check-out:hover {
-    background-color: #D97777;
+.admin-booking-list-main .parking-action.check-out:hover {
+    background-color: #B84C4C;
     color: #FFFFFF;
 }
 
-/* Rupee symbol formatting */
-.rupee-symbol {
-    font-family: 'Segoe UI Symbol', 'Nirmala UI', Arial, sans-serif !important;
+.admin-booking-list-main .no-action {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.admin-booking-list-main .no-bookings {
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+.admin-booking-list-main .rupee-symbol {
+    font-family: "Segoe UI Symbol", "Nirmala UI", Arial, sans-serif !important;
     font-weight: inherit;
     font-size: inherit;
     display: inline;
     vertical-align: baseline;
+}
+
+@media (max-width: 800px) {
+    .admin-booking-list-main {
+        padding: 20px;
+    }
+
+    .admin-booking-list-main .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-booking-list-main .booking-card {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-booking-list-main {
+        padding: 14px;
+    }
+
+    .admin-booking-list-main .page-header h1 {
+        font-size: 24px;
+    }
+
+    .admin-booking-list-main .back-dashboard {
+        max-width: 100%;
+    }
 }

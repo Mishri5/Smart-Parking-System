@@ -35,7 +35,7 @@
     width: 43px;
     height: 43px;
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.15);
+    background: transparent;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -391,4 +391,28 @@
         align-items: flex-start;
         flex-direction: column;
     }
+}
+
+
+/* SlotSmart booking logo sizing fix */
+.booking-page-body .sidebar .logo .logo-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.booking-page-body .sidebar .logo .logo-icon .brand-logo {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    min-height: 30px;
+    max-width: 30px;
+    max-height: 30px;
+    object-fit: contain;
+    display: block;
 }

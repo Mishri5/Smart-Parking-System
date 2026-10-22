@@ -6,7 +6,7 @@
         }
 
         body {
-            background: #f7f1e3;
+            background: #F7F5EF;
             color: #26382d;
             min-height: 100vh;
         }
@@ -506,7 +506,7 @@
 .booking-history-body {
     padding: 0;
     min-height: 100vh;
-    background: #f7f1e3;
+    background: #F7F5EF;
 }
 
 .booking-history-main {
@@ -540,4 +540,26 @@
     font-size: inherit;
     display: inline;
     vertical-align: baseline;
+}
+
+/* Fix shared Django messages on Booking History */
+.booking-history-body > .messages-container {
+    position: relative;
+    z-index: 200;
+    width: auto;
+    max-width: none;
+    margin: 18px 30px 0 280px;
+}
+
+@media (max-width: 900px) {
+    .booking-history-body > .messages-container {
+        margin-left: 240px;
+    }
+}
+
+@media (max-width: 750px) {
+    .booking-history-body > .messages-container {
+        margin-left: 90px;
+        margin-right: 20px;
+    }
 }

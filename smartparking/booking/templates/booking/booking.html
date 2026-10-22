@@ -1,343 +1,21 @@
+{% extends "base.html" %}
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="en">
+{% block title %}Book Parking - SlotSmart{% endblock %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block body_class %}booking-page-body{% endblock %}
+{% block main_class %}booking-page-main{% endblock %}
 
-    <title>Book Parking - SlotSmart</title>
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+{% block extra_css %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'booking/css/booking.css' %}">
+{% endblock %}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+{% block content %}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f7f1e3;
-            color: #26382d;
-        }
-
-        /* SIDEBAR */
-        .sidebar {
-            width: 250px;
-            background: #5f7d68;
-            color: white;
-            padding: 25px 18px;
-            position: fixed;
-            height: 100vh;
-            left: 0;
-            top: 0;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 5px 10px 35px;
-        }
-
-
-        .logo-icon .brand-logo {
-            width: 30px;
-            height: 30px;
-            min-width: 30px;
-            min-height: 30px;
-            object-fit: contain;
-            display: block;
-        }
-        .logo-icon {
-            width: 43px;
-            height: 43px;
-            border-radius: 12px;
-            background: transparent;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 21px;
-        
-            overflow: hidden;}
-
-        .logo h2 {
-            font-size: 20px;
-        }
-
-        .menu-title {
-            font-size: 11px;
-            color: #dce8de;
-            margin: 10px 12px 12px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .menu a {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            padding: 13px 14px;
-            margin: 5px 0;
-            color: #edf5ee;
-            text-decoration: none;
-            border-radius: 10px;
-            font-size: 14px;
-            transition: 0.3s;
-        }
-
-        .menu a:hover,
-        .menu a.active {
-            background: rgba(255, 255, 255, 0.16);
-            color: white;
-        }
-
-        .menu i {
-            font-size: 18px;
-        }
-
-        .logout {
-            position: absolute;
-            bottom: 25px;
-            left: 18px;
-            right: 18px;
-        }
-
-        .logout a {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-            color: #f2e9dc;
-            text-decoration: none;
-            padding: 13px 14px;
-            border-radius: 10px;
-        }
-
-        .logout a:hover {
-            background: rgba(255, 255, 255, 0.12);
-        }
-
-        /* MAIN */
-        .main {
-            margin-left: 250px;
-            padding: 40px;
-        }
-
-        .page-title {
-            font-size: 30px;
-            font-weight: bold;
-            margin-bottom: 8px;
-        }
-
-        .page-subtitle {
-            color: #66756b;
-            margin-bottom: 30px;
-        }
-
-        /* BOOKING CARD */
-        .booking-container {
-            max-width: 850px;
-            margin: auto;
-            background: white;
-            padding: 35px;
-            border-radius: 18px;
-            box-shadow: 0 8px 25px rgba(38, 56, 45, 0.08);
-        }
-
-        /* SLOT INFORMATION */
-        .slot-info {
-            background: #edf3ee;
-            padding: 22px;
-            border-radius: 14px;
-            margin-bottom: 30px;
-        }
-
-        .slot-info h2 {
-            font-size: 22px;
-            margin-bottom: 8px;
-        }
-
-        .location {
-            color: #66756b;
-            margin-bottom: 18px;
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-        }
-
-        .info-box {
-            background: white;
-            padding: 15px;
-            border-radius: 10px;
-        }
-
-        .info-label {
-            font-size: 13px;
-            color: #78857c;
-            margin-bottom: 5px;
-        }
-
-        .info-value {
-            font-size: 17px;
-            font-weight: bold;
-        }
-
-        /* FORM */
-        .form-title {
-            font-size: 21px;
-            margin-bottom: 20px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-
-        input,
-        select {
-            width: 100%;
-            padding: 13px 14px;
-            border: 1px solid #d5ddd7;
-            border-radius: 9px;
-            background: #fff;
-            font-size: 15px;
-            color: #26382d;
-            outline: none;
-        }
-
-        input:focus,
-        select:focus {
-            border-color: #5f7d68;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        /* TOTAL */
-        .total-box {
-            background: #f7f1e3;
-            padding: 18px;
-            border-radius: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 10px;
-            margin-bottom: 25px;
-        }
-
-        .total-label {
-            font-weight: 600;
-        }
-
-        .total-amount {
-            font-size: 23px;
-            font-weight: bold;
-            color: #5f7d68;
-        }
-
-        /* BUTTON */
-        .confirm-btn {
-            width: 100%;
-            border: none;
-            background: #5f7d68;
-            color: white;
-            padding: 14px;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .confirm-btn:hover {
-            background: #4d6957;
-        }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            color: #5f7d68;
-            text-decoration: none;
-            margin-bottom: 20px;
-            font-weight: 600;
-        }
-
-        .back-link:hover {
-            text-decoration: underline;
-        }
-
-        /* MESSAGES */
-        .message {
-            padding: 12px 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            background: #f8dddd;
-            color: #8a3434;
-        }
-
-        @media(max-width: 800px) {
-            .sidebar {
-                width: 200px;
-            }
-
-            .main {
-                margin-left: 200px;
-                padding: 25px;
-            }
-
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-        }
-    
-        /* SlotSmart booking logo sizing fix */
-        .sidebar .logo .logo-icon {
-            width: 43px;
-            height: 43px;
-            min-width: 43px;
-            min-height: 43px;
-            padding: 0;
-            background: transparent;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .sidebar .logo .logo-icon .brand-logo {
-            width: 30px;
-            height: 30px;
-            min-width: 30px;
-            min-height: 30px;
-            max-width: 30px;
-            max-height: 30px;
-            object-fit: contain;
-            display: block;
-        }
-</style>
-</head>
-
-<body>
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
@@ -488,11 +166,9 @@
                             Parking Rate
                         </div>
 
-                        <div class="info-value" id="parkingRate">
-
-                            ₹{{ rate }}
-
-                        </div>
+                        <div class="info-value" id="parkingRate" data-rate="{{ rate }}">
+    <span class="rupee-symbol">&#8377;</span>{{ rate }}
+</div>
 
                     </div>
 
@@ -602,8 +278,8 @@
                     </div>
 
                     <div class="total-amount">
-                        ₹<span id="totalAmount">{{ booking.total_amount|default:"0" }}</span>
-                    </div>
+    <span class="rupee-symbol">&#8377;</span><span id="totalAmount">{{ booking.total_amount|default:"0" }}</span>
+</div>
 
                 </div>
 
@@ -623,36 +299,29 @@
 
     </div>
 
+{% endblock %}
 
-    <script>
+{% block extra_js %}
+<script>
+    function calculateTotal() {
+        const duration = parseInt(
+            document.getElementById("parking_duration").value,
+            10
+        ) || 0;
 
-        function calculateTotal() {
+        const rate = parseFloat(
+            document.getElementById("parkingRate").dataset.rate
+        ) || 0;
 
-            const duration = document.getElementById("parking_duration").value;
+        const total = rate * duration;
 
-            const rateText = document.getElementById("parkingRate").innerText;
+        document.getElementById("totalAmount").textContent =
+            total.toLocaleString("en-IN", {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2
+            });
+    }
 
-            const rate = parseInt(
-                rateText.replace("₹", "").trim()
-            ) || 0;
-
-            if (duration) {
-
-                const total = rate * parseInt(duration);
-
-                document.getElementById("totalAmount").innerText = total;
-
-            } else {
-
-                document.getElementById("totalAmount").innerText = "0";
-
-            }
-        }
-
-        calculateTotal();
-
-    </script>
-
-</body>
-
-</html>
+    document.addEventListener("DOMContentLoaded", calculateTotal);
+</script>
+{% endblock %}

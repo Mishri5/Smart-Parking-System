@@ -1,16 +1,16 @@
-<!DOCTYPE html>
+{% extends "base.html" %}
 {% load static %}
-<html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block title %}Profile | SlotSmart{% endblock %}
+{% block body_class %}profile-page-body{% endblock %}
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+{% block main_class %}profile-page-main{% endblock %}
 
-    <title> SlotSmart </title>
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
-    <style>
         * {
             margin: 0;
             padding: 0;
@@ -365,12 +365,23 @@
                 align-items: flex-start;
             }
         }
-    </style>
-</head>
 
-<body>
 
-    <div class="dashboard">
+        .profile-page-body {
+            padding: 0;
+        }
+
+        .profile-page-main {
+            width: 100%;
+            max-width: none;
+            flex: 1;
+            margin: 0;
+            padding: 0;
+        }
+</style>
+{% endblock %}
+
+{% block content %}<div class="dashboard">
 
         <!-- SIDEBAR -->
         <aside class="sidebar">
@@ -533,7 +544,7 @@
                                 Email Address
                             </label>
 
-                            <input type="email" id="email" name="email" value="{{ user.email }}" disabled>
+                            <input type="email" id="email" name="email" value="{{ user.email }}">
 
                         </div>
 
@@ -576,9 +587,5 @@
             </div>
 
         </main>
-
     </div>
-
-</body>
-
-</html>
+{% endblock %}

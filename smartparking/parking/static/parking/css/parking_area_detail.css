@@ -1,140 +1,169 @@
-body {
-    margin: 0;
-    padding: 30px;
-    background-color: #F7F5EF;
-    font-family: "Segoe UI", Arial, sans-serif;
-    color: #26352B;
+
+/* Admin Parking Area Detail — SlotSmart */
+
+.admin-parking-area-detail-body {
+    background-color: var(--page-bg);
+    color: var(--text);
+    font-family: "Nirmala UI", "Segoe UI Symbol", "Segoe UI", Arial, sans-serif;
 }
 
-.parking-detail-container {
+.admin-parking-area-detail-main {
+    width: 100%;
+    flex: 1;
+    box-sizing: border-box;
+    padding: 30px;
+}
+
+.admin-parking-area-detail-main .parking-detail-container {
+    width: 100%;
     max-width: 900px;
     margin: 0 auto;
 }
 
-.parking-detail-container h1 {
-    margin-bottom: 30px;
-    margin-bottom: 15px;
-    color: #26352B;
-    font-size: 20px;
+.admin-parking-area-detail-main h1 {
+    margin: 0 0 20px;
+    color: var(--text);
+    font-size: 30px;
     font-weight: 700;
 }
 
-.parking-detail-container p {
-    margin: 6px 0;
-    color: #6B756E;
+.admin-parking-area-detail-main p {
+    margin: 8px 0;
+    color: var(--muted);
     font-size: 14px;
+    line-height: 1.5;
 }
 
-.parking-detail-container h2 {
-    margin-top: 30px;
-    margin-bottom: 15px;
-    color: #26352B;
+.admin-parking-area-detail-main .available-summary {
+    color: var(--primary) !important;
+    font-weight: 600;
 }
 
-.slot-card {
-    background-color: #FFFFFF;
-    border: 1px solid #D8E0D9;
-    border-radius: 10px;
-    padding: 15px;
-    margin-bottom: 10px;
+.admin-parking-area-detail-main .occupied-summary {
+    color: #B84C4C !important;
+    font-weight: 600;
+}
+
+.admin-parking-area-detail-main .section-divider {
+    width: 100%;
+    height: 1px;
+    margin: 25px 0;
+    background-color: var(--border);
+}
+
+.admin-parking-area-detail-main h2 {
+    margin: 0 0 15px;
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.admin-parking-area-detail-main .slot-card {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+    padding: 16px 18px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 3px 10px rgba(38, 53, 43, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.slot-card:hover {
-    border-color: #8FAF9A;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+.admin-parking-area-detail-main .slot-card:hover {
+    border-color: var(--primary-light);
+    box-shadow: 0 4px 12px rgba(38, 53, 43, 0.08);
 }
 
-.slot-card strong {
-    color: #5F7F69;
+.admin-parking-area-detail-main .slot-card strong {
+    color: var(--primary);
     font-size: 17px;
     font-weight: 700;
 }
 
-.slot-card span {
-    color: #6B756E;
+.admin-parking-area-detail-main .slot-card span {
+    color: var(--muted);
     font-size: 14px;
 }
 
-.status {
+.admin-parking-area-detail-main .slot-type {
+    padding: 5px 10px;
+    background-color: var(--page-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--primary) !important;
+    font-size: 12px !important;
+    font-weight: 600;
+}
+
+.admin-parking-area-detail-main .status {
+    display: inline-block;
     padding: 5px 10px;
     border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
 }
 
-.status.available {
-    background-color: #DDE9DF;
-    color: #5F7F69;
+.admin-parking-area-detail-main .status.available {
+    background-color: var(--soft-green);
+    color: var(--primary);
 }
 
-.status.occupied {
+.admin-parking-area-detail-main .status.occupied {
     background-color: #F8DADA;
     color: #B84C4C;
 }
 
-@media (max-width: 600px) {
-    body {
-        padding: 20px;
-    }
-
-    .slot-card {
-        flex-wrap: wrap;
-        gap: 8px;
-    }
+.admin-parking-area-detail-main .empty-slots {
+    justify-content: center;
+    color: var(--muted);
+    text-align: center;
 }
 
-.back-button {
-    margin-top: 25px;
-    padding: 10px 20px;
-    background-color: #5F7F69;
+.admin-parking-area-detail-main .back-button {
+    margin-top: 20px;
+    padding: 10px 18px;
+    background-color: var(--primary);
     color: #FFFFFF;
-    border: none;
+    border: 1px solid transparent;
     border-radius: 7px;
+    font-family: inherit;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
-.back-button:hover {
-    background-color: #8FAF9A;
+.admin-parking-area-detail-main .back-button:hover {
+    background-color: #4E6B57;
 }
 
-.available-summary {
-    color: #5F7F69 !important;
-    font-weight: 600;
-}
+@media (max-width: 600px) {
+    .admin-parking-area-detail-main {
+        padding: 18px;
+    }
 
-.occupied-summary {
-    color: #B84C4C !important;
-    font-weight: 600;
-}
+    .admin-parking-area-detail-main h1 {
+        font-size: 25px;
+        overflow-wrap: anywhere;
+    }
 
-.slot-type {
-    padding: 5px 10px;
-    background-color: #F7F5EF;
-    border: 1px solid #D8E0D9;
-    border-radius: 6px;
-    color: #5F7F69 !important;
-    font-size: 12px !important;
-    font-weight: 600;
-}
+    .admin-parking-area-detail-main h2 {
+        font-size: 20px;
+    }
 
-.section-divider {
-    width: 100%;
-    height: 1px;
-    background-color: #D8E0D9;
-    margin-top: 25px;
-    margin-bottom: 25px;
-}
+    .admin-parking-area-detail-main .slot-card {
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 14px;
+    }
 
-/* Rupee symbol formatting */
-.rupee-symbol {
-    font-family: 'Segoe UI Symbol', 'Nirmala UI', Arial, sans-serif !important;
-    font-weight: inherit;
-    font-size: inherit;
-    display: inline;
-    vertical-align: baseline;
+    .admin-parking-area-detail-main .back-button {
+        max-width: 100%;
+        white-space: normal;
+    }
 }

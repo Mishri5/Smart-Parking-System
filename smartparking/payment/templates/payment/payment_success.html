@@ -1,191 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
+{% load static %}
 
-<head>
+{% block title %}Payment Successful - SlotSmart{% endblock %}
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="{% static 'payment/css/payment_success.css' %}">
+{% endblock %}
 
-    <title>Payment Successful - SlotSmart</title>
+{% block body_class %}payment-success-body{% endblock %}
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+{% block main_class %}payment-success-main{% endblock %}
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f7f1e3;
-            color: #26382d;
-        }
-
-        .page {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 30px;
-        }
-
-        .success-card {
-            width: 100%;
-            max-width: 620px;
-            background: #fffdf8;
-            border: 1px solid #dedcd4;
-            border-radius: 20px;
-            padding: 40px;
-            text-align: center;
-            box-shadow: 0 12px 35px rgba(60, 70, 60, 0.08);
-        }
-
-        .success-icon {
-            width: 75px;
-            height: 75px;
-            border-radius: 50%;
-            background: #e2eee6;
-            color: #5f7d68;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 38px;
-            margin: 0 auto 20px;
-        }
-
-        h1 {
-            color: #26382d;
-            font-size: 26px;
-            margin-bottom: 8px;
-        }
-
-        .message {
-            color: #758078;
-            font-size: 14px;
-            margin-bottom: 30px;
-        }
-
-        .payment-id {
-            background: #edf4ef;
-            padding: 14px;
-            border-radius: 10px;
-            margin-bottom: 25px;
-        }
-
-        .payment-id span {
-            display: block;
-            color: #7b857e;
-            font-size: 11px;
-            margin-bottom: 5px;
-        }
-
-        .payment-id strong {
-            color: #5f7d68;
-            font-size: 15px;
-        }
-
-        .details {
-            text-align: left;
-            border-top: 1px solid #e1dfd8;
-            border-bottom: 1px solid #e1dfd8;
-            padding: 10px 0;
-        }
-
-        .detail-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 11px 0;
-            font-size: 13px;
-        }
-
-        .label {
-            color: #7a837d;
-        }
-
-        .value {
-            font-weight: 600;
-            color: #26382d;
-            text-align: right;
-        }
-
-        .amount {
-            margin-top: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .amount strong {
-            font-size: 16px;
-        }
-
-        .amount-value {
-            font-size: 23px;
-            font-weight: bold;
-            color: #5f7d68;
-        }
-
-        .buttons {
-            margin-top: 30px;
-            display: flex;
-            gap: 12px;
-        }
-
-        .btn {
-            flex: 1;
-            padding: 13px;
-            border-radius: 9px;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        .primary {
-            background: #5f7d68;
-            color: white;
-        }
-
-        .secondary {
-            border: 1px solid #5f7d68;
-            color: #5f7d68;
-            background: white;
-        }
-
-        .demo {
-            margin-top: 20px;
-            color: #89918b;
-            font-size: 11px;
-        }
-
-        @media(max-width: 600px) {
-
-            .page {
-                padding: 15px;
-            }
-
-            .success-card {
-                padding: 28px 20px;
-            }
-
-            .buttons {
-                flex-direction: column;
-            }
-
-            .detail-row {
-                gap: 20px;
-            }
-
-        }
-    </style>
-
-</head>
-
-
-<body>
-
-    <div class="page">
+{% block content %}<div class="page">
 
         <div class="success-card">
 
@@ -372,7 +200,7 @@
                 </a>
 
 
-                <a href="{% url 'user_dashboard' %}" class="btn secondary">
+                <a href="{% url 'user_dashboard' %}?payment=success" class="btn secondary">
                     Dashboard
                 </a>
 
@@ -383,7 +211,7 @@
 
             <p class="demo">
 
-                Demo payment only — no real transaction was made.
+                Demo payment only â€” no real transaction was made.
 
             </p>
 
@@ -391,7 +219,4 @@
         </div>
 
     </div>
-
-</body>
-
-</html>
+{% endblock %}

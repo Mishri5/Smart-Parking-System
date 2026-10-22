@@ -9,40 +9,57 @@ from parking.models import ParkingArea, ParkingSlot
 from booking.models import Booking
 from payment.models import Payment as UserPayment
 from .models import Payment
+from django.contrib import messages
 
 
 def home(request):
     return render(request, 'core/home.html')
 
+
 @login_required
 def user_dashboard(request):
 
+    # Get the currently logged-in user
     user = request.user
     user_email = user.email
 
+    # Show a popup after returning from successful payment
+    if request.GET.get('payment') == 'success':
+        messages.success(
+            request,
+            'Payment completed successfully! '
+            'Your parking booking is confirmed.'
+        )
+
+    # Total active parking slots
     total_slots = ParkingSlot.objects.filter(
         is_active=True
     ).count()
 
+    # Available active parking slots
     available_slots = ParkingSlot.objects.filter(
         is_active=True,
         is_occupied=False
     ).count()
 
+    # Occupied active parking slots
     occupied_slots = ParkingSlot.objects.filter(
         is_active=True,
         is_occupied=True
     ).count()
 
+    # Total active parking areas
     total_parking_areas = ParkingArea.objects.filter(
         is_active=True
     ).count()
 
+    # Count the user's confirmed bookings
     active_bookings = Booking.objects.filter(
         user_email=user_email,
         status='confirmed'
     ).count()
 
+    # Calculate the user's total successful payments
     total_spent = UserPayment.objects.filter(
         user_email=user_email,
         status='successful'
@@ -50,6 +67,7 @@ def user_dashboard(request):
         total=Sum('amount')
     )['total'] or 0
 
+    # Find the user's next/current confirmed booking
     current_booking = Booking.objects.filter(
         user_email=user_email,
         status='confirmed'
@@ -61,6 +79,7 @@ def user_dashboard(request):
         'start_time'
     ).first()
 
+    # Render the User Dashboard with its existing data
     return render(
         request,
         'core/user_dashboard.html',
@@ -147,6 +166,7 @@ def logout_view(request):
 def admin_profile(request):
     return render(request, 'core/admin_profile.html')
 
+
 def reports_analytics(request):
     today = timezone.localdate()
 
@@ -155,13 +175,14 @@ def reports_analytics(request):
     ).aggregate(
         total=Sum('amount')
     )['total'] or 0
-    
+
     total_revenue = Payment.objects.aggregate(
         total=Sum('amount')
     )['total'] or 0
-    
+
     revenue_data = []
 
+    # Get revenue for the last 7 days
     for days_ago in range(6, -1, -1):
         date = today - timedelta(days=days_ago)
 
@@ -175,10 +196,9 @@ def reports_analytics(request):
             'date': date.strftime('%d %b'),
             'amount': float(revenue)
         })
-        
-        
-        
-        available_slots = ParkingSlot.objects.filter(
+
+    # Calculate parking occupancy once, outside the revenue loop
+    available_slots = ParkingSlot.objects.filter(
         is_occupied=False
     ).count()
 
@@ -192,7 +212,6 @@ def reports_analytics(request):
         (occupied_slots / total_slots) * 100
         if total_slots else 0
     )
-    
 
     return render(request, 'core/reports_analytics.html', {
         'today_revenue': today_revenue,
