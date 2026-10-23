@@ -98,16 +98,19 @@ def parking_area_detail_user(request, area_id):
         }
     )
     
-
-
 def parking_area_list(request):
     parking_areas = ParkingArea.objects.all()
+
     for area in parking_areas:
+        area.total_slots = ParkingSlot.objects.filter(
+            area=area
+        ).count()
+
         area.available_slots = ParkingSlot.objects.filter(
-            area = area,
+            area=area,
             is_occupied=False
         ).count()
-        
+
         area.occupied_slots = ParkingSlot.objects.filter(
             area=area,
             is_occupied=True
@@ -116,8 +119,7 @@ def parking_area_list(request):
     return render(request, 'parking/parking_area_list.html', {
         'parking_areas': parking_areas
     })
-
-
+    
 def parking_area_detail(request, area_id):
     parking_area = ParkingArea.objects.get(id=area_id)
     parking_slots = ParkingSlot.objects.filter(area=parking_area)
