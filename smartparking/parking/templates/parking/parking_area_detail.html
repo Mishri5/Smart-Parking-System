@@ -1,45 +1,53 @@
+{% extends "base.html" %}
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block title %}{{ parking_area.name }} | SlotSmart{% endblock %}
 
-    <title>{{ parking_area.name }}</title>
+{% block body_class %}admin-parking-area-detail-body{% endblock %}
+{% block main_class %}admin-parking-area-detail-main{% endblock %}
 
-    <link rel="stylesheet" href="{% static 'parking/parking_area_detail.css' %}">
-</head>
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'parking/css/parking_area_detail.css' %}">
+{% endblock %}
 
-<body>
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
 
-    <div class="parking-detail-container">
-        
-        <h1>{{ parking_area.name }}</h1>
-        
-        <p>📍 Location: {{ parking_area.location }}</p>
-        <p>🅿 Total Slots: {{ parking_area.total_slots }}</p>
-        <p class="available-summary">Available Slots: {{ available_slots }}</p>
-        <p class="occupied-summary">Occupied Slots: {{ occupied_slots }}</p>
-        
-        <div class="section-divider"></div>
-        <h2>Parking Slots</h2>
-        
-        {% for slot in parking_slots %}
-        <div class="slot-card">
-            <strong>{{ slot.slot_number }}</strong>
-            <span class="slot-type">{{ slot.slot_type }}</span>
-            {% if slot.is_occupied %}
+{% block content %}
+<div class="parking-detail-container">
+
+    <h1>{{ parking_area.name }}</h1>
+
+    <p>Location: {{ parking_area.location }}</p>
+    <p>Total Slots: {{ parking_area.total_slots }}</p>
+    <p class="available-summary">Available Slots: {{ available_slots }}</p>
+    <p class="occupied-summary">Occupied Slots: {{ occupied_slots }}</p>
+
+    <div class="section-divider"></div>
+
+    <h2>Parking Slots</h2>
+
+    {% for slot in parking_slots %}
+    <div class="slot-card">
+        <strong>{{ slot.slot_number }}</strong>
+
+        <span class="slot-type">{{ slot.slot_type }}</span>
+
+        {% if slot.is_occupied %}
             <span class="status occupied">Occupied</span>
-            {% else %}
+        {% else %}
             <span class="status available">Available</span>
-            {% endif %}
-        </div>
-        {% endfor %}
-        <button type="button" class="back-button" onclick="window.location.href='{% url 'parking_area_list' %}'">
-           ← Back to Parking Areas
-        </button>
+        {% endif %}
     </div>
+    {% empty %}
+    <div class="slot-card empty-slots">
+        No parking slots have been added to this area yet.
+    </div>
+    {% endfor %}
 
-</body>
-</html>
+    <a href="{% url 'parking_area_list' %}" class="back-button">
+        &larr; Back to Parking Areas
+    </a>
+
+</div>
+{% endblock %}

@@ -1,0 +1,182 @@
+/* =========================================
+   SlotSmart — Admin Add Parking Slot
+   ========================================= */
+
+.admin-add-parking-slot-body {
+    background-color: var(--page-bg, #F7F5EF);
+    color: var(--text, #26352B);
+    font-family: "Nirmala UI", "Segoe UI Symbol", "Segoe UI", Arial, sans-serif;
+}
+
+.admin-add-parking-slot-main {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    box-sizing: border-box;
+    padding: 30px;
+}
+
+/* Main form card */
+.admin-add-parking-slot-main .add-slot-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 35px;
+    background-color: var(--surface, #FFFDF7);
+    border: 1px solid var(--border, #E4E5DC);
+    border-radius: var(--radius, 14px);
+    box-shadow: var(--shadow, 0 5px 20px rgba(38, 53, 43, 0.07));
+    box-sizing: border-box;
+}
+
+/* Heading */
+.admin-add-parking-slot-main .add-slot-container h1 {
+    margin: 0 0 15px;
+    color: var(--primary, #5F7F69);
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.admin-add-parking-slot-main .heading-line {
+    width: 60px;
+    height: 3px;
+    margin: 0 auto 28px;
+    background-color: var(--primary-light, #A8B9A7);
+    border-radius: 3px;
+}
+
+/* Form layout */
+.admin-add-parking-slot-main .add-slot-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-add-parking-slot-main .add-slot-container label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--text, #26352B);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Input and dropdown */
+.admin-add-parking-slot-main .add-slot-container input,
+.admin-add-parking-slot-main .add-slot-container select {
+    display: block;
+    width: 100%;
+    min-height: 45px;
+    margin: 0 0 20px;
+    padding: 11px 13px;
+    box-sizing: border-box;
+    border: 1px solid var(--border, #E4E5DC);
+    border-radius: 8px;
+    background-color: var(--page-bg, #F7F5EF);
+    color: var(--text, #26352B);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-add-parking-slot-main .add-slot-container input::placeholder {
+    color: var(--muted, #68756B);
+    opacity: 0.8;
+}
+
+.admin-add-parking-slot-main .add-slot-container input:focus,
+.admin-add-parking-slot-main .add-slot-container select:focus {
+    border-color: var(--primary, #5F7F69);
+    box-shadow: 0 0 0 3px rgba(95, 127, 105, 0.15);
+}
+
+/* Buttons */
+.admin-add-parking-slot-main .save-button,
+.admin-add-parking-slot-main .back-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 18px;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.admin-add-parking-slot-main .save-button {
+    background-color: var(--primary, #5F7F69);
+    color: #FFFFFF;
+}
+
+.admin-add-parking-slot-main .save-button:hover {
+    background-color: #4E6B57;
+}
+
+.admin-add-parking-slot-main .back-button {
+    margin-top: 14px;
+    background-color: var(--soft-green, #E6EDE4);
+    border-color: var(--border, #E4E5DC);
+    color: var(--primary, #5F7F69);
+}
+
+.admin-add-parking-slot-main .back-button:hover {
+    background-color: var(--primary-light, #A8B9A7);
+    border-color: var(--primary-light, #A8B9A7);
+    color: #FFFFFF;
+}
+
+/* Error message */
+.admin-add-parking-slot-main .error-message {
+    margin: 0 0 20px;
+    padding: 12px 14px;
+    background-color: #FBEAEA;
+    border: 1px solid #E7B8B8;
+    border-radius: 8px;
+    color: #A33F3F;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* Keyboard accessibility */
+.admin-add-parking-slot-main .save-button:focus-visible,
+.admin-add-parking-slot-main .back-button:focus-visible {
+    outline: 3px solid rgba(95, 127, 105, 0.3);
+    outline-offset: 3px;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+    .admin-add-parking-slot-main {
+        padding: 18px;
+    }
+
+    .admin-add-parking-slot-main .add-slot-container {
+        margin: 10px auto;
+        padding: 25px 22px;
+    }
+
+    .admin-add-parking-slot-main .add-slot-container h1 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 350px) {
+    .admin-add-parking-slot-main {
+        padding: 12px;
+    }
+
+    .admin-add-parking-slot-main .add-slot-container {
+        padding: 20px 15px;
+    }
+}

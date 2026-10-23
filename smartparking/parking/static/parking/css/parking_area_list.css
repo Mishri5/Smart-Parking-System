@@ -1,0 +1,244 @@
+/* =========================================
+   SlotSmart — Admin Parking Area List
+   Consistent with Reports & Analytics styling
+   ========================================= */
+
+.admin-parking-area-list-body {
+    background-color: var(--page-bg, #F7F5EF);
+    color: var(--text, #26352B);
+    font-family: "Nirmala UI", "Segoe UI Symbol", "Segoe UI", Arial, sans-serif;
+}
+
+.admin-parking-area-list-main {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    box-sizing: border-box;
+    padding: 30px;
+}
+
+.admin-parking-area-list-main .parking-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Page heading */
+
+.admin-parking-area-list-main h1 {
+    margin: 0 0 24px;
+    color: var(--text, #26352B);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.admin-parking-area-list-main .heading-line {
+    width: 60px;
+    height: 3px;
+    margin: 0 auto 30px;
+    background-color: var(--primary-light, #A8B9A7);
+    border-radius: 3px;
+}
+
+/* Add parking area button */
+
+.admin-parking-area-list-main .add-area-button,
+.admin-parking-area-list-main .back-dashboard {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 25px;
+    padding: 11px 18px;
+    background-color: var(--primary, #5F7F69);
+    color: #FFFFFF;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.admin-parking-area-list-main .add-area-button:hover,
+.admin-parking-area-list-main .back-dashboard:hover {
+    background-color: #4E6B57;
+    transform: translateY(-1px);
+}
+
+.admin-parking-area-list-main .add-area-button:focus-visible,
+.admin-parking-area-list-main .back-dashboard:focus-visible,
+.admin-parking-area-list-main .manage-button:focus-visible,
+.admin-parking-area-list-main .edit-area-button:focus-visible {
+    outline: 2px solid var(--primary, #5F7F69);
+    outline-offset: 3px;
+}
+
+/* Parking area cards */
+
+.admin-parking-area-list-main .parking-area {
+    margin-bottom: 15px;
+    padding: 22px;
+    background-color: var(--surface, #FFFDF7);
+    border: 1px solid var(--border, #E4E5DC);
+    border-radius: var(--radius, 14px);
+    box-shadow: 0 3px 10px rgba(38, 53, 43, 0.04);
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    transition: transform 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.admin-parking-area-list-main .parking-area:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-light, #A8B9A7);
+    box-shadow: 0 8px 20px rgba(38, 53, 43, 0.08);
+}
+
+.admin-parking-area-list-main .parking-area h2 {
+    margin: 0 0 12px;
+    color: var(--primary, #5F7F69);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.admin-parking-area-list-main .parking-area p {
+    margin: 7px 0;
+    color: var(--muted, #68756B);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Slot information */
+
+.admin-parking-area-list-main .slot-info,
+.admin-parking-area-list-main .available-info {
+    color: var(--primary, #5F7F69) !important;
+    font-weight: 600;
+}
+
+.admin-parking-area-list-main .occupied-info {
+    color: #B84C4C !important;
+    font-weight: 600;
+}
+
+/* Active / inactive status */
+
+.admin-parking-area-list-main .status {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.admin-parking-area-list-main .status.active {
+    background-color: var(--soft-green, #E6EDE4);
+    color: var(--primary, #5F7F69);
+}
+
+.admin-parking-area-list-main .status.inactive {
+    background-color: #F8DADA;
+    color: #A83F3F;
+}
+
+/* Card action buttons */
+
+.admin-parking-area-list-main .parking-area-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.admin-parking-area-list-main .manage-button,
+.admin-parking-area-list-main .edit-area-button {
+    display: inline-block;
+    margin: 0;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.admin-parking-area-list-main .manage-button {
+    background-color: var(--primary, #5F7F69);
+    color: #FFFFFF;
+}
+
+.admin-parking-area-list-main .manage-button:hover {
+    background-color: #4E6B57;
+    transform: translateY(-1px);
+}
+
+.admin-parking-area-list-main .edit-area-button {
+    background-color: var(--soft-green, #E6EDE4);
+    color: var(--primary, #5F7F69);
+}
+
+.admin-parking-area-list-main .edit-area-button:hover {
+    background-color: var(--primary-light, #A8B9A7);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+/* Empty state */
+
+.admin-parking-area-list-main .empty-parking-areas {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.admin-parking-area-list-main .empty-parking-areas p {
+    margin: 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    .admin-parking-area-list-main {
+        padding: 18px;
+    }
+
+    .admin-parking-area-list-main h1 {
+        margin-bottom: 20px;
+        font-size: 25px;
+    }
+
+    .admin-parking-area-list-main .heading-line {
+        margin-bottom: 24px;
+    }
+
+    .admin-parking-area-list-main .parking-area {
+        padding: 17px;
+    }
+
+    .admin-parking-area-list-main .parking-area-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-parking-area-list-main .manage-button,
+    .admin-parking-area-list-main .edit-area-button {
+        width: 100%;
+    }
+}

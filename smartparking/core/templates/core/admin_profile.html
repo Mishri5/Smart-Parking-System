@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Admin Profile | SlotSmart{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/admin_profile.css' %}">
+{% endblock %}
+
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+
+{% block body_class %}admin-profile-body{% endblock %}
+{% block main_class %}admin-profile-main{% endblock %}
+
+{% block content %}
+<div class="admin-profile-container">
+
+    <div class="admin-profile-card">
+
+        <div class="admin-profile-header">
+
+            <div class="admin-profile-avatar">
+                {{ request.user.full_name|first|upper }}
+            </div>
+
+            <div class="admin-profile-heading">
+                <h1>Admin Profile</h1>
+                <p>Administrator Account</p>
+            </div>
+
+        </div>
+
+        <div class="admin-profile-details">
+
+            <div class="admin-profile-detail">
+                <span>Name</span>
+                <strong>{{ request.user.full_name }}</strong>
+            </div>
+
+            <div class="admin-profile-detail">
+                <span>Email</span>
+                <strong>{{ request.user.email }}</strong>
+            </div>
+
+            <div class="admin-profile-detail">
+                <span>Phone Number</span>
+                <strong>{{ request.user.phone_number|default:"Not provided" }}</strong>
+            </div>
+
+        </div>
+
+        <a href="{% url 'admin_dashboard' %}" class="admin-profile-back">
+            <i class="bi bi-arrow-left"></i>
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+{% endblock %}

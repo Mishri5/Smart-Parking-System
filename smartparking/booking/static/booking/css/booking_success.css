@@ -1,0 +1,592 @@
+/* ==========================================
+   SlotSmart - Booking Confirmation
+   Integrated with shared base.html
+   ========================================== */
+
+/* BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.booking-confirmation-body {
+    padding: 0;
+    min-height: 100vh;
+    background: #f7f1e3;
+    color: #26382d;
+}
+
+/* BASE.HTML INTEGRATION */
+.booking-confirmation-main {
+    width: 100%;
+    max-width: none;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    display: block;
+}
+
+.booking-confirmation-main .dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ==========================================
+   SIDEBAR — SAME AS USER DASHBOARD
+   ========================================== */
+
+.booking-confirmation-main .sidebar {
+    width: 250px;
+    background: #5f7d68;
+    color: white;
+    padding: 25px 18px;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    z-index: 100;
+}
+
+/* LOGO */
+.booking-confirmation-main .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px 35px;
+}
+
+.booking-confirmation-main .logo-image {
+    display: block;
+    width: 42px;
+    height: 42px;
+    max-width: 42px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+.booking-confirmation-main .logo h2 {
+    font-size: 20px;
+}
+
+/* MENU TITLE */
+.booking-confirmation-main .menu-title {
+    font-size: 11px;
+    color: #dce8de;
+    margin: 10px 12px 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* MENU LINKS */
+.booking-confirmation-main .menu a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin: 5px 0;
+    color: #edf5ee;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.booking-confirmation-main .menu a:hover,
+.booking-confirmation-main .menu a.active {
+    background: rgba(255, 255, 255, 0.16);
+    color: white;
+}
+
+.booking-confirmation-main .menu i {
+    font-size: 18px;
+}
+
+/* LOGOUT */
+.booking-confirmation-main .logout {
+    position: absolute;
+    bottom: 25px;
+    left: 18px;
+    right: 18px;
+}
+
+.booking-confirmation-main .logout a {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: #f2e9dc;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 10px;
+}
+
+.booking-confirmation-main .logout a:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================
+   MAIN CONTENT
+   ========================================== */
+
+.booking-confirmation-main .main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-width: 0;
+    flex: 1;
+    padding: 30px;
+    position: relative;
+}
+
+/* TOPBAR */
+.booking-confirmation-main .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 15px;
+}
+
+.booking-confirmation-main .welcome h1 {
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.booking-confirmation-main .welcome p {
+    color: #7b887e;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* PROFILE PILL */
+.booking-confirmation-main .profile {
+    background: #fffdf7;
+    padding: 6px 14px 6px 6px;
+    border-radius: 30px;
+    border: 1px solid #e0e5df;
+    flex-shrink: 0;
+}
+
+.booking-confirmation-main .profile a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #26382d;
+}
+
+.booking-confirmation-main .profile-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #dce7dd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #5f7d68;
+    font-size: 18px;
+}
+
+.booking-confirmation-main .profile span {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* PAGE HEADING */
+.booking-confirmation-main .page-header {
+    margin-bottom: 22px;
+    position: relative;
+    clear: both;
+}
+
+.booking-confirmation-main .page-header h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.booking-confirmation-main .page-header p {
+    color: #7b887e;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* CONTENT GRID */
+.booking-confirmation-main .confirmation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(270px, 0.9fr);
+    align-items: start;
+    gap: 22px;
+    min-width: 0;
+}
+
+/* CARDS */
+.booking-confirmation-main .confirmation-card,
+.booking-confirmation-main .amount-card {
+    min-width: 0;
+    background: #fffdf7;
+    border: 1px solid #e0e5df;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 7px 25px rgba(70, 90, 75, 0.06);
+}
+
+/* SUCCESS MESSAGE */
+.booking-confirmation-main .success-box {
+    margin-bottom: 25px;
+    padding: 20px;
+    border: 1px solid #dce8de;
+    border-radius: 14px;
+    background: #f1f7f0;
+    text-align: center;
+}
+
+.booking-confirmation-main .success-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: #dce8de;
+    color: #4d7458;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.booking-confirmation-main .success-box h3 {
+    margin-bottom: 8px;
+    color: #355a40;
+    font-size: 18px;
+}
+
+.booking-confirmation-main .success-box p {
+    color: #6e8173;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* PARKING INFORMATION */
+.booking-confirmation-main .section-title {
+    margin-bottom: 16px;
+    color: #26382d;
+    font-size: 17px;
+}
+
+.booking-confirmation-main .parking-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding: 15px;
+    border-radius: 12px;
+    background: #f8f6ed;
+}
+
+.booking-confirmation-main .parking-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #dce8de;
+    color: #5f7d68;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.booking-confirmation-main .parking-location {
+    min-width: 0;
+}
+
+.booking-confirmation-main .parking-location h4 {
+    margin-bottom: 6px;
+    color: #26382d;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.booking-confirmation-main .parking-location p {
+    color: #7b887e;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* BOOKING DETAILS */
+.booking-confirmation-main .details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+}
+
+.booking-confirmation-main .detail {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.booking-confirmation-main .detail-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: #e8eee6;
+    color: #5f7d68;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.booking-confirmation-main .detail > div:last-child {
+    min-width: 0;
+}
+
+.booking-confirmation-main .detail span {
+    display: block;
+    margin-bottom: 6px;
+    color: #7b887e;
+    font-size: 11px;
+}
+
+.booking-confirmation-main .detail strong {
+    display: block;
+    color: #26382d;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* PAYMENT SUMMARY */
+.booking-confirmation-main .amount-card h3 {
+    margin-bottom: 24px;
+    color: #26382d;
+    font-size: 18px;
+}
+
+.booking-confirmation-main .amount-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    color: #7b887e;
+    font-size: 13px;
+}
+
+.booking-confirmation-main .amount-row strong {
+    color: #26382d;
+    font-size: 13px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.booking-confirmation-main .total-row {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #e0e5df;
+    color: #26382d;
+    font-size: 14px;
+}
+
+.booking-confirmation-main .total-row strong {
+    color: #42694c;
+    font-size: 20px;
+}
+
+/* CONTINUE TO PAYMENT */
+.booking-confirmation-main .confirm-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 46px;
+    margin-top: 25px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    background: #5f7d68;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.booking-confirmation-main .confirm-btn:hover {
+    background: #4f6c58;
+}
+
+/* EDIT BOOKING */
+.booking-confirmation-main .edit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px 16px;
+    border: 1px solid #d9ded9;
+    border-radius: 10px;
+    color: #5f7d68;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.booking-confirmation-main .edit-btn:hover {
+    border-color: #8da995;
+    background: #f8f6ed;
+}
+
+/* SECURITY MESSAGE */
+.booking-confirmation-main .secure-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+    color: #7b887e;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.booking-confirmation-main .secure-note i {
+    color: #5f7d68;
+    font-size: 15px;
+}
+
+
+/* ==========================================
+   FINAL LAYOUT SAFETY FIXES
+   ========================================== */
+
+.booking-confirmation-body,
+.booking-confirmation-main {
+    overflow-x: hidden;
+}
+
+.booking-confirmation-main .dashboard > .main {
+    display: block;
+    align-self: stretch;
+}
+
+.booking-confirmation-main .main > .topbar:first-child {
+    margin-top: 0;
+}
+
+.booking-confirmation-main .main > .page-header:first-child {
+    margin-top: 0;
+}
+
+.booking-confirmation-main .confirmation-layout {
+    position: relative;
+    clear: both;
+}
+
+/* Booking Confirmation: fix stray text above the heading */
+.booking-confirmation-main > .main {
+    position: relative;
+    top: 0;
+    margin-top: 0;
+    transform: none;
+}
+
+.booking-confirmation-main .main > .topbar {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+/* ==========================================
+   RESPONSIVE — SAME SIDEBAR BREAKPOINT
+   AS USER DASHBOARD
+   ========================================== */
+
+@media (max-width: 1100px) {
+    .booking-confirmation-main .main {
+        padding: 24px;
+    }
+
+    .booking-confirmation-main .confirmation-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .booking-confirmation-main .details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .booking-confirmation-main .sidebar {
+        width: 70px;
+        padding: 20px 10px;
+    }
+
+    .booking-confirmation-main .logo {
+        justify-content: center;
+        padding: 5px 0 30px;
+    }
+
+    .booking-confirmation-main .logo-image {
+        width: 40px;
+        height: 40px;
+    }
+
+    .booking-confirmation-main .logo h2,
+    .booking-confirmation-main .menu-title,
+    .booking-confirmation-main .menu span,
+    .booking-confirmation-main .logout span {
+        display: none;
+    }
+
+    .booking-confirmation-main .menu a,
+    .booking-confirmation-main .logout a {
+        justify-content: center;
+    }
+
+    .booking-confirmation-main .logout {
+        left: 10px;
+        right: 10px;
+    }
+
+    .booking-confirmation-main .main {
+        margin-left: 70px;
+        width: calc(100% - 70px);
+        padding: 20px;
+    }
+}
+
+@media (max-width: 550px) {
+    .booking-confirmation-main .topbar {
+        align-items: flex-start;
+    }
+
+    .booking-confirmation-main .welcome h1 {
+        font-size: 22px;
+    }
+
+    .booking-confirmation-main .profile {
+        padding-right: 8px;
+    }
+
+    .booking-confirmation-main .profile span {
+        display: none;
+    }
+
+    .booking-confirmation-main .details {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .booking-confirmation-main .confirmation-card,
+    .booking-confirmation-main .amount-card {
+        padding: 18px;
+    }
+}

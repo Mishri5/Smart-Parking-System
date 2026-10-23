@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Edit Parking Area | SlotSmart{% endblock %}
+
+{% block body_class %}admin-edit-parking-area-body{% endblock %}
+{% block main_class %}admin-edit-parking-area-main{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'parking/css/edit_parking_area.css' %}">
+{% endblock %}
+
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+
+{% block content %}
+<div class="edit-area-container">
+
+    <h1>Edit Parking Area</h1>
+
+    <div class="heading-line"></div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% if error %}
+            <p class="error-message">{{ error }}</p>
+        {% endif %}
+
+        <label for="name">Parking Area Name</label>
+        <input type="text"
+               id="name"
+               name="name"
+               value="{{ parking_area.name }}"
+               required>
+
+        <label for="location">Location</label>
+        <input type="text"
+               id="location"
+               name="location"
+               value="{{ parking_area.location }}"
+               required>
+
+        <label for="total_slots">Total Slots</label>
+        <input type="number"
+               id="total_slots"
+               name="total_slots"
+               value="{{ parking_area.total_slots }}"
+               min="1"
+               required>
+
+        <button type="submit" class="save-button">
+            Save Changes
+        </button>
+    </form>
+
+    <a href="{% url 'parking_area_list' %}" class="back-button">
+        &larr; Back to Parking Areas
+    </a>
+
+</div>
+{% endblock %}

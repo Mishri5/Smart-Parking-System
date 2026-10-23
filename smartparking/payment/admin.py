@@ -1,10 +1,12 @@
+
 from django.contrib import admin
 
-# Register your models here.
 from .models import Payment
+
 
 @admin.register(Payment)
 class PaymentAdmin(admin.ModelAdmin):
+
     list_display = (
         'payment_id',
         'booking',
@@ -18,9 +20,13 @@ class PaymentAdmin(admin.ModelAdmin):
     list_filter = (
         'payment_method',
         'status',
+        'payment_date',
     )
 
     search_fields = (
         'payment_id',
         'user_email',
+        'booking__vehicle_number',
     )
+
+    ordering = ('-payment_date',)

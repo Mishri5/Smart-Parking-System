@@ -1,18 +1,62 @@
+﻿{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset = "UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="1;url=/accounts/login/">
-    <title>Registration Successful</title>
-    <link rel="stylesheet" href="{% static 'accounts/css/register.css' %}">
-</head>
-<body>
-    <div class="register-card">
-        <h1>Registration Successful</h1>
-        <p>Your account has been created successfully.</p>
-        <p>Redirecting you to the login page</p>
-    </div>
-</body>
-</html>
+
+{% block title %}Registration Successful | SlotSmart{% endblock %}
+
+{% block body_class %}registration-body registration-success-body{% endblock %}
+
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+
+{% block main_class %}registration-main registration-success-main{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'accounts/css/register.css' %}">
+<style>
+    .registration-success-main {
+        min-height: 100vh;
+    }
+
+    .registration-success-card {
+        width: 100%;
+        max-width: 550px;
+        padding: 45px 35px;
+        text-align: center;
+        background: #FFFFFF;
+        border: 1px solid #D8E0D9;
+        border-radius: 22px;
+        box-shadow: 0 16px 45px rgba(38, 53, 43, 0.12);
+    }
+
+    .registration-success-card h1 {
+        margin: 0 0 18px;
+        color: #5F7F69;
+        font-size: 30px;
+    }
+
+    .registration-success-card p {
+        color: #26352B;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    @media (max-width: 480px) {
+        .registration-success-card {
+            padding: 32px 22px;
+        }
+
+        .registration-success-card h1 {
+            font-size: 25px;
+        }
+    }
+</style>
+<meta http-equiv="refresh" content="1;url=/login/">
+{% endblock %}
+
+{% block content %}
+<div class="registration-success-card">
+    <h1>Registration Successful</h1>
+    <p>Your account has been created successfully.</p>
+    <p>Redirecting you to the login page</p>
+</div>
+{% endblock %}

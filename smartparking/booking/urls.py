@@ -1,34 +1,36 @@
+
 from django.urls import path
 
-from .views import (
-    booking_page,
-    booking_success,
-    booking_history,
-)
+from . import views
 
 
 urlpatterns = [
-
-    # Booking form
+    # User booking
     path(
         '<int:slot_id>/',
-        booking_page,
+        views.booking_page,
         name='booking'
     ),
-
-    # Booking confirmation
     path(
         'success/<int:booking_id>/',
-        booking_success,
+        views.booking_success,
         name='booking_success'
     ),
-
-    # My bookings
     path(
         'history/',
-        booking_history,
+        views.booking_history,
         name='booking_history'
     ),
 
-
+    # Admin booking
+    path(
+        'admin/',
+        views.admin_booking_list,
+        name='admin_booking_list'
+    ),
+    path(
+        'admin/<int:booking_id>/status/',
+        views.update_booking_status,
+        name='update_booking_status'
+    ),
 ]

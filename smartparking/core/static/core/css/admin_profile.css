@@ -1,0 +1,208 @@
+/* =========================================
+   SlotSmart — Admin Profile
+   ========================================= */
+
+.admin-profile-body {
+    background-color: var(--page-bg, #F7F5EF);
+    color: var(--text, #26352B);
+    font-family: "Nirmala UI", "Segoe UI Symbol", "Segoe UI", Arial, sans-serif;
+}
+
+.admin-profile-main {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    box-sizing: border-box;
+    padding: 30px;
+}
+
+/* Main container */
+.admin-profile-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 10px auto;
+    box-sizing: border-box;
+}
+
+/* Profile card */
+.admin-profile-card {
+    padding: 35px;
+    background-color: var(--surface, #FFFDF7);
+    border: 1px solid var(--border, #E4E5DC);
+    border-radius: var(--radius, 14px);
+    box-shadow: var(--shadow, 0 5px 20px rgba(38, 53, 43, 0.07));
+    box-sizing: border-box;
+}
+
+/* Profile heading */
+.admin-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border, #E4E5DC);
+}
+
+/* Initial avatar */
+.admin-profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    border: 1px solid var(--border, #E4E5DC);
+    border-radius: 50%;
+    background-color: var(--soft-green, #E6EDE4);
+    color: var(--primary, #5F7F69);
+    font-size: 34px;
+    font-weight: 700;
+}
+
+/* Profile title */
+.admin-profile-heading {
+    min-width: 0;
+}
+
+.admin-profile-heading h1 {
+    margin: 0 0 7px;
+    color: var(--text, #26352B);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.admin-profile-heading p {
+    margin: 0;
+    color: var(--muted, #68756B);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Profile information */
+.admin-profile-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.admin-profile-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 20px;
+    background-color: var(--page-bg, #F7F5EF);
+    border: 1px solid var(--border, #E4E5DC);
+    border-radius: 10px;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+.admin-profile-detail span {
+    color: var(--muted, #68756B);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-profile-detail strong {
+    color: var(--text, #26352B);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+/* Back to dashboard */
+.admin-profile-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 28px;
+    padding: 11px 18px;
+    background-color: var(--primary, #5F7F69);
+    color: #FFFFFF;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.admin-profile-back:hover {
+    background-color: #4E6B57;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.admin-profile-back:focus-visible {
+    outline: 3px solid rgba(95, 127, 105, 0.3);
+    outline-offset: 3px;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+    .admin-profile-main {
+        padding: 18px;
+    }
+
+    .admin-profile-container {
+        margin: 10px auto;
+    }
+
+    .admin-profile-card {
+        padding: 25px 22px;
+    }
+
+    .admin-profile-header {
+        gap: 16px;
+        padding-bottom: 22px;
+        margin-bottom: 22px;
+    }
+
+    .admin-profile-avatar {
+        width: 64px;
+        height: 64px;
+        font-size: 27px;
+    }
+
+    .admin-profile-heading h1 {
+        font-size: 23px;
+    }
+
+    .admin-profile-detail {
+        padding: 16px;
+    }
+
+    .admin-profile-back {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 350px) {
+    .admin-profile-main {
+        padding: 12px;
+    }
+
+    .admin-profile-card {
+        padding: 20px 15px;
+    }
+
+    .admin-profile-header {
+        gap: 12px;
+    }
+
+    .admin-profile-avatar {
+        width: 54px;
+        height: 54px;
+        font-size: 24px;
+    }
+
+    .admin-profile-heading h1 {
+        font-size: 20px;
+    }
+}

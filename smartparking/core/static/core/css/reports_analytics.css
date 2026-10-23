@@ -1,0 +1,164 @@
+
+/* Reports & Analytics page */
+
+.reports-analytics-body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--page-bg, #F7F5EF);
+    color: var(--text, #26352B);
+    font-family: "Nirmala UI", "Segoe UI Symbol", "Segoe UI", Arial, sans-serif;
+}
+
+.reports-analytics-main {
+    width: 100%;
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 30px;
+}
+
+.reports-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px;
+    background: var(--surface, #FFFDF7);
+    border: 1px solid var(--border, #E4E5DB);
+    border-radius: var(--radius, 14px);
+    box-shadow: var(--shadow, 0 4px 18px rgba(38, 53, 43, 0.08));
+    box-sizing: border-box;
+}
+
+.reports-container h1 {
+    margin: 0;
+    color: var(--primary, #5F7F69);
+    font-size: 30px;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.heading-line {
+    width: 60px;
+    height: 3px;
+    margin: 18px 0 25px;
+    background: var(--primary-light, #9CAF9B);
+    border-radius: 3px;
+}
+
+.report-card {
+    margin-top: 24px;
+    padding: 25px;
+    background: var(--page-bg, #F7F5EF);
+    border: 1px solid var(--border, #E4E5DB);
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.report-card h2 {
+    margin: 0 0 10px;
+    color: var(--primary, #5F7F69);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.report-card p {
+    color: var(--muted, #69756C);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.report-card .revenue {
+    margin: 0;
+    color: var(--text, #26352B);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.revenue-list {
+    margin-top: 15px;
+}
+
+.revenue-row,
+.occupancy-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border, #E4E5DB);
+    color: var(--muted, #69756C);
+}
+
+.revenue-row:last-child,
+.occupancy-row:last-child {
+    border-bottom: none;
+}
+
+.revenue-row strong,
+.occupancy-row strong {
+    color: var(--text, #26352B);
+    font-size: 15px;
+}
+
+.rupee-symbol {
+    font-family: "Segoe UI Symbol", "Nirmala UI", Arial, sans-serif;
+    font-weight: inherit;
+    font-size: inherit;
+    display: inline;
+    vertical-align: baseline;
+}
+
+/* Back to Dashboard link */
+.reports-container .back-dashboard-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 11px 18px;
+    background: var(--primary, #5F7F69);
+    color: #FFFFFF;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.reports-container .back-dashboard-btn:hover {
+    background: #4E6B57;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+    .reports-analytics-main {
+        padding: 16px;
+    }
+
+    .reports-container {
+        margin: 0 auto;
+        padding: 22px;
+    }
+
+    .reports-container h1 {
+        font-size: 25px;
+    }
+
+    .report-card {
+        margin-top: 20px;
+        padding: 18px;
+    }
+
+    .report-card .revenue {
+        font-size: 24px;
+    }
+
+    .revenue-row,
+    .occupancy-row {
+        gap: 10px;
+    }
+}

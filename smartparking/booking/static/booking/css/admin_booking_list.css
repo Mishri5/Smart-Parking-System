@@ -1,0 +1,329 @@
+/* =========================================
+   SlotSmart — Admin Booking Management
+   ========================================= */
+
+.admin-booking-list-body {
+    background-color: var(--page-bg, #F7F5EF);
+    color: var(--text, #26352B);
+    font-family: "Nirmala UI", "Segoe UI Symbol", "Segoe UI", Arial, sans-serif;
+}
+
+.admin-booking-list-main {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    box-sizing: border-box;
+    padding: 30px;
+}
+
+/* Page container */
+.admin-booking-list-main .page-container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Page heading */
+.admin-booking-list-main .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.admin-booking-list-main .page-header h1 {
+    margin: 0;
+    color: var(--text, #26352B);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.admin-booking-list-main .page-header p {
+    margin: 7px 0 0;
+    color: var(--muted, #68756B);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Back to dashboard link */
+.admin-booking-list-main .back-dashboard {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 11px 18px;
+    background-color: var(--primary, #5F7F69);
+    color: #FFFFFF;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.admin-booking-list-main .back-dashboard:hover {
+    background-color: #4E6B57;
+}
+
+/* Table card */
+.admin-booking-list-main .booking-card {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background-color: var(--surface, #FFFDF7);
+    border: 1px solid var(--border, #E4E5DC);
+    border-radius: var(--radius, 14px);
+    box-shadow: var(--shadow, 0 5px 20px rgba(38, 53, 43, 0.07));
+}
+
+/* Horizontal table scrolling */
+.admin-booking-list-main .booking-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+}
+
+.admin-booking-list-main table {
+    width: 100%;
+    min-width: 1250px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: var(--surface, #FFFDF7);
+}
+
+/* Table headings */
+.admin-booking-list-main thead {
+    background-color: var(--soft-green, #E6EDE4);
+}
+
+.admin-booking-list-main th {
+    padding: 15px 13px;
+    color: var(--text, #26352B);
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border, #E4E5DC);
+}
+
+/* Table content */
+.admin-booking-list-main td {
+    padding: 14px 13px;
+    color: var(--muted, #68756B);
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: nowrap;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border, #E4E5DC);
+}
+
+.admin-booking-list-main tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.admin-booking-list-main tbody tr:hover {
+    background-color: var(--page-bg, #F7F5EF);
+}
+
+.admin-booking-list-main tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Booking status badges */
+.admin-booking-list-main .status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.admin-booking-list-main .status.confirmed {
+    background-color: var(--soft-green, #E6EDE4);
+    color: var(--primary, #5F7F69);
+}
+
+.admin-booking-list-main .status.completed {
+    background-color: #E7EBE7;
+    color: #43564A;
+}
+
+.admin-booking-list-main .status.cancelled {
+    background-color: #FBEAEA;
+    color: #A33F3F;
+}
+
+/* Update booking status form */
+.admin-booking-list-main .status-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-booking-list-main .status-form select {
+    max-width: 140px;
+    min-height: 34px;
+    padding: 7px 10px;
+    border: 1px solid var(--border, #E4E5DC);
+    border-radius: 7px;
+    background-color: var(--surface, #FFFDF7);
+    color: var(--text, #26352B);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.admin-booking-list-main .status-form select:focus {
+    outline: 2px solid var(--primary-light, #A8B9A7);
+    outline-offset: 2px;
+}
+
+.admin-booking-list-main .status-form button {
+    min-height: 34px;
+    padding: 7px 13px;
+    background-color: var(--primary, #5F7F69);
+    color: #FFFFFF;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.admin-booking-list-main .status-form button:hover {
+    background-color: #4E6B57;
+}
+
+/* Parking check-in and check-out actions */
+.admin-booking-list-main .parking-actions,
+.admin-booking-list-main .parking-action-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-booking-list-main .parking-action {
+    min-height: 34px;
+    padding: 7px 12px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.admin-booking-list-main .parking-action.check-in {
+    background-color: var(--soft-green, #E6EDE4);
+    color: var(--primary, #5F7F69);
+}
+
+.admin-booking-list-main .parking-action.check-in:hover {
+    background-color: var(--primary, #5F7F69);
+    color: #FFFFFF;
+}
+
+.admin-booking-list-main .parking-action.check-out {
+    background-color: #FBEAEA;
+    color: #A33F3F;
+}
+
+.admin-booking-list-main .parking-action.check-out:hover {
+    background-color: #B84C4C;
+    color: #FFFFFF;
+}
+
+.admin-booking-list-main .no-action {
+    color: var(--muted, #68756B);
+    font-size: 12px;
+}
+
+/* Empty booking state */
+.admin-booking-list-main .no-bookings {
+    padding: 40px 20px;
+    color: var(--muted, #68756B);
+    font-size: 14px;
+    text-align: center;
+    white-space: normal;
+}
+
+/* Rupee symbol */
+.admin-booking-list-main .rupee-symbol {
+    display: inline;
+    font-family: "Segoe UI Symbol", "Nirmala UI", Arial, sans-serif !important;
+    font-size: inherit;
+    font-weight: inherit;
+    vertical-align: baseline;
+}
+
+/* Keyboard accessibility */
+.admin-booking-list-main .back-dashboard:focus-visible,
+.admin-booking-list-main .status-form button:focus-visible,
+.admin-booking-list-main .parking-action:focus-visible {
+    outline: 3px solid rgba(95, 127, 105, 0.3);
+    outline-offset: 3px;
+}
+
+/* Tablet layout */
+@media (max-width: 800px) {
+    .admin-booking-list-main {
+        padding: 20px;
+    }
+
+    .admin-booking-list-main .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .admin-booking-list-main .booking-card {
+        padding: 14px;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 480px) {
+    .admin-booking-list-main {
+        padding: 14px;
+    }
+
+    .admin-booking-list-main .page-header h1 {
+        font-size: 24px;
+    }
+
+    .admin-booking-list-main .page-header p {
+        font-size: 13px;
+    }
+
+    .admin-booking-list-main .back-dashboard {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .admin-booking-list-main .booking-card {
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    .admin-booking-list-main th,
+    .admin-booking-list-main td {
+        padding: 12px 10px;
+    }
+}

@@ -1,0 +1,597 @@
+
+/* =========================================
+   SlotSmart - Booking History
+   Matching User Dashboard Layout
+   ========================================= */
+
+.booking-history-body {
+    padding: 0;
+    margin: 0;
+    min-height: 100vh;
+    background: #f7f1e3;
+    color: #26382d;
+    font-family: Arial, sans-serif;
+}
+
+.booking-history-main {
+    width: 100%;
+    max-width: none;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    display: block;
+}
+
+/* IMPORTANT: Match the universal reset used by user_dashboard.css */
+.booking-history-main .dashboard,
+.booking-history-main .dashboard * {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.booking-history-main .dashboard * {
+    margin-top: 0;
+}
+
+/* Reset browser default margins and padding for the dashboard.
+   Individual components below define their own spacing. */
+.booking-history-main .dashboard * {
+    margin-right: 0;
+    margin-left: 0;
+}
+
+.booking-history-main .dashboard {
+    display: flex;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================================
+   SIDEBAR - MATCH USER DASHBOARD
+   ========================================= */
+
+.booking-history-main .sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: #5f7d68;
+    color: white;
+    padding: 25px 18px;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    z-index: 100;
+}
+
+/* Logo */
+
+.booking-history-main .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px 35px;
+    margin: 0;
+}
+
+.booking-history-main .logo-image {
+    display: block;
+    width: 42px;
+    height: 42px;
+    max-width: 42px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+.booking-history-main .logo h2 {
+    margin: 0;
+    padding: 0;
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Menu Title */
+
+.booking-history-main .menu-title {
+    font-size: 11px;
+    color: #dce8de;
+    margin: 10px 12px 12px;
+    padding: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Menu - exact dashboard spacing */
+
+.booking-history-main .menu {
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+.booking-history-main .menu a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin: 5px 0;
+    color: #edf5ee;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: normal;
+    transition: 0.3s;
+}
+
+.booking-history-main .menu a:hover,
+.booking-history-main .menu a.active {
+    background: rgba(255, 255, 255, 0.16);
+    color: white;
+}
+
+.booking-history-main .menu i {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.booking-history-main .menu span {
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* Logout */
+
+.booking-history-main .logout {
+    position: absolute;
+    bottom: 25px;
+    left: 18px;
+    right: 18px;
+    margin: 0;
+}
+
+.booking-history-main .logout a {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: #f2e9dc;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 400;
+    transition: 0.3s;
+}
+
+.booking-history-main .logout a:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.booking-history-main .logout i {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   MAIN CONTENT
+   ========================================= */
+
+.booking-history-main .main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-width: 0;
+    flex: 1;
+    padding: 30px;
+    background: #f7f1e3;
+    color: #26382d;
+}
+
+/* Top Bar */
+
+.booking-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 34px;
+}
+
+.booking-welcome h1 {
+    margin: 0 0 7px;
+    color: #26382d;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.booking-welcome p {
+    margin: 0;
+    color: #7b887e;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Profile Badge */
+
+.booking-profile {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 6px 14px 6px 6px;
+    flex-shrink: 0;
+    border: 1px solid #e0e5df;
+    border-radius: 30px;
+    background: #fffdf7;
+    color: #26382d;
+    text-decoration: none;
+}
+
+.booking-profile:hover {
+    color: #26382d;
+    text-decoration: none;
+}
+
+.booking-profile-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #dce7dd;
+    color: #5f7d68;
+    font-size: 18px;
+}
+
+.booking-profile-name {
+    max-width: 160px;
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Section Title */
+
+.booking-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.booking-section-title h2 {
+    margin: 0;
+    color: #26382d;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* =========================================
+   BOOKING CARD
+   ========================================= */
+
+.booking-card {
+    margin-bottom: 15px;
+    padding: 20px;
+    border: 1px solid #e0e5df;
+    border-radius: 18px;
+    background: #fffdf7;
+    box-shadow: 0 7px 25px rgba(70, 90, 75, 0.06);
+}
+
+.booking-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.booking-id {
+    color: #7b887e;
+    font-size: 13px;
+}
+
+.booking-id strong {
+    color: #26382d;
+}
+
+/* Status */
+
+.booking-status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #e2efe4;
+    color: #4d7458;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.booking-status.cancelled {
+    background: #f4dddd;
+    color: #a45b5b;
+}
+
+.booking-status.completed {
+    background: #e4e9ed;
+    color: #596872;
+}
+
+/* Booking Details */
+
+.booking-details {
+    display: grid;
+    grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(100px, 1fr));
+    align-items: center;
+    gap: 20px;
+}
+
+.booking-parking-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.booking-parking-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    border-radius: 13px;
+    background: #dce8de;
+    color: #5f7d68;
+    font-size: 20px;
+}
+
+.booking-area-info {
+    min-width: 0;
+}
+
+.booking-area-info h3 {
+    margin: 0 0 5px;
+    color: #26382d;
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.booking-area-info p {
+    margin: 0;
+    color: #7b887e;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.booking-detail-item {
+    min-width: 0;
+}
+
+.booking-detail-label {
+    margin-bottom: 7px;
+    color: #7b887e;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.booking-detail-value {
+    color: #26382d;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* Vehicle and Time */
+
+.booking-card-footer {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e7e3;
+}
+
+.booking-vehicle-time {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #637269;
+    font-size: 12px;
+}
+
+.booking-vehicle-time i {
+    color: #5f7d68;
+}
+
+.booking-separator {
+    color: #7b887e;
+}
+
+/* =========================================
+   EMPTY STATE
+   ========================================= */
+
+.booking-empty {
+    padding: 60px 20px;
+    border: 1px solid #e0e5df;
+    border-radius: 18px;
+    background: #fffdf7;
+    text-align: center;
+    box-shadow: 0 7px 25px rgba(70, 90, 75, 0.06);
+}
+
+.booking-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    border-radius: 18px;
+    background: #dce8de;
+    color: #5f7d68;
+    font-size: 28px;
+}
+
+.booking-empty h3 {
+    margin: 0 0 8px;
+    color: #26382d;
+    font-size: 18px;
+}
+
+.booking-empty p {
+    margin: 0 0 20px;
+    color: #7b887e;
+    font-size: 13px;
+}
+
+.booking-find-button {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 9px;
+    background: #5f7d68;
+    color: #fff;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.booking-find-button:hover {
+    background: #4f6c58;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+   ========================================= */
+
+@media (max-width: 1100px) {
+    .booking-history-main .main {
+        padding: 24px;
+    }
+
+    .booking-details {
+        grid-template-columns: minmax(180px, 2fr) repeat(3, minmax(85px, 1fr));
+        gap: 14px;
+    }
+}
+
+@media (max-width: 900px) {
+    .booking-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .booking-parking-info {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 750px) {
+    .booking-history-main .sidebar {
+        width: 70px;
+        min-width: 70px;
+        padding: 20px 10px;
+    }
+
+    .booking-history-main .logo {
+        justify-content: center;
+        padding: 5px 0 30px;
+    }
+
+    .booking-history-main .logo-image {
+        width: 40px;
+        height: 40px;
+    }
+
+    .booking-history-main .logo h2,
+    .booking-history-main .menu-title,
+    .booking-history-main .menu span,
+    .booking-history-main .logout span {
+        display: none;
+    }
+
+    .booking-history-main .menu a,
+    .booking-history-main .logout a {
+        justify-content: center;
+    }
+
+    .booking-history-main .logout {
+        left: 10px;
+        right: 10px;
+    }
+
+    .booking-history-main .main {
+        margin-left: 70px;
+        width: calc(100% - 70px);
+        padding: 20px;
+    }
+
+    .booking-welcome h1 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 600px) {
+    .booking-history-main .main {
+        padding: 16px 12px;
+    }
+
+    .booking-topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .booking-profile {
+        align-self: flex-start;
+    }
+
+    .booking-section-title h2 {
+        font-size: 18px;
+    }
+
+    .booking-card {
+        padding: 16px;
+    }
+
+    .booking-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .booking-details {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .booking-parking-info {
+        grid-column: auto;
+    }
+
+    .booking-detail-label {
+        margin-bottom: 5px;
+    }
+
+    .booking-vehicle-time {
+        gap: 8px;
+        line-height: 1.5;
+    }
+
+    .booking-empty {
+        padding: 40px 16px;
+    }
+}

@@ -1,35 +1,77 @@
+
+{% extends "base.html" %}
 {% load static %}
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Parking Areas</title>
-    <link rel="stylesheet" href="{% static 'parking/parking_area_list.css' %}">
-</head>
-<body>
-    <div class="parking-container">
-        <h1>Parking Areas</h1>
-        <button type="button" class="add-area-button" onclick="window.location.href='{% url 'add_parking_area'%}'">
-          + Add Parking Area
-        </button>
-        <div class="heading-line"></div>
-        {% for area in parking_areas%}
-          <div class="parking-area">
-               <h2>{{area.name}}</h2>
-               <p> 📍 Location : {{area.location}}</p>
-               <p class="slot-info"> 🅿 Total Slots: {{ area.total_slots }}</p>
-               <p class="available-info">Available Slots: {{ area.available_slots }}</p>
-                <p class="occupied-info">Occupied Slots: {{ area.occupied_slots }}</p>
-               {% if area.is_active %}
-                  <span class="status active">Active</span>
-                   {% else %}
-                       <span class="status inactive">Inactive</span>
-              {% endif %}
-              <a href="{% url 'parking_area_detail' area.id %}" class="manage-button">
-                  Manage
-              </a>
-          </div>
-       {% endfor %}
+
+{% block title %}Parking Areas | SlotSmart{% endblock %}
+
+{% block body_class %}admin-parking-area-list-body{% endblock %}
+{% block main_class %}admin-parking-area-list-main{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'parking/css/parking_area_list.css' %}">
+{% endblock %}
+
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+
+{% block content %}
+<div class="parking-container">
+
+    <h1>Parking Areas</h1>
+
+    <button type="button" class="add-area-button"
+            onclick="window.location.href='{% url 'add_parking_area' %}'">
+        + Add Parking Area
+    </button>
+
+    <div class="heading-line"></div>
+
+    {% for area in parking_areas %}
+    <div class="parking-area">
+
+        <h2>{{ area.name }}</h2>
+
+        <p>Location: {{ area.location }}</p>
+
+        <p class="slot-info">Total Slots: {{ area.total_slots }}</p>
+
+        <p class="available-info">
+            Available Slots: {{ area.available_slots }}
+        </p>
+
+        <p class="occupied-info">
+            Occupied Slots: {{ area.occupied_slots }}
+        </p>
+
+        {% if area.is_active %}
+            <span class="status active">Active</span>
+        {% else %}
+            <span class="status inactive">Inactive</span>
+        {% endif %}
+
+        <div class="parking-area-actions">
+            <button type="button" class="manage-button"
+                    onclick="window.location.href='{% url 'parking_slot_list' area.id %}'">
+                Manage Slots
+            </button>
+
+            <button type="button" class="edit-area-button"
+                    onclick="window.location.href='{% url 'edit_parking_area' area.id %}'">
+                Edit Area
+            </button>
+        </div>
+
     </div>
-</body>
-</html>
+    {% empty %}
+    <div class="parking-area empty-parking-areas">
+        <p>No parking areas have been added yet.</p>
+    </div>
+    {% endfor %}
+
+    <button type="button" class="back-dashboard"
+            onclick="window.location.href='{% url 'admin_dashboard' %}'">
+        &larr; Back to Dashboard
+    </button>
+
+</div>
+{% endblock %}

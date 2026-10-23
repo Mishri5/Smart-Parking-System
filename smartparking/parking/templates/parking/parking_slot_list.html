@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ parking_area.name }} - Parking Slots{% endblock %}
+
+{% block body_class %}admin-parking-slot-list-body{% endblock %}
+{% block main_class %}admin-parking-slot-list-main{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'parking/parking_slot_list.css' %}">
+{% endblock %}
+
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+
+{% block content %}
+<div class="slot-container">
+
+    <h1>{{ parking_area.name }}</h1>
+
+    <p class="location">📍 {{ parking_area.location }}</p>
+
+    <div class="heading-line"></div>
+
+    <h2>Parking Slots</h2>
+    <a href="{% url 'add_parking_slot' parking_area.id %}" class="add-slot-button">
+        + Add Parking Slot
+    </a>
+
+    {% for slot in parking_slots %}
+
+        <div class="slot-card">
+
+            <strong>{{ slot.slot_number }}</strong>
+
+            <span class="slot-type">
+                {{ slot.slot_type }}
+            </span>
+
+            {% if slot.is_occupied %}
+                <span class="status occupied">
+                    Occupied
+                </span>
+            {% else %}
+                <span class="status available">
+                    Available
+                </span>
+            {% endif %}
+            
+            <a href="{% url 'edit_parking_slot' parking_area.id slot.id %}" class="edit-button">
+                 Edit
+            </a>
+        </div>
+
+    {% empty %}
+
+        <p class="no-slots">
+            No parking slots found.
+        </p>
+
+    {% endfor %}
+
+    <a href="{% url 'parking_area_list' %}" class="back-button">
+        &larr; Back to Parking Areas
+    </a>
+
+    <a href="{% url 'admin_dashboard' %}" class="back-dashboard">
+        &larr; Back to Dashboard
+    </a>
+
+</div>
+{% endblock %}

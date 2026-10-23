@@ -1,0 +1,495 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f7f1e3;
+    color: #26382d;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    width: 250px;
+    background: #5f7d68;
+    color: white;
+    padding: 25px 18px;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px 35px;
+}
+
+/* SlotSmart Logo */
+.logo-image {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+.logo .logo-text {
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #dce8de;
+    margin: 10px 12px 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin: 5px 0;
+    color: #edf5ee;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: rgba(255, 255, 255, 0.16);
+    color: white;
+}
+
+.menu i {
+    font-size: 18px;
+}
+
+.logout {
+    position: absolute;
+    bottom: 25px;
+    left: 18px;
+    right: 18px;
+}
+
+.logout a {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: #f2e9dc;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 10px;
+}
+
+.logout a:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* ================= MAIN ================= */
+
+.main {
+    margin-left: 250px;
+    padding: 32px 30px;
+    min-height: 100vh;
+}
+
+/* ================= BACK BUTTON ================= */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #5f7d68;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.back-link:hover {
+    color: #405b48;
+}
+
+/* ================= TOP ================= */
+
+.top-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #7b887e;
+    font-size: 13px;
+}
+
+.profile {
+    background: #fffdf7;
+    padding: 6px 14px 6px 6px;
+    border-radius: 30px;
+    border: 1px solid #e0e5df;
+}
+
+.profile a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #26382d;
+}
+
+.profile-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #dce7dd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #5f7d68;
+    font-size: 18px;
+}
+
+.profile span {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* ================= AREA INFORMATION ================= */
+
+.area-card {
+    background: #fffdf7;
+    border: 1px solid #e0e5df;
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 25px;
+    box-shadow: 0 7px 25px rgba(70, 90, 75, 0.06);
+}
+
+.area-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.area-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    background: #dce8de;
+    color: #5f7d68;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.area-title h2 {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.area-title p {
+    color: #7b887e;
+    font-size: 12px;
+}
+
+/* ================= STATS ================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.stat-box {
+    border: 1px solid #e2e7e1;
+    border-radius: 12px;
+    padding: 15px;
+    background: #faf8f0;
+}
+
+.stat-box span {
+    display: block;
+    color: #89948c;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.stat-box strong {
+    font-size: 18px;
+}
+
+.available {
+    color: #4d7458;
+}
+
+.occupied {
+    color: #9b665d;
+}
+
+/* ================= SLOT SECTION ================= */
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.section-header h2 {
+    font-size: 20px;
+}
+
+.section-header p {
+    color: #7b887e;
+    font-size: 12px;
+}
+
+/* ================= SLOT GRID ================= */
+
+.slot-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.slot-card {
+    background: #fffdf7;
+    border: 1px solid #e0e5df;
+    border-radius: 15px;
+    padding: 17px;
+    transition: 0.3s;
+}
+
+.slot-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(70, 90, 75, 0.10);
+}
+
+.slot-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.slot-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: #dce8de;
+    color: #5f7d68;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+}
+
+.slot-status {
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.slot-available {
+    background: #e5eee6;
+    color: #4d7458;
+}
+
+.slot-occupied {
+    background: #f1e2df;
+    color: #9b665d;
+}
+
+.slot-card h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.slot-type {
+    color: #7b887e;
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.book-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: #5f7d68;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.book-btn:hover {
+    background: #4f6d59;
+}
+
+.disabled-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: #e2e5e2;
+    color: #8a918b;
+    text-align: center;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: not-allowed;
+}
+
+/* ================= EMPTY ================= */
+
+.empty-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: #fffdf7;
+    border: 1px solid #e0e5df;
+    border-radius: 18px;
+    padding: 50px 20px;
+}
+
+.empty-message i {
+    font-size: 45px;
+    color: #9ab3a0;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.empty-message h3 {
+    margin-bottom: 8px;
+}
+
+.empty-message p {
+    color: #7b887e;
+    font-size: 13px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1000px) {
+    .slot-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        width: 70px;
+        padding: 20px 10px;
+    }
+
+    .logo {
+        justify-content: center;
+    }
+
+    .logo .logo-text,
+    .menu-title,
+    .menu span,
+    .logout span {
+        display: none;
+    }
+
+    .menu a,
+    .logout a {
+        justify-content: center;
+    }
+
+    .main {
+        margin-left: 70px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .slot-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .main {
+        padding: 20px;
+    }
+
+    .top-section {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .profile {
+        align-self: flex-end;
+    }
+
+    .slot-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Integration with shared base.html */
+.parking-area-detail-user-body {
+    padding: 0;
+    min-height: 100vh;
+    background: #f7f1e3;
+}
+
+.parking-area-detail-user-main {
+    width: 100%;
+    max-width: none;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    display: block;
+}
+
+.parking-area-detail-user-main .dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+.parking-area-detail-user-main .sidebar {
+    z-index: 100;
+}
+
+.parking-area-detail-user-main .main {
+    min-width: 0;
+    flex: 1;
+}
+
+@media (max-width: 800px) {
+    .parking-area-detail-user-main .main {
+        margin-left: 70px;
+        width: calc(100% - 70px);
+    }
+}

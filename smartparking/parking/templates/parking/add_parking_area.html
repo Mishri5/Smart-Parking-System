@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Add Parking Area | SlotSmart{% endblock %}
+
+{% block body_class %}admin-add-parking-area-body{% endblock %}
+{% block main_class %}admin-add-parking-area-main{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'parking/css/add_parking_area.css' %}">
+{% endblock %}
+
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+
+{% block content %}
+<div class="add-area-container">
+
+    <h1>Add Parking Area</h1>
+    <div class="heading-line"></div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% if error %}
+            <p class="error-message">{{ error }}</p>
+        {% endif %}
+
+        <label for="name">Parking Area Name</label>
+        <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter parking area name"
+            required
+        >
+
+        <label for="location">Location</label>
+        <input
+            type="text"
+            id="location"
+            name="location"
+            placeholder="Enter parking area location"
+            required
+        >
+
+        <label for="total_slots">Total Slots</label>
+        <input
+            type="number"
+            id="total_slots"
+            name="total_slots"
+            placeholder="Enter total slots"
+            min="1"
+            required
+        >
+
+        <button type="submit" class="save-button">
+            Add Parking Area
+        </button>
+    </form>
+
+    <a href="{% url 'parking_area_list' %}" class="back-button">
+        &larr; Back to Parking Areas
+    </a>
+
+</div>
+{% endblock %}

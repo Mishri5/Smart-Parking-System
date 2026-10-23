@@ -1,0 +1,881 @@
+
+/* ========================================
+   SLOTSMART ADMIN DASHBOARD
+   Consistent Sidebar and Dashboard Layout
+   ======================================== */
+
+.admin-dashboard-body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #f7f1e3;
+    color: #26382d;
+    font-family: Arial, sans-serif;
+}
+
+.admin-dashboard-main {
+    width: 100%;
+    max-width: none;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    display: block;
+}
+
+.admin-dashboard-main,
+.admin-dashboard-main * {
+    box-sizing: border-box;
+}
+
+.admin-dashboard-main .dashboard {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* ========================================
+   SIDEBAR
+   ======================================== */
+
+.admin-dashboard-main .sidebar {
+    display: flex;
+    flex: 0 0 250px;
+    flex-direction: column;
+    width: 250px;
+    min-width: 250px;
+    min-height: 100vh;
+    margin: 0;
+    padding: 25px 18px;
+    background: #5f7d68;
+    color: #ffffff;
+    position: relative;
+    z-index: 100;
+}
+
+/* Logo */
+
+.admin-dashboard-main .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    margin: 0 0 35px;
+    padding: 5px 10px;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.admin-dashboard-main .brand-logo {
+    display: block;
+    flex: 0 0 42px;
+    width: 42px;
+    min-width: 42px;
+    max-width: 42px;
+    height: 42px;
+    object-fit: contain;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.admin-dashboard-main .brand > span {
+    margin: 0;
+    padding: 0;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Admin menu heading */
+
+.admin-dashboard-main .admin-menu {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.admin-dashboard-main .admin-menu h3 {
+    margin: 10px 10px 12px;
+    padding: 0;
+    color: #dce8de;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.4;
+}
+
+/* Menu links */
+
+.admin-dashboard-main .menu-item,
+.admin-dashboard-main .sign-out {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 46px;
+    margin: 5px 0;
+    padding: 13px 14px;
+    border: 0;
+    border-radius: 10px;
+    color: #edf5ee;
+    background: transparent;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: normal;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Fixed-width Bootstrap icon alignment */
+
+.admin-dashboard-main .menu-item > i,
+.admin-dashboard-main .sign-out > i {
+    display: inline-flex;
+    flex: 0 0 22px;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    min-width: 22px;
+    margin: 0;
+    font-size: 18px;
+    line-height: 1;
+    text-align: center;
+}
+
+.admin-dashboard-main .menu-item > span,
+.admin-dashboard-main .sign-out > span {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.admin-dashboard-main .menu-item:hover,
+.admin-dashboard-main .sign-out:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.16);
+    text-decoration: none;
+}
+
+.admin-dashboard-main .menu-item.active {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.16);
+    font-weight: 400;
+}
+
+/* Sign out at bottom */
+
+.admin-dashboard-main .sidebar-bottom {
+    width: 100%;
+    margin-top: auto;
+    padding: 30px 0 0;
+}
+
+.admin-dashboard-main .sign-out {
+    margin: 0;
+    color: #f2e9dc;
+}
+
+.admin-dashboard-main .sign-out:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* ========================================
+   MAIN CONTENT
+   ======================================== */
+
+.admin-dashboard-main .main-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 30px;
+    background: #f7f1e3;
+}
+
+.admin-dashboard-main .top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.admin-dashboard-main .top-header h1 {
+    margin: 0;
+    color: #26382d;
+    font-family: Arial, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.admin-dashboard-main .header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+/* Admin mode */
+
+.admin-dashboard-main .admin-mode {
+    padding: 9px 13px;
+    border-radius: 20px;
+    background: #dde9df;
+    color: #42644c;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ========================================
+   NOTIFICATIONS
+   ======================================== */
+
+.admin-dashboard-main .notification {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #e1e7e1;
+    border-radius: 12px;
+    background: #fffdf7;
+    color: #5f7d68;
+    cursor: pointer;
+    font-size: 19px;
+}
+
+.admin-dashboard-main .notification > i {
+    font-size: 19px;
+}
+
+.admin-dashboard-main .notification-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 4px;
+    border-radius: 50%;
+    background: #c75b55;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.admin-dashboard-main .notification-menu {
+    display: none;
+    position: absolute;
+    top: 52px;
+    right: 0;
+    width: 320px;
+    max-width: calc(100vw - 90px);
+    padding: 12px;
+    border: 1px solid #e1e7e1;
+    border-radius: 14px;
+    background: #fffdf7;
+    box-shadow: 0 9px 28px rgba(38, 53, 43, 0.12);
+    z-index: 200;
+    cursor: default;
+    color: #26382d;
+}
+
+.admin-dashboard-main .notification-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 4px 13px;
+    border-bottom: 1px solid #e7ece6;
+    color: #26382d;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.admin-dashboard-main .notification-clear {
+    color: #5f7d68;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.admin-dashboard-main .notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px 4px;
+    border-bottom: 1px solid #e7ece6;
+    transition: opacity 0.2s ease;
+}
+
+.admin-dashboard-main .notification-item:last-child {
+    border-bottom: 0;
+}
+
+.admin-dashboard-main .notification-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #dde9df;
+    color: #5f7d68;
+    font-size: 16px;
+}
+
+.admin-dashboard-main .notification-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.admin-dashboard-main .notification-content strong {
+    color: #26382d;
+    font-size: 12px;
+}
+
+.admin-dashboard-main .notification-content span {
+    color: #718075;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.admin-dashboard-main .notification-content small {
+    color: #89948c;
+    font-size: 10px;
+}
+
+/* ========================================
+   ADMIN PROFILE
+   ======================================== */
+
+.admin-dashboard-main .admin-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 11px 7px 7px;
+    border: 1px solid #e1e8e1;
+    border-radius: 14px;
+    background: #fffdf7;
+    color: #26382d;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.admin-dashboard-main .profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #dde9df;
+    color: #5f7d68;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.admin-dashboard-main .admin-profile-name {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-dashboard-main .dropdown {
+    color: #718075;
+    font-size: 10px;
+}
+
+.admin-dashboard-main .profile-menu {
+    display: none;
+    position: absolute;
+    top: 52px;
+    right: 0;
+    min-width: 150px;
+    padding: 7px;
+    border: 1px solid #e1e7e1;
+    border-radius: 12px;
+    background: #fffdf7;
+    box-shadow: 0 9px 28px rgba(38, 53, 43, 0.12);
+    z-index: 200;
+}
+
+.admin-dashboard-main .profile-menu-item {
+    display: block;
+    padding: 11px 12px;
+    border-radius: 8px;
+    color: #26382d;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.admin-dashboard-main .profile-menu-item:hover {
+    background: #dde9df;
+    color: #26382d;
+}
+
+/* ========================================
+   SUMMARY CARDS
+   ======================================== */
+
+.admin-dashboard-main .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.admin-dashboard-main .summary-card {
+    min-width: 0;
+    width: 100%;
+    padding: 22px 18px;
+    border: 1px solid #e1e7e1;
+    border-radius: 18px;
+    background: #fffdf7;
+    box-shadow: 0 8px 25px rgba(70, 90, 75, 0.07);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-dashboard-main .summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(70, 90, 75, 0.12);
+}
+
+.admin-dashboard-main .summary-card h3 {
+    margin: 0 0 18px;
+    color: #718075;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.admin-dashboard-main .summary-card p {
+    margin: 0;
+    color: #26382d;
+    font-size: 30px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.admin-dashboard-main .summary-card i,
+.admin-dashboard-main .summary-card .bi {
+    font-size: 24px;
+    color: #5f7d68;
+    vertical-align: middle;
+}
+
+.admin-dashboard-main .rupee-symbol {
+    font-family: "Segoe UI Symbol", "Nirmala UI", Arial, sans-serif !important;
+    font-size: inherit;
+    font-weight: inherit;
+    display: inline;
+    vertical-align: baseline;
+    margin-right: 2px;
+}
+
+/* ========================================
+   CHARTS
+   ======================================== */
+
+.admin-dashboard-main .charts-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.admin-dashboard-main .chart-card {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid #e1e7e1;
+    border-radius: 18px;
+    background: #fffdf7;
+    box-shadow: 0 8px 25px rgba(70, 90, 75, 0.07);
+}
+
+.admin-dashboard-main .chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.admin-dashboard-main .chart-header h2 {
+    margin: 0;
+    color: #26382d;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.admin-dashboard-main .chart-header > i,
+.admin-dashboard-main .chart-header > span {
+    color: #718075;
+    font-size: 12px;
+}
+
+.admin-dashboard-main .chart-header .chart-period-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px;
+    border: 1px solid #5f7d68;
+    border-radius: 20px;
+    background: #5f7d68;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.admin-dashboard-main .chart-placeholder {
+    min-height: 240px;
+    padding: 15px;
+    border-radius: 12px;
+    background: #f7f1e3;
+}
+
+/* Revenue chart */
+
+.admin-dashboard-main .revenue-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 10px;
+    min-height: 210px;
+    padding: 12px 4px 0;
+    overflow-x: auto;
+}
+
+.admin-dashboard-main .revenue-bar-container {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 35px;
+    height: 200px;
+}
+
+.admin-dashboard-main .revenue-amount {
+    color: #526456;
+    font-family: "Segoe UI Symbol", "Nirmala UI", Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.admin-dashboard-main .revenue-bar {
+    width: min(34px, 100%);
+    min-height: 5px;
+    border-radius: 7px 7px 0 0;
+    background: #5f7d68;
+    transition: opacity 0.2s ease;
+}
+
+.admin-dashboard-main .revenue-bar:hover {
+    opacity: 0.75;
+}
+
+.admin-dashboard-main .revenue-date {
+    color: #718075;
+    font-size: 10px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Parking occupancy */
+
+.admin-dashboard-main .occupancy-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-dashboard-main .occupancy-pie-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+    padding: 15px 0;
+}
+
+.admin-dashboard-main .occupancy-pie {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 175px;
+    width: 175px;
+    height: 175px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #5f7d68 0%,
+        #5f7d68 var(--occupied-percent),
+        #dde9df var(--occupied-percent),
+        #dde9df 100%
+    );
+}
+
+.admin-dashboard-main .occupancy-pie-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: #fffdf7;
+}
+
+.admin-dashboard-main .occupancy-pie-center strong {
+    color: #26382d;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.admin-dashboard-main .occupancy-pie-center span {
+    margin-top: 5px;
+    color: #718075;
+    font-size: 12px;
+}
+
+.admin-dashboard-main .occupancy-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.admin-dashboard-main .occupancy-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-dashboard-main .legend-dot {
+    flex: 0 0 12px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.admin-dashboard-main .occupied-dot {
+    background: #5f7d68;
+}
+
+.admin-dashboard-main .available-dot {
+    border: 1px solid #b7cdbb;
+    background: #dde9df;
+}
+
+.admin-dashboard-main .occupancy-legend-item > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.admin-dashboard-main .occupancy-label {
+    color: #718075;
+    font-size: 12px;
+}
+
+.admin-dashboard-main .occupancy-legend-item strong {
+    color: #26382d;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 1100px) {
+    .admin-dashboard-main .summary-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .admin-dashboard-main .main-content {
+        padding: 24px;
+    }
+
+    .admin-dashboard-main .summary-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .admin-dashboard-main .summary-card {
+        padding: 20px;
+    }
+
+    .admin-dashboard-main .charts-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 800px) {
+    .admin-dashboard-main .sidebar {
+        flex-basis: 200px;
+        width: 200px;
+        min-width: 200px;
+        padding: 24px 12px;
+    }
+
+    .admin-dashboard-main .main-content {
+        padding: 20px;
+    }
+
+    .admin-dashboard-main .top-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-dashboard-main .header-right {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    .admin-dashboard-main .top-header h1 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-dashboard-main .sidebar {
+        flex-basis: 70px;
+        width: 70px;
+        min-width: 70px;
+        padding: 20px 10px;
+        align-items: stretch;
+    }
+
+    .admin-dashboard-main .brand {
+        justify-content: center;
+        gap: 0;
+        margin-bottom: 30px;
+        padding: 5px 0 30px;
+    }
+
+    .admin-dashboard-main .brand-logo {
+        flex-basis: 40px;
+        width: 40px;
+        min-width: 40px;
+        max-width: 40px;
+        height: 40px;
+    }
+
+    .admin-dashboard-main .brand > span,
+    .admin-dashboard-main .admin-menu h3,
+    .admin-dashboard-main .menu-item > span,
+    .admin-dashboard-main .sign-out > span {
+        display: none;
+    }
+
+    .admin-dashboard-main .admin-menu,
+    .admin-dashboard-main .sidebar-bottom {
+        width: 100%;
+    }
+
+    .admin-dashboard-main .menu-item,
+    .admin-dashboard-main .sign-out {
+        justify-content: center;
+        gap: 0;
+        padding: 13px 0;
+    }
+
+    .admin-dashboard-main .main-content {
+        padding: 18px 12px;
+    }
+
+    .admin-dashboard-main .top-header h1 {
+        font-size: 21px;
+    }
+
+    .admin-dashboard-main .header-right {
+        gap: 10px;
+    }
+
+    .admin-dashboard-main .admin-profile {
+        max-width: 180px;
+    }
+
+    .admin-dashboard-main .admin-profile-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .admin-dashboard-main .summary-cards {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .admin-dashboard-main .summary-card {
+        padding: 18px;
+    }
+
+    .admin-dashboard-main .summary-card p {
+        font-size: 26px;
+    }
+
+    .admin-dashboard-main .chart-card {
+        padding: 16px;
+    }
+
+    .admin-dashboard-main .chart-header h2 {
+        font-size: 18px;
+    }
+
+    .admin-dashboard-main .chart-placeholder {
+        padding: 10px;
+    }
+
+    .admin-dashboard-main .occupancy-pie {
+        flex-basis: 145px;
+        width: 145px;
+        height: 145px;
+    }
+
+    .admin-dashboard-main .occupancy-pie-center {
+        width: 95px;
+        height: 95px;
+    }
+
+    .admin-dashboard-main .occupancy-pie-center strong {
+        font-size: 21px;
+    }
+
+    .admin-dashboard-main .notification-menu {
+        right: -55px;
+    }
+}
