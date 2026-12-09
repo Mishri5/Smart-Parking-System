@@ -2,186 +2,149 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% comment %}
-    CHANGE 1:
-    Extend the shared base.html template.
-    This provides the common structure and base.css.
-{% endcomment %}
-
 {% block title %}Registration | SlotSmart{% endblock %}
+
 {% block site_header %}{% endblock %}
 {% block site_footer %}{% endblock %}
 
-{% comment %}
-    CHANGE 2:
-    Add classes for registration-specific layout styling.
-    Their CSS will be kept in register.css.
-{% endcomment %}
-
 {% block body_class %}registration-body{% endblock %}
-
 {% block main_class %}registration-main{% endblock %}
-
-
-{% comment %}
-    CHANGE 3:
-    Load the existing registration CSS separately.
-    Do not delete or combine register.css with base.css.
-{% endcomment %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'accounts/css/register.css' %}">
 {% endblock %}
 
-
-{% comment %}
-    CHANGE 4:
-    The registration page content starts here.
-    base.html provides the outer HTML structure.
-{% endcomment %}
-
 {% block content %}
-    <div class="register-page">
 
-        <!-- LEFT SIDE -->
-        <div class="left-panel">
+<div class="register-page">
 
-            <div class="brand">
-                <div class="brand-icon">🚘</div>
-                <span>SlotSmart</span>
-            </div>
+    <!-- LEFT BRANDING PANEL -->
+    <div class="left-panel">
 
-            <div class="left-content">
-
-                <h1>
-                    Park smarter.<br>
-                    Move easier.
-                </h1>
-
-                <p>
-                    Find available parking spaces, reserve your slot and
-                    manage your bookings easily with SlotSmart.
-                </p>
-
-            </div>
-
+        <div class="brand">
+            <img
+                src="{% static 'accounts/images/SlotSmart-transparent.png' %}"
+                alt="SlotSmart Logo"
+                class="brand-logo"
+            >
+            <span>SlotSmart</span>
         </div>
 
+        <div class="left-content">
+            <h1>
+                Park smarter.<br>
+                Move easier.
+            </h1>
 
-        <!-- RIGHT SIDE -->
-        <div class="right-panel">
+            <p>
+                Find available parking spaces, reserve your slot and
+                manage your bookings easily with SlotSmart.
+            </p>
+        </div>
 
-            <div class="register-content">
+    </div>
 
-                <h2>Create your account</h2>
+    <!-- RIGHT REGISTRATION PANEL -->
+    <div class="right-panel">
 
-                <p class="subtitle">
-                    Create your SlotSmart account
+        <div class="register-content">
+
+            <h2>Create your account</h2>
+
+            <p class="subtitle">
+                Create your SlotSmart account
+            </p>
+
+            <form method="POST" novalidate>
+                {% csrf_token %}
+
+                <!-- FULL NAME -->
+                <label for="fullname">Full Name</label>
+                <input
+                    type="text"
+                    id="fullname"
+                    name="fullname"
+                    value="{{ fullname|default:'' }}"
+                    autocomplete="name"
+                >
+
+                {% if errors.fullname %}
+                    <p class="error-message">{{ errors.fullname }}</p>
+                {% endif %}
+
+                <!-- EMAIL -->
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ email|default:'' }}"
+                    autocomplete="email"
+                >
+
+                {% if errors.email %}
+                    <p class="error-message">{{ errors.email }}</p>
+                {% endif %}
+
+                <!-- PASSWORD -->
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    autocomplete="new-password"
+                >
+
+                {% if errors.password %}
+                    <p class="error-message">{{ errors.password }}</p>
+                {% endif %}
+
+                <!-- CONFIRM PASSWORD -->
+                <label for="confirm_password">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    autocomplete="new-password"
+                >
+
+                {% if errors.confirm_password %}
+                    <p class="error-message">
+                        {{ errors.confirm_password }}
+                    </p>
+                {% endif %}
+
+                <!-- PHONE NUMBER -->
+                <label for="phone_number">Phone Number</label>
+                <input
+                    type="tel"
+                    id="phone_number"
+                    name="phone_number"
+                    value="{{ phone_number|default:'' }}"
+                    autocomplete="tel"
+                >
+
+                {% if errors.phone_number %}
+                    <p class="error-message">
+                        {{ errors.phone_number }}
+                    </p>
+                {% endif %}
+
+                <!-- REGISTER BUTTON -->
+                <button type="submit">Register</button>
+
+                <!-- LOGIN LINK -->
+                <p class="login-link">
+                    Already have an account?
+                    <a href="{% url 'login' %}">Login</a>
                 </p>
 
-
-                <form method="POST" novalidate>
-
-                    {% csrf_token %}
-
-
-                    <!-- FULL NAME -->
-                    <label for="fullname">Full Name</label>
-
-                    <input
-                        type="text"
-                        id="fullname"
-                        name="fullname"
-                        value="{{ fullname|default:'' }}"
-                    >
-
-                    {% if errors.fullname %}
-                        <p class="error-message">
-                            {{ errors.fullname }}
-                        </p>
-                    {% endif %}
-
-
-                    <!-- EMAIL -->
-                    <label for="email">Email</label>
-
-                    <input
-                        type="text"
-                        id="email"
-                        name="email"
-                        value="{{ email|default:'' }}"
-                    >
-
-                    {% if errors.email %}
-                        <p class="error-message">
-                            {{ errors.email }}
-                        </p>
-                    {% endif %}
-
-
-                    <!-- PASSWORD -->
-                    <label for="password">Password</label>
-
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                    >
-
-                    {% if errors.password %}
-                        <p class="error-message">
-                            {{ errors.password }}
-                        </p>
-                    {% endif %}
-
-
-                    <!-- CONFIRM PASSWORD -->
-                    <label for="confirm_password">Confirm Password</label>
-
-                    <input
-                        type="password"
-                        id="confirm_password"
-                        name="confirm_password"
-                    >
-
-                    {% if errors.confirm_password %}
-                        <p class="error-message">
-                            {{ errors.confirm_password }}
-                        </p>
-                    {% endif %}
-
-
-                    <!-- PHONE NUMBER -->
-                    <label for="phone_number">Phone Number</label>
-
-                    <input
-                        type="tel"
-                        id="phone_number"
-                        name="phone_number"
-                        value="{{ phone_number|default:'' }}"
-                    >
-
-                    {% if errors.phone_number %}
-                        <p class="error-message">
-                            {{ errors.phone_number }}
-                        </p>
-                    {% endif %}
-
-
-                    <!-- REGISTER BUTTON -->
-                    <button type="submit">
-                        Register
-                    </button>
-                    <p class="login-link">
-                       Already have an account?
-                      <a href="{% url 'login' %}">Login</a>
-                    </p>
-                </form>
-
-            </div>
+            </form>
 
         </div>
 
     </div>
+
+</div>
 
 {% endblock %}

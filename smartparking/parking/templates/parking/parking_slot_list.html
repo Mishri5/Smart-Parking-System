@@ -1,29 +1,124 @@
+
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}{{ parking_area.name }} - Parking Slots{% endblock %}
+{% block title %}{{ parking_area.name }} - Parking Slots | SlotSmart{% endblock %}
 
 {% block body_class %}admin-parking-slot-list-body{% endblock %}
 {% block main_class %}admin-parking-slot-list-main{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'parking/parking_slot_list.css' %}">
+<link rel="stylesheet" href="{% static 'parking/css/parking_slot_list.css' %}">
 {% endblock %}
 
 {% block site_header %}{% endblock %}
 {% block site_footer %}{% endblock %}
 
 {% block content %}
+
+<style>
+    .admin-parking-slot-list-main .slot-container {
+        width: 100%;
+        max-width: 900px;
+        margin: 20px auto;
+        box-sizing: border-box;
+    }
+
+    .admin-parking-slot-list-main .slot-action {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: relative;
+        padding: 10px 18px;
+        border: 1px solid transparent;
+        border-radius: 7px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5;
+        text-decoration: none !important;
+        text-align: center;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+    .admin-parking-slot-list-main .add-slot-button {
+        margin: 0 0 20px;
+        background: var(--primary, #5F7F69) !important;
+        color: #FFFFFF !important;
+    }
+
+    .admin-parking-slot-list-main .add-slot-button:hover {
+        background: #4E6B57 !important;
+        color: #FFFFFF !important;
+    }
+
+    .admin-parking-slot-list-main .edit-button {
+        flex-shrink: 0;
+        padding: 8px 14px;
+        background: var(--soft-green, #E4EDE4) !important;
+        color: var(--primary, #5F7F69) !important;
+    }
+
+    .admin-parking-slot-list-main .edit-button:hover {
+        background: var(--primary-light, #819B86) !important;
+        color: #FFFFFF !important;
+    }
+
+    .admin-parking-slot-list-main .back-button {
+        margin-top: 25px;
+        background: var(--soft-green, #E4EDE4) !important;
+        color: var(--primary, #5F7F69) !important;
+    }
+
+    .admin-parking-slot-list-main .back-button:hover {
+        background: var(--primary-light, #819B86) !important;
+        color: #FFFFFF !important;
+    }
+
+    .admin-parking-slot-list-main .slot-card {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 10px;
+        padding: 15px 18px;
+        box-sizing: border-box;
+    }
+
+    .admin-parking-slot-list-main .status {
+        margin-left: auto;
+    }
+
+    @media (max-width: 600px) {
+        .admin-parking-slot-list-main .slot-card {
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .admin-parking-slot-list-main .status {
+            margin-left: 0;
+        }
+    }
+</style>
+
 <div class="slot-container">
 
     <h1>{{ parking_area.name }}</h1>
 
-    <p class="location">📍 {{ parking_area.location }}</p>
+    <p class="location">
+        Location: {{ parking_area.location }}
+    </p>
 
     <div class="heading-line"></div>
 
     <h2>Parking Slots</h2>
-    <a href="{% url 'add_parking_slot' parking_area.id %}" class="add-slot-button">
+
+    <a
+        href="{% url 'add_parking_slot' parking_area.id %}"
+        class="slot-action add-slot-button"
+    >
         + Add Parking Slot
     </a>
 
@@ -38,18 +133,18 @@
             </span>
 
             {% if slot.is_occupied %}
-                <span class="status occupied">
-                    Occupied
-                </span>
+                <span class="status occupied">Occupied</span>
             {% else %}
-                <span class="status available">
-                    Available
-                </span>
+                <span class="status available">Available</span>
             {% endif %}
-            
-            <a href="{% url 'edit_parking_slot' parking_area.id slot.id %}" class="edit-button">
-                 Edit
+
+            <a
+                href="{% url 'edit_parking_slot' parking_area.id slot.id %}"
+                class="slot-action edit-button"
+            >
+                Edit
             </a>
+
         </div>
 
     {% empty %}
@@ -60,13 +155,13 @@
 
     {% endfor %}
 
-    <a href="{% url 'parking_area_list' %}" class="back-button">
+    <a
+        href="{% url 'parking_area_list' %}"
+        class="slot-action back-button"
+    >
         &larr; Back to Parking Areas
     </a>
 
-    <a href="{% url 'admin_dashboard' %}" class="back-dashboard">
-        &larr; Back to Dashboard
-    </a>
-
 </div>
+
 {% endblock %}

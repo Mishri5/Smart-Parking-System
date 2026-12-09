@@ -1,159 +1,129 @@
-/* =========================================
-   SlotSmart — Admin Parking Slot List
-   Consistent with other admin pages
-   ========================================= */
+
+/* SlotSmart — Admin Parking Slot List */
 
 .admin-parking-slot-list-body {
-    background-color: var(--page-bg, #F7F5EF);
-    color: var(--text, #26352B);
-    font-family: "Nirmala UI", "Segoe UI Symbol", "Segoe UI", Arial, sans-serif;
+    background: #F7F5EF !important;
+    color: #26352B;
+    font-family: "Segoe UI", Arial, sans-serif;
 }
 
 .admin-parking-slot-list-main {
-    width: 100%;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    flex: 1 1 auto;
     min-width: 0;
-    flex: 1;
+    padding: 30px !important;
     box-sizing: border-box;
-    padding: 30px;
+    color: #26352B;
 }
-
-/* Main container */
 
 .admin-parking-slot-list-main .slot-container {
-    width: 100%;
+    display: block !important;
+    width: 100% !important;
     max-width: 900px;
-    margin: 0 auto;
+    margin: 20px auto;
     box-sizing: border-box;
 }
 
-/* Parking area heading */
-
-.admin-parking-slot-list-main .slot-container h1 {
-    margin: 0;
-    color: var(--text, #26352B);
-    font-size: 30px;
+.admin-parking-slot-list-main h1 {
+    margin: 0 0 8px;
+    color: #5F7F69 !important;
+    font-size: 28px;
     font-weight: 700;
-    line-height: 1.3;
-    overflow-wrap: anywhere;
 }
 
 .admin-parking-slot-list-main .location {
-    margin: 10px 0;
-    color: var(--muted, #68756B);
+    margin: 8px 0;
+    color: #69756B !important;
     font-size: 14px;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
 }
 
 .admin-parking-slot-list-main .heading-line {
     width: 60px;
     height: 3px;
-    margin: 18px 0 28px;
-    background-color: var(--primary-light, #A8B9A7);
+    margin: 18px 0 25px;
+    background: #819B86 !important;
     border-radius: 3px;
 }
 
-.admin-parking-slot-list-main .slot-container h2 {
-    margin: 0 0 16px;
-    color: var(--text, #26352B);
-    font-size: 21px;
-    font-weight: 700;
+.admin-parking-slot-list-main h2 {
+    margin: 0 0 18px;
+    color: #26352B !important;
+    font-size: 20px;
 }
 
-/* Shared link button styling */
+/* All links styled as visible buttons */
 
-.admin-parking-slot-list-main .add-slot-button,
-.admin-parking-slot-list-main .edit-button,
-.admin-parking-slot-list-main .back-button,
-.admin-parking-slot-list-main .back-dashboard {
-    display: inline-flex;
+.admin-parking-slot-list-main a.add-slot-button,
+.admin-parking-slot-list-main a.edit-button,
+.admin-parking-slot-list-main a.back-button {
+    display: inline-flex !important;
     align-items: center;
     justify-content: center;
-    width: fit-content;
-    max-width: 100%;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative;
+    z-index: 1;
     box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none !important;
+    cursor: pointer;
     border: 1px solid transparent;
     border-radius: 7px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.4;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color 0.2s ease,
-                color 0.2s ease,
-                border-color 0.2s ease,
-                transform 0.2s ease;
+    transition: background-color 0.2s ease;
 }
 
-.admin-parking-slot-list-main .add-slot-button,
-.admin-parking-slot-list-main .back-button,
-.admin-parking-slot-list-main .back-dashboard {
-    padding: 10px 17px;
-    background-color: var(--primary, #5F7F69);
-    color: #FFFFFF;
-}
-
-.admin-parking-slot-list-main .add-slot-button {
-    margin: 0 0 22px;
+.admin-parking-slot-list-main a.add-slot-button {
+    margin: 0 0 20px;
+    padding: 11px 18px;
+    background: #5F7F69 !important;
+    color: #FFFFFF !important;
     font-size: 14px;
 }
 
-.admin-parking-slot-list-main .add-slot-button:hover,
-.admin-parking-slot-list-main .back-button:hover,
-.admin-parking-slot-list-main .back-dashboard:hover {
-    background-color: #4E6B57;
-    color: #FFFFFF;
-    transform: translateY(-1px);
+.admin-parking-slot-list-main a.add-slot-button:hover {
+    background: #435E4B !important;
+    color: #FFFFFF !important;
 }
 
-/* Individual parking slot cards */
-
 .admin-parking-slot-list-main .slot-card {
-    display: flex;
+    display: flex !important;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin-bottom: 12px;
+    gap: 20px;
+    width: 100%;
+    margin: 0 0 12px;
     padding: 16px 18px;
-    background-color: var(--surface, #FFFDF7);
-    border: 1px solid var(--border, #E4E5DC);
-    border-radius: var(--radius, 12px);
-    box-shadow: 0 3px 10px rgba(38, 53, 43, 0.04);
+    background: #FFFDF7 !important;
+    border: 1px solid #E2E4DA;
+    border-radius: 10px;
     box-sizing: border-box;
-    transition: border-color 0.2s ease,
-                box-shadow 0.2s ease,
-                transform 0.2s ease;
 }
 
 .admin-parking-slot-list-main .slot-card:hover {
-    border-color: var(--primary-light, #A8B9A7);
-    box-shadow: 0 6px 16px rgba(38, 53, 43, 0.07);
-    transform: translateY(-1px);
+    border-color: #819B86;
+    box-shadow: 0 4px 12px rgba(38, 53, 43, 0.08);
 }
 
 .admin-parking-slot-list-main .slot-card strong {
     min-width: 60px;
-    color: var(--text, #26352B);
-    font-size: 16px;
-    font-weight: 700;
+    color: #26352B !important;
+    font-size: 17px;
     overflow-wrap: anywhere;
 }
 
 .admin-parking-slot-list-main .slot-type {
     display: inline-block;
     padding: 5px 10px;
-    background-color: var(--page-bg, #F7F5EF);
-    border: 1px solid var(--border, #E4E5DC);
+    background: #F7F5EF !important;
+    border: 1px solid #E2E4DA;
     border-radius: 6px;
-    color: var(--primary, #5F7F69);
+    color: #5F7F69 !important;
     font-size: 12px;
     font-weight: 600;
-    overflow-wrap: anywhere;
 }
-
-/* Slot availability status */
 
 .admin-parking-slot-list-main .status {
     display: inline-block;
@@ -162,102 +132,90 @@
     border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
-    line-height: 1.4;
     white-space: nowrap;
 }
 
 .admin-parking-slot-list-main .status.available {
-    background-color: var(--soft-green, #E6EDE4);
-    color: var(--primary, #5F7F69);
+    background: #E4EDE4 !important;
+    color: #43634A !important;
 }
 
 .admin-parking-slot-list-main .status.occupied {
-    background-color: #F8DADA;
-    color: #A83F3F;
+    background: #F8DADA !important;
+    color: #B84C4C !important;
 }
 
-/* Edit button */
-
-.admin-parking-slot-list-main .edit-button {
-    padding: 7px 14px;
-    background-color: var(--soft-green, #E6EDE4);
-    color: var(--primary, #5F7F69);
+.admin-parking-slot-list-main a.edit-button {
+    flex-shrink: 0;
+    padding: 8px 15px;
+    background: #E4EDE4 !important;
+    color: #43634A !important;
+    font-size: 13px;
 }
 
-.admin-parking-slot-list-main .edit-button:hover {
-    background-color: var(--primary-light, #A8B9A7);
-    color: #FFFFFF;
-    transform: translateY(-1px);
+.admin-parking-slot-list-main a.edit-button:hover {
+    background: #5F7F69 !important;
+    color: #FFFFFF !important;
 }
-
-/* Empty state */
 
 .admin-parking-slot-list-main .no-slots {
-    margin: 0;
-    padding: 24px 20px;
-    background-color: var(--surface, #FFFDF7);
-    border: 1px solid var(--border, #E4E5DC);
-    border-radius: var(--radius, 12px);
-    color: var(--muted, #68756B);
-    font-size: 14px;
-    line-height: 1.6;
+    display: block;
+    margin: 12px 0;
+    padding: 22px;
+    background: #FFFDF7 !important;
+    border: 1px solid #E2E4DA;
+    border-radius: 10px;
+    color: #69756B !important;
     text-align: center;
 }
 
-/* Bottom navigation */
-
-.admin-parking-slot-list-main .back-button,
-.admin-parking-slot-list-main .back-dashboard {
+.admin-parking-slot-list-main a.back-button {
     margin-top: 25px;
-    margin-right: 8px;
+    padding: 11px 18px;
+    background: #E4EDE4 !important;
+    color: #43634A !important;
+    font-size: 14px;
 }
 
-/* Keyboard accessibility */
+.admin-parking-slot-list-main a.back-button:hover {
+    background: #5F7F69 !important;
+    color: #FFFFFF !important;
+}
 
-.admin-parking-slot-list-main .add-slot-button:focus-visible,
-.admin-parking-slot-list-main .edit-button:focus-visible,
-.admin-parking-slot-list-main .back-button:focus-visible,
-.admin-parking-slot-list-main .back-dashboard:focus-visible {
-    outline: 2px solid var(--primary, #5F7F69);
+.admin-parking-slot-list-main a:focus-visible {
+    outline: 2px solid #26352B;
     outline-offset: 3px;
 }
 
-/* Responsive layout */
-
 @media (max-width: 600px) {
     .admin-parking-slot-list-main {
-        padding: 18px;
+        padding: 18px !important;
     }
 
-    .admin-parking-slot-list-main .slot-container h1 {
-        font-size: 25px;
+    .admin-parking-slot-list-main .slot-container {
+        margin: 10px auto;
     }
 
-    .admin-parking-slot-list-main .slot-container h2 {
-        font-size: 19px;
+    .admin-parking-slot-list-main h1 {
+        font-size: 24px;
     }
 
     .admin-parking-slot-list-main .slot-card {
+        flex-wrap: wrap;
         gap: 10px;
-        padding: 15px;
+        padding: 14px;
+    }
+
+    .admin-parking-slot-list-main .slot-card strong {
+        min-width: 45px;
     }
 
     .admin-parking-slot-list-main .status {
         margin-left: 0;
     }
 
-    .admin-parking-slot-list-main .back-button,
-    .admin-parking-slot-list-main .back-dashboard {
-        margin-right: 5px;
-    }
-}
-
-@media (max-width: 400px) {
-    .admin-parking-slot-list-main .slot-card {
-        align-items: flex-start;
-    }
-
-    .admin-parking-slot-list-main .status {
-        white-space: normal;
+    .admin-parking-slot-list-main a.add-slot-button,
+    .admin-parking-slot-list-main a.back-button {
+        max-width: 100%;
     }
 }
